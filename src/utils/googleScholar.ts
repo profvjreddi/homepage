@@ -28,11 +28,11 @@ const STATIC_URL = '/content/scholar-stats.json';
 
 /** Embedded fallback if the static file is missing (should not happen in prod). */
 const FALLBACK_STATS: ScholarStatsPayload = {
-  totalCitations: 23053,
-  hIndex: 63,
-  i10Index: 168,
+  totalCitations: 24227,
+  hIndex: 65,
+  i10Index: 169,
   totalPublications: 265,
-  fetchedAt: '2026-09-20T07:25:22.656Z',
+  fetchedAt: '2026-11-15T08:47:20.645Z',
   source: 'fallback',
 };
 
