@@ -1,0 +1,28 @@
+name: Link check
+
+# Weekly scan of every link in the site source and content. A failed run means
+# a page now links somewhere dead; GitHub emails the repo owner. Settings and
+# exclusions live in lychee.toml.
+on:
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --config lychee.toml
+            'src/**/*.tsx' 'src/**/*.ts'
+            'public/content/**/*.md' 'public/content/**/*.yaml'
+            'public/**/*.html'
+          fail: true

@@ -1,0 +1,23 @@
+# Link checker config for .github/workflows/link-check.yml (also: `lychee .` locally).
+max_concurrency = 8
+timeout = 20
+max_retries = 2
+# 401/403/429: paywalls and sites that refuse bots or rate-limit them are not dead links.
+accept = ["200..=299", "401", "403", "429"]
+# Root-relative links (/blog/..., /images/...) resolve against the served tree.
+root_dir = "public"
+exclude = [
+  '\$%7B',             # template-literal URLs built at runtime (`${slug}`)
+  '\$\{',
+  'linkedin\.com',
+  'twitter\.com',
+  '^https?://(www\.)?x\.com',
+  'scholar\.google\.',
+  'localhost',
+  'disqus\.com',
+  'w3\.org/2000/svg',
+  'api\.countapi\.xyz',
+  'api\.allorigins\.win',
+  'mckinsey\.com',     # rejects non-browser HTTP/2 clients
+  'dblp\.org',         # bot-walled for scripts; the refresh workflow checks DBLP itself
+]

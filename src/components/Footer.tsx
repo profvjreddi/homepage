@@ -59,7 +59,7 @@ function Footer() {
                   Accessibility Policy
                 </a>
                 <a 
-                  href="https://www.harvard.edu/privacy-policy/" 
+                  href="https://privsec.harvard.edu/harvard-university-privacy-statement" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-gray-500 hover:text-[#A51C30] transition-colors hover:underline"

@@ -13,6 +13,7 @@ interface Publication {
   type: string;
   url?: string;
   ee?: string;
+  arxiv?: string;
   areas?: string[];
 }
 
@@ -505,6 +506,11 @@ function Publications() {
                       {pub.ee && (
                         <a href={pub.ee} target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] text-sm font-medium">
                           PDF →
+                        </a>
+                      )}
+                      {pub.arxiv && (
+                        <a href={pub.arxiv} target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] text-sm font-medium">
+                          arXiv →
                         </a>
                       )}
                     </div>

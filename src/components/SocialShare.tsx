@@ -13,7 +13,7 @@ function SocialShare({ title, url, excerpt }: SocialShareProps) {
   const [isCopied, setIsCopied] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const fullUrl = `https://profvjreddi.github.io${url}`;
+  const fullUrl = `https://vijay.seas.harvard.edu${url}`;
   const storageKey = `blog-liked-${url}`;
 
   // Load like state from localStorage

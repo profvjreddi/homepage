@@ -6,6 +6,7 @@ interface Publication {
   type: string;
   url?: string;
   ee?: string;
+  arxiv?: string;
   area?: string;
 }
 
@@ -23,7 +24,7 @@ interface LocalCache {
   expiresAt: number;
 }
 
-const CACHE_KEY = 'dblp_publications_cache_v2';
+const CACHE_KEY = 'dblp_publications_cache_v3';
 const CACHE_DURATION = 7 * 24 * 60 * 60 * 1000; // 1 week
 const STATIC_URL = '/content/publications.json';
 const MIN_PLAUSIBLE_COUNT = 50;
@@ -46,8 +47,9 @@ const writeLocalCache = (payload: PublicationsPayload): void => {
 
 const readLocalCache = (): LocalCache | null => {
   try {
-    // Drop the old poisoned v1 cache if it is still around.
+    // Drop older caches (v1 was poisoned; v2 predates the preprint fold).
     localStorage.removeItem('dblp_publications_cache');
+    localStorage.removeItem('dblp_publications_cache_v2');
 
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;

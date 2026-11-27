@@ -12,12 +12,12 @@ permissions:
 jobs:
   update-cache:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.git_status.outputs.changed }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -28,12 +28,14 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Strict: a DBLP failure fails this step, so a stale list can no longer
+      # hide behind a green run.
       - name: Fetch DBLP publications
         id: pubs
-        run: npm run pubs:fetch
-        continue-on-error: true
+        run: node scripts/fetchPublications.js --strict
 
       - name: Install Puppeteer system deps
+        if: always()
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -42,15 +44,24 @@ jobs:
             libxrandr2 libgbm1 libasound2t64
 
       - name: Install Puppeteer
-        run: npm install puppeteer
+        if: always()
+        run: npm install --no-save puppeteer
 
+      # Google Scholar blocks automated clients some weeks. One miss is a
+      # warning; the staleness check below fails the run if misses pile up.
       - name: Fetch Google Scholar stats
         id: scholar
-        run: node scripts/updateScholarStats.js
+        if: always()
         continue-on-error: true
+        run: node scripts/updateScholarStats.js
+
+      - name: Warn on Scholar miss
+        if: always() && steps.scholar.outcome == 'failure'
+        run: echo "::warning::Google Scholar fetch failed this week; keeping the previous stats."
 
       - name: Check for changes
         id: git_status
+        if: always()
         run: |
           if git diff --quiet -- public/content/publications.json public/content/scholar-stats.json src/utils/googleScholar.ts; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -61,19 +72,20 @@ jobs:
           fi
 
       - name: Commit and push
-        if: steps.git_status.outputs.changed == 'true'
+        if: always() && steps.git_status.outputs.changed == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add public/content/publications.json public/content/scholar-stats.json src/utils/googleScholar.ts
-          git commit -m "chore: weekly refresh of publications and Scholar cache
-
-          DBLP list and citation stats updated for the publications page.
-
-          [skip ci]"
+          git commit -m "chore: weekly refresh of publications and Scholar cache"
           git push
 
+      - name: Fail if data is stale
+        if: always()
+        run: node scripts/checkDataFreshness.js
+
       - name: Summary
+        if: always()
         run: |
           {
             echo "## Publication cache update"
@@ -82,3 +94,15 @@ jobs:
             echo "- Scholar fetch: ${{ steps.scholar.outcome }}"
             echo "- Committed: ${{ steps.git_status.outputs.changed }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+  # Ship whatever was committed, even if a later check in update-cache failed.
+  deploy:
+    needs: update-cache
+    if: always() && needs.update-cache.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: main
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -9,7 +9,7 @@ const DISQUS_SHORTNAME = 'harvard-homepage-blog';
 
 function DisqusComments({ slug, title }: DisqusCommentsProps) {
   const disqusConfig = {
-    url: `https://profvjreddi.github.io/blog/${slug}`,
+    url: `https://vijay.seas.harvard.edu/blog/${slug}`,
     identifier: slug,
     title: title,
   };

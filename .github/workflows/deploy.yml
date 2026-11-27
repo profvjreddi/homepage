@@ -3,17 +3,26 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ main ]
+  # Pull requests build only; they never deploy.
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
+  # Called by update-publication-cache.yml after it commits refreshed data.
+  # Commits pushed with GITHUB_TOKEN do not trigger push workflows, so the
+  # refresh job has to call this one directly.
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to build (the refresh job passes main so it gets its own commit)
+        type: string
+        default: ''
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# One deployment at a time; let an in-progress production deploy finish.
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -21,34 +30,50 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout
       uses: actions/checkout@v4
-      
+      with:
+        ref: ${{ inputs.ref }}
+
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: '18'
+        node-version: '20'
         cache: 'npm'
-        
+
     - name: Install dependencies
       run: npm ci
-      
-    - name: Generate blog index
-      run: npm run blog:generate
-      
+
     - name: Build
-      # build also runs pubs:fetch (DBLP → public/content/publications.json)
+      # build runs blog:generate and pubs:fetch. pubs:fetch keeps the committed
+      # snapshot if DBLP is unreachable, so a DBLP outage never blocks a deploy;
+      # the weekly refresh workflow is the one that fails loudly.
       run: npm run build
-      
+
     - name: Setup Pages
+      if: github.event_name != 'pull_request'
       uses: actions/configure-pages@v4
-      
+
     - name: Upload artifact
+      if: github.event_name != 'pull_request'
       uses: actions/upload-pages-artifact@v3
       with:
         path: './dist'
-        
+
     - name: Deploy to GitHub Pages
-      uses: actions/deploy-pages@v4 
+      id: deploy
+      if: github.event_name != 'pull_request'
+      continue-on-error: true
+      uses: actions/deploy-pages@v4
+
+    # The Pages API fails transiently now and then ("Fetching artifact metadata
+    # failed"); the 2026-11-19 deploy was lost that way. Retry once, then fail.
+    - name: Wait before retrying deploy
+      if: steps.deploy.outcome == 'failure'
+      run: sleep 90
+
+    - name: Retry deploy to GitHub Pages
+      if: steps.deploy.outcome == 'failure'
+      uses: actions/deploy-pages@v4
