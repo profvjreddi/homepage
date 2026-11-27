@@ -4,12 +4,25 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import rehypeRaw from 'rehype-raw';
-import matter from 'gray-matter';
+import { parseFrontMatter } from '../utils/frontMatter';
+import 'highlight.js/styles/github.css';
+import bash from 'highlight.js/lib/languages/bash';
+import c from 'highlight.js/lib/languages/c';
+import cpp from 'highlight.js/lib/languages/cpp';
+import javascript from 'highlight.js/lib/languages/javascript';
+import json from 'highlight.js/lib/languages/json';
+import python from 'highlight.js/lib/languages/python';
+import typescript from 'highlight.js/lib/languages/typescript';
+import yamlLang from 'highlight.js/lib/languages/yaml';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import TableOfContents from '../components/TableOfContents';
 import SocialShare from '../components/SocialShare';
 import DisqusComments from '../components/DisqusComments';
+
+// Only the languages a post is likely to tag (```python, ```bash, ...). The
+// rehype-highlight default bundles ~35 grammars; add one here if a post needs it.
+const HIGHLIGHT_LANGUAGES = { bash, c, cpp, javascript, json, python, typescript, yaml: yamlLang };
 
 // Sidenote component for margin notes
 interface SidenoteProps {
@@ -109,8 +122,9 @@ function BlogPost() {
         }
         
         const markdownContent = await response.text();
-        const { data, content } = matter(markdownContent);
+        const { data, content } = parseFrontMatter(markdownContent);
         
+        document.title = `${data.title} | Vijay Janapa Reddi`;
         setPost({
           title: data.title,
           date: data.date,
@@ -211,7 +225,7 @@ function BlogPost() {
             <div className="prose prose-lg prose-gray max-w-none overflow-visible">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw, rehypeHighlight]}
+                rehypePlugins={[rehypeRaw, [rehypeHighlight, { languages: HIGHLIGHT_LANGUAGES }]]}
                 urlTransform={(uri) => {
                   // ReactMarkdown sometimes strips the /blog/ part from the path
                   // This ensures the correct path is used for images in the blog directory

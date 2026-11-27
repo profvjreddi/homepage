@@ -7,6 +7,8 @@ export default defineConfig({
   clearScreen: false,
   define: {
     global: 'globalThis',
+    // Date the site was built, i.e. last deployed. Shown as "Last updated" in the footer.
+    __BUILD_DATE__: JSON.stringify(new Date().toISOString()),
   },
   resolve: {
     alias: {

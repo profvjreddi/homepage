@@ -1,12 +1,15 @@
 import { ReactNode, useEffect } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
+import { usePageTitle } from "../utils/usePageTitle";
 
 interface LayoutProps {
   children: ReactNode;
 }
 
 function Layout({ children }: LayoutProps) {
+  usePageTitle();
+
   useEffect(() => {
     if (document.getElementById('ZpXHwV0pzfjL3T-5KePIb')) return;
     const script = document.createElement('script');

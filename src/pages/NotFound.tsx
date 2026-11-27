@@ -20,7 +20,7 @@ const NotFound = () => {
       <p className="text-xl text-gray-600">Page not found</p>
       <button
         onClick={() => (window.location.href = "/")}
-        className="px-4 py-2 mt-8 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors"
+        className="px-4 py-2 mt-8 bg-[#A51C30] text-white rounded-md hover:bg-[#8B1A2B] transition-colors"
       >
         Return home
       </button>

@@ -1,0 +1,41 @@
+{
+  "/": {
+    "title": "Vijay Janapa Reddi | Harvard SEAS",
+    "description": "Gordon McKay Professor at Harvard SEAS, on sabbatical at ETH Zurich. Research in physical AI systems, machine learning systems, and edge computing."
+  },
+  "/research": {
+    "title": "Research | Vijay Janapa Reddi",
+    "description": "Systems, architectures, and measurement infrastructure for physical AI at the edge: hardware-software co-design, efficient deployment, and rigorous evaluation."
+  },
+  "/publications": {
+    "title": "Publications | Vijay Janapa Reddi",
+    "description": "The full publication list of Vijay Janapa Reddi, refreshed weekly from DBLP and filterable by research area."
+  },
+  "/teaching": {
+    "title": "Teaching | Vijay Janapa Reddi",
+    "description": "The open-source Machine Learning Systems textbook, the TinyML Professional Certificate on edX, and courses taught at Harvard and UT Austin."
+  },
+  "/blog": {
+    "title": "Blog | Vijay Janapa Reddi",
+    "description": "Thoughts on research methodology, advice for students, and reflections on the evolving landscape of physical AI systems."
+  },
+  "/profile": {
+    "title": "Profile | Vijay Janapa Reddi",
+    "description": "Biography of Vijay Janapa Reddi, Gordon McKay Professor at Harvard SEAS: TinyML, MLPerf, MLCommons, and the Machine Learning Systems textbook."
+  },
+  "/join": {
+    "title": "Undergraduate Research | Vijay Janapa Reddi",
+    "description": "How undergraduate research collaborations with the group start, and what is expected of students who join."
+  },
+  "/eth": {
+    "title": "Master's Theses & Semester Projects at ETH Zurich | Vijay Janapa Reddi",
+    "description": "Thesis and semester project directions for ETH Zurich students during the 2026-2027 sabbatical: ML systems benchmarking, machine learning for chip design, GPU systems, and physical AI."
+  },
+  "/sabbatical": {
+    "sameAs": "/eth"
+  },
+  "/contact": {
+    "title": "Contact | Vijay Janapa Reddi",
+    "description": "How to reach Prof. Vijay Janapa Reddi: email, scheduling, and guidance for students, collaborators, industry partners, and media."
+  }
+}

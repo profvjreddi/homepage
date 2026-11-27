@@ -24,7 +24,8 @@ function Footer() {
             
             <div className="text-left lg:text-right">
               <p className="text-xs text-gray-500 mb-2">
-                Last updated: {new Date().toLocaleDateString()}
+                Last updated:{' '}
+                {new Date(__BUILD_DATE__).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
               </p>
               <p className="text-xs text-gray-400">
                 Built with React & Vite
@@ -41,7 +42,8 @@ function Footer() {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-6 text-sm">
+              {/* Right padding keeps these links clear of the fixed chat bubble (bottom-right). */}
+              <div className="flex flex-col sm:flex-row gap-6 text-sm sm:pr-20">
                 <a 
                   href="https://trademark.harvard.edu/" 
                   target="_blank" 

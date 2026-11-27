@@ -6,7 +6,7 @@
   "homepage": "https://profvjreddi.github.io",
   "scripts": {
     "dev": "node scripts/generateBlogIndex.js && node scripts/fetchPublications.js && vite",
-    "build": "node scripts/generateBlogIndex.js && node scripts/fetchPublications.js && tsc --noEmit && vite build",
+    "build": "node scripts/generateBlogIndex.js && node scripts/fetchPublications.js && tsc --noEmit && vite build && node scripts/prerenderRouteHtml.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist",

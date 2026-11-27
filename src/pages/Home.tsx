@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import Updates from '../components/Updates';
-import { useEffect } from 'react';
 import { sabbatical } from '../data/ethSabbatical';
 import RotatingText from '../components/RotatingText';
 
@@ -84,19 +83,6 @@ const focusAreas = [
 ];
 
 function Home() {
-  useEffect(() => {
-    // Prevent duplicate script injection
-    if (document.getElementById('ZpXHwV0pzfjL3T-5KePIb')) return;
-    const script = document.createElement('script');
-    script.innerHTML = `(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="ZpXHwV0pzfjL3T-5KePIb";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();`;
-    script.id = 'chatbase-loader';
-    document.body.appendChild(script);
-    return () => {
-      document.getElementById('chatbase-loader')?.remove();
-      document.getElementById('ZpXHwV0pzfjL3T-5KePIb')?.remove();
-    };
-  }, []);
-
   return (
     <div className="bg-white">
       <div className="relative bg-gradient-to-br from-gray-50 to-white">
@@ -107,12 +93,6 @@ function Home() {
                 <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-[#A51C30] text-white">
                   Harvard University
                 </span>
-                <Link
-                  to="/eth"
-                  className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-eth text-white hover:bg-eth-dark transition-colors"
-                >
-                  On sabbatical at ETH Zurich
-                </Link>
               </div>
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
                 Advancing the Future of{' '}

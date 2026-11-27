@@ -1,21 +1,26 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import Research from "./pages/Research";
-import Publications from "./pages/Publications";
-import Teaching from "./pages/Teaching";
-import ProfilePage from "./pages/Profile";
-import Contact from "./pages/Contact";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import EthSabbatical from "./pages/EthSabbatical";
-import Join from "./pages/Join";
-import NotFound from "./pages/NotFound";
+
+// Every page except Home loads on demand, so the chart and word-cloud libraries
+// (d3, d3-cloud) used by Research and Publications stay off the home page.
+const Research = lazy(() => import("./pages/Research"));
+const Publications = lazy(() => import("./pages/Publications"));
+const Teaching = lazy(() => import("./pages/Teaching"));
+const ProfilePage = lazy(() => import("./pages/Profile"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const EthSabbatical = lazy(() => import("./pages/EthSabbatical"));
+const Join = lazy(() => import("./pages/Join"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
   return (
     <BrowserRouter basename="/">
       <Layout>
+        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
         <Routes>
           {/* Define all routes here */}
           <Route path="/" element={<Home />} />
@@ -37,6 +42,7 @@ function App() {
           {/* IMPORTANT: DO NOT place any routes below this. */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </Layout>
     </BrowserRouter>
   );
