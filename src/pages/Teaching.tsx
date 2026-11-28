@@ -182,7 +182,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">COMPSCI 249R (Harvard)</span>
                       </div>
-                      <p className="text-gray-600 text-sm">Deploying machine learning models on ultra-low-power devices and edge computing systems.</p>
+                      <p className="text-gray-600 text-sm">Graduate course on designing, building, and scaling machine learning systems, from a single device to the datacenter, taught from the open-source Machine Learning Systems textbook.</p>
                     </div>
                     <hr className="border-gray-200" />
                     {/* Embedded Systems */}
