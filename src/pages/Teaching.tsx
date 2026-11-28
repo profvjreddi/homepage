@@ -258,7 +258,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                           <FiActivity className="text-[#A51C30]" size={24} />
                           <span className="font-medium text-gray-900">Introduction to Electrical Engineering</span>
                         </div>
-                        <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">ES 50 (UT Austin)</span>
+                        <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">ES 50 (Harvard)</span>
                       </div>
                       <p className="text-gray-600 text-sm">  Principles of electrical engineering, including circuit analysis, signals, and electronic systems design.</p>
                     </div>
