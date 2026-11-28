@@ -1,92 +1,11 @@
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Lightbulb, Link2 } from 'lucide-react';
-import { getCachedPublications } from '../utils/dblpCache';
-import ResearchIntersectionViz from '../components/ResearchIntersectionViz';
-
-interface Publication {
-  title: string;
-  authors: string[];
-  venue: string;
-  year: number;
-  type: string;
-  url?: string;
-  ee?: string;
-  areas?: string[];
-}
-
-// Classification system for 3 core research areas
-const classifyPublication = (publication: Publication): string[] => {
-  const title = publication.title.toLowerCase();
-  const venue = publication.venue.toLowerCase();
-  
-  const areas = {
-    'Computer Architecture': [
-      'architecture', 'processor', 'cpu', 'gpu', 'hardware', 'memory', 'cache',
-      'accelerator', 'chip', 'silicon', 'fpga', 'asic', 'microarchitecture',
-      'performance', 'energy', 'power', 'multicore', 'parallel', 'embedded',
-      'mobile', 'iot', 'edge computing'
-    ],
-    'Machine Learning Systems': [
-      'machine learning', 'ml', 'deep learning', 'neural', 'ai', 'artificial intelligence',
-      'tinyml', 'inference', 'training', 'model', 'benchmark', 'mlperf',
-      'distributed learning', 'framework', 'system', 'edge ai', 'dataset'
-    ],
-    'Autonomous Agents': [
-      'autonomous', 'robot', 'robotics', 'agent', 'uav', 'drone', 'control',
-      'navigation', 'planning', 'safety', 'fault', 'real-time', 'multi-agent',
-      'coordination', 'decision making', 'embodied', 'ros'
-    ]
-  };
-  
-  const matchedAreas: string[] = [];
-  
-  for (const [area, keywords] of Object.entries(areas)) {
-    let score = 0;
-    for (const keyword of keywords) {
-      if (title.includes(keyword)) score += 3;
-      if (venue.includes(keyword)) score += 1;
-    }
-    if (score >= 2) {
-      matchedAreas.push(area);
-    }
-  }
-  
-  return matchedAreas.length > 0 ? matchedAreas : ['Machine Learning Systems'];
-};
+import ResearchMap from '../components/ResearchMap';
 
 function Research() {
   const [expandedSections, setExpandedSections] = useState<string[]>([]);
-  const [publications, setPublications] = useState<Publication[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-
-  const loadPublications = async () => {
-    try {
-      setLoading(true);
-      const payload = await getCachedPublications();
-      const classifiedPubs = payload.publications.map(pub => ({
-        ...pub,
-        areas: classifyPublication(pub)
-      }));
-      setPublications(classifiedPubs);
-    } catch (err) {
-      console.error('Error loading publications:', err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadPublications();
-  }, []);
-
-  const getRecentPublicationsForArea = (area: string) => {
-    return publications
-      .filter(pub => pub.areas?.includes(area))
-      .sort((a, b) => b.year - a.year)
-      .slice(0, 3);
-  };
 
   const toggleSection = (sectionId: string) => {
     setExpandedSections(prev => 
@@ -123,107 +42,8 @@ function Research() {
       </div>
 
       <div className="bg-white">
-        <div className="max-w-4xl mx-auto px-6 py-12">
-          {/* Research Areas */}
-          <div className="mb-16">
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">Research Areas</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-              {/* Computer Architecture */}
-              <motion.div 
-                className="bg-white p-6 rounded-lg shadow-lg"
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.2 }}
-              >
-                <div className="w-12 h-12 bg-[#A51C30] rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Computer Architecture</h3>
-                <p className="text-gray-600 mb-4">
-                  Building computing foundations that enable intelligent systems to operate efficiently.
-                </p>
-                <ul className="text-sm text-gray-500 space-y-1 mb-6">
-                  <li>• Energy-efficient processors for edge AI</li>
-                  <li>• Memory systems for real-time inference</li>
-                  <li>• Hardware-software co-design for autonomy</li>
-                  <li>• Performance optimization for Physical AI systems</li>
-                </ul>
-                
-                <Link 
-                  to="/publications?area=Computer Architecture"
-                  className="text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium inline-block"
-                >
-                  View all Computer Architecture publications →
-                </Link>
-              </motion.div>
-
-              {/* ML Systems */}
-              <motion.div 
-                className="bg-white p-6 rounded-lg shadow-lg"
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.2 }}
-              >
-                <div className="w-12 h-12 bg-[#A51C30] rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Machine Learning Systems</h3>
-                <p className="text-gray-600 mb-4">
-                  Creating scalable, efficient ML systems and the measurement infrastructure to evaluate them.
-                </p>
-                <ul className="text-sm text-gray-500 space-y-1 mb-6">
-                  <li>• Benchmarking and evaluation infrastructure (MLPerf, DataPerf)</li>
-                  <li>• Efficient inference for edge and resource-constrained deployment</li>
-                  <li>• Optimization for adaptive and autonomous systems</li>
-                  <li>• Data-centric approaches to ML system quality</li>
-                </ul>
-                
-                <Link 
-                  to="/publications?area=Machine Learning Systems"
-                  className="text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium inline-block"
-                >
-                  View all Machine Learning Systems publications →
-                </Link>
-              </motion.div>
-
-              {/* Autonomous Agency */}
-              <motion.div 
-                className="bg-white p-6 rounded-lg shadow-lg"
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.2 }}
-              >
-                <div className="w-12 h-12 bg-[#A51C30] rounded-lg flex items-center justify-center mb-4">
-                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Autonomous Agents</h3>
-                <p className="text-gray-600 mb-4">
-                  Developing intelligent agents that perceive, reason, and act safely in complex physical environments.
-                </p>
-                <ul className="text-sm text-gray-500 space-y-1 mb-6">
-                  <li>• Safety-critical autonomous systems</li>
-                  <li>• Real-time adaptation and learning</li>
-                  <li>• Physical AI and real-world decision-making</li>
-                  <li>• Generative co-design for physical deployment</li>
-                </ul>
-                
-                <Link 
-                  to="/publications?area=Autonomous Agents"
-                  className="text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium inline-block"
-                >
-                  View all Autonomous Agents publications →
-                </Link>
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Research Intersections Visualization */}
-          <div className="mt-16">
-            <ResearchIntersectionViz />
-          </div>
+        <div className="max-w-6xl mx-auto px-6 py-12">
+          <ResearchMap />
         </div>
       </div>
 

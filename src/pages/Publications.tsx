@@ -48,7 +48,7 @@ const classifyPublication = (publication: Publication): string[] => {
       'tinyml', 'inference', 'training', 'model', 'benchmark', 'mlperf',
       'distributed learning', 'framework', 'system', 'edge ai', 'dataset'
     ],
-    'Autonomous Agents': [
+    'AI Agents': [
       'autonomous', 'robot', 'robotics', 'agent', 'uav', 'drone', 'control',
       'navigation', 'planning', 'safety', 'fault', 'real-time', 'multi-agent',
       'coordination', 'decision making', 'embodied', 'ros'
@@ -92,7 +92,10 @@ function Publications() {
   const [searchParams] = useSearchParams();
   const [publications, setPublications] = useState<Publication[]>([]);
   const [scholarStats, setScholarStats] = useState<GoogleScholarStats | null>(null);
-  const [selectedArea, setSelectedArea] = useState<string>(searchParams.get('area') || 'All');
+  const [selectedArea, setSelectedArea] = useState<string>(
+    // Old links used "Autonomous Agents" before the area was renamed.
+    searchParams.get('area') === 'Autonomous Agents' ? 'AI Agents' : searchParams.get('area') || 'All'
+  );
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState<boolean>(false);
@@ -236,7 +239,7 @@ function Publications() {
   }, [publications]);
 
   const publicationsByArea = useMemo(() => {
-    const researchAreas = ['Computer Architecture', 'Machine Learning Systems', 'Autonomous Agents'];
+    const researchAreas = ['Computer Architecture', 'Machine Learning Systems', 'AI Agents'];
     return researchAreas.reduce((acc, area) => {
       acc[area] = publications.filter(pub => pub.areas?.includes(area)).length;
       return acc;

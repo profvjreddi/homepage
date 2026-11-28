@@ -17,6 +17,7 @@ const researchThemes = [
 const focusAreas = [
   {
     title: 'Physical AI',
+    region: 'physical-ai',
     blurb:
       'Robots, drones, and sensor-driven systems where latency, energy, and safety are hard constraints with real-world consequences — not metrics on a chart.',
     icon: (
@@ -30,6 +31,7 @@ const focusAreas = [
   },
   {
     title: 'Edge AI',
+    region: 'efficient-ml',
     blurb:
       'Machine learning on devices measured in milliwatts. Efficient inference, on-device learning, and the tooling that makes ultra-low-power AI practical at scale.',
     icon: (
@@ -43,6 +45,7 @@ const focusAreas = [
   },
   {
     title: 'ML Systems',
+    region: 'ml-systems',
     blurb:
       'The full stack that turns models into deployed systems, and the benchmarking infrastructure that tells us honestly whether they work.',
     icon: (
@@ -56,6 +59,7 @@ const focusAreas = [
   },
   {
     title: 'Architecture 2.0',
+    region: 'hardware-agents',
     blurb:
       'Using machine learning to design the machines that run machine learning. Datasets, models, and evaluations for computer architecture and chip design.',
     icon: (
@@ -176,6 +180,14 @@ function Home() {
                 key={area.title}
                 className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow relative"
               >
+                {/* Whole card links to its region on the research map, when it has one. */}
+                {'region' in area && (
+                  <Link
+                    to={`/research#${area.region}`}
+                    className="absolute inset-0 rounded-xl"
+                    aria-label={`${area.title} on the research map`}
+                  />
+                )}
                 <div className="w-12 h-12 bg-[#A51C30] rounded-lg flex items-center justify-center mb-4">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {area.icon}

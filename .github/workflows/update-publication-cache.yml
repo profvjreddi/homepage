@@ -84,6 +84,10 @@ jobs:
         if: always()
         run: node scripts/checkDataFreshness.js
 
+      - name: Check research-map papers still match DBLP
+        if: always()
+        run: node scripts/checkResearchMap.js
+
       - name: Summary
         if: always()
         run: |
