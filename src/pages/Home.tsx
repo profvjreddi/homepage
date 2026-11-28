@@ -73,6 +73,7 @@ const focusAreas = [
   },
   {
     title: 'AI Engineering',
+    href: '/teaching',
     blurb:
       'Treating the construction of AI systems as an engineering discipline, with its own methods, curriculum, and standards of evidence.',
     icon: (
@@ -181,11 +182,11 @@ function Home() {
                 className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow relative"
               >
                 {/* Whole card links to its region on the research map, when it has one. */}
-                {'region' in area && (
+                {('region' in area || 'href' in area) && (
                   <Link
-                    to={`/research#${area.region}`}
+                    to={'region' in area ? `/research#${area.region}` : String(area.href)}
                     className="absolute inset-0 rounded-xl"
-                    aria-label={`${area.title} on the research map`}
+                    aria-label={'region' in area ? `${area.title} on the research map` : `${area.title}: teaching`}
                   />
                 )}
                 <div className="w-12 h-12 bg-[#A51C30] rounded-lg flex items-center justify-center mb-4">

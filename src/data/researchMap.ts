@@ -24,11 +24,14 @@ export interface MapPaper {
   note?: string;
   /** Link for items not in DBLP. */
   href?: string;
+  /** An open benchmark or shared infrastructure: the thread across every region. */
+  benchmark?: boolean;
 }
 
 export interface MapRegion {
   id: string; // also the URL hash: /research#hardware-agents
   label: string;
+  subtitle?: string;
   areas: AreaId[];
   blurb: string;
   papers: MapPaper[];
@@ -65,7 +68,8 @@ export const REGIONS: MapRegion[] = [
     blurb: 'The data, tooling, and teaching that turn models into deployed systems.',
     papers: [
       { label: 'MLSysBook.ai', note: 'open textbook', href: 'https://mlsysbook.ai' },
-      { label: 'DataPerf', match: 'DataPerf: Benchmarks for Data-Centric' },
+      { label: 'MLPerf Training', match: 'MLPerf Training Benchmark', benchmark: true },
+      { label: 'DataPerf', match: 'DataPerf: Benchmarks for Data-Centric', benchmark: true },
       { label: 'Edge Impulse', match: 'Edge Impulse: An MLOps Platform' },
     ],
   },
@@ -75,32 +79,37 @@ export const REGIONS: MapRegion[] = [
     areas: ['agents'],
     blurb: 'Measuring and hardening the computing inside robots and drones.',
     papers: [
-      { label: 'RobotPerf', match: 'RobotPerf: An Open-Source' },
+      { label: 'RobotPerf', match: 'RobotPerf: An Open-Source', benchmark: true },
       { label: 'MAVFI', match: 'MAVFI: An End-to-End Fault Analysis' },
       { label: 'GenAI agents: safety', match: 'Generative AI Agents in Autonomous Machines' },
     ],
   },
   {
     id: 'efficient-ml',
-    label: 'Efficient ML systems',
+    label: 'Edge AI',
+    subtitle: 'Efficient ML systems',
     areas: ['arch', 'mlsys'],
-    blurb: 'Hardware and measurement for running ML within tight energy budgets, from microwatts to megawatts.',
+    blurb:
+      'Running ML within tight energy budgets, from microwatt sensors to megawatt datacenters, and measuring it so the comparison is fair. This is where TinyML and MLPerf began.',
     papers: [
-      { label: 'MLPerf Power', match: 'MLPerf Power: Benchmarking the Energy Efficiency' },
+      { label: 'MLPerf Inference', match: 'MLPerf Inference Benchmark', benchmark: true },
+      { label: 'MLPerf Tiny', match: 'MLPerf Tiny Benchmark', benchmark: true },
+      { label: 'MLPerf Power', match: 'MLPerf Power: Benchmarking the Energy Efficiency', benchmark: true },
       { label: 'Lifetime-aware edge', match: 'Lifetime-Aware Design for Item-Level' },
       { label: 'CFU Playground', match: 'CFU Playground: Full-Stack' },
     ],
   },
   {
     id: 'hardware-agents',
-    label: 'AI agents that design hardware',
+    label: 'Architecture 2.0',
+    subtitle: 'AI agents that design hardware',
     areas: ['arch', 'agents'],
     blurb:
       'Architecture 2.0: using AI agents, datasets, and benchmarks to design the computer systems that run AI.',
     papers: [
       { label: 'Architecture 2.0', match: 'Architecture 2.0: Foundations' },
-      { label: 'ArchGym', match: 'ArchGym: An Open-Source Gymnasium' },
-      { label: 'QuArch', match: 'QuArch: A Question-Answering Dataset' },
+      { label: 'ArchGym', match: 'ArchGym: An Open-Source Gymnasium', benchmark: true },
+      { label: 'QuArch', match: 'QuArch: A Question-Answering Dataset', benchmark: true },
       { label: 'AgentDSE', match: 'AgentDSE', note: 'preprint' },
     ],
   },

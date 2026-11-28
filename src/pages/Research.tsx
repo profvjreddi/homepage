@@ -68,6 +68,13 @@ function Research() {
                 {allExpanded ? 'Hide All Details' : 'Show All Details'}
               </button>
             </div>
+            <p className="text-lg text-gray-600 mb-10 max-w-3xl">
+              The only constant in computer systems is change. Each new generation of hardware and
+              applications shifts which problems matter, and my research has moved with it, from
+              dynamic compilers to microprocessor design, mobile computing, machine learning systems,
+              and now Physical AI. What has stayed the same is the approach: build real systems,
+              measure them honestly, and share the tools so others can build on them.
+            </p>
             <div className="relative max-w-4xl mx-auto">
               {/* Timeline line */}
               <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gray-200"></div>

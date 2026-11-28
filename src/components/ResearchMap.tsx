@@ -246,7 +246,12 @@ export default function ResearchMap() {
                   }`}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
-                    <span className="font-semibold">{r.label}</span>
+                    <span className="font-semibold">
+                      {r.label}
+                      {r.subtitle && (
+                        <span className={`font-normal ${open ? 'text-white/80' : 'text-gray-500'}`}> · {r.subtitle}</span>
+                      )}
+                    </span>
                     <span className={`text-xs sm:whitespace-nowrap ${open ? 'text-white/80' : 'text-gray-400'}`}>
                       {regionAreaNames(r)}
                     </span>
@@ -281,6 +286,11 @@ export default function ResearchMap() {
                               .filter(Boolean)
                               .join(' · ')}
                           </span>
+                          {p.benchmark && (
+                            <span className="ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold text-[#A51C30] bg-[#A51C30]/10 rounded px-1.5 py-0.5">
+                              benchmark
+                            </span>
+                          )}
                           {p.title && <div className="text-xs text-gray-500">{p.title}</div>}
                         </li>
                       ))}
@@ -299,6 +309,34 @@ export default function ResearchMap() {
             );
           })}
         </ul>
+      </div>
+
+      <div className="mt-10 grid md:grid-cols-2 gap-6">
+        <div className="rounded-xl border border-gray-200 p-5">
+          <h3 className="font-semibold text-gray-900 mb-1">The thread through all of it</h3>
+          <p className="text-sm text-gray-600">
+            Open benchmarks and shared infrastructure the field can build on: MLPerf, DataPerf,
+            RobotPerf, ArchGym, and QuArch. Papers marked{' '}
+            <span className="text-[10px] uppercase tracking-wide font-semibold text-[#A51C30] bg-[#A51C30]/10 rounded px-1.5 py-0.5">
+              benchmark
+            </span>{' '}
+            above are part of it.
+          </p>
+        </div>
+        <div className="rounded-xl border border-gray-200 p-5">
+          <h3 className="font-semibold text-gray-900 mb-1">Building the field</h3>
+          <p className="text-sm text-gray-600">
+            Teaching AI engineering as a discipline: the open{' '}
+            <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:underline">
+              Machine Learning Systems
+            </a>{' '}
+            textbook, the TinyML series on edX, Harvard&apos;s CS249r, and the case for{' '}
+            <Link to="/blog/ai-engineering" className="text-[#A51C30] hover:underline">
+              AI engineering
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );
