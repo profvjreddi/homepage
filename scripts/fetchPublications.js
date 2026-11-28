@@ -91,6 +91,13 @@ async function sparql(query) {
 const cleanName = (name) => name.replace(/\s+\d{4}$/, '');
 const normTitle = (t) => t.toLowerCase().replace(/[^a-z0-9]/g, '');
 const isPreprint = (p) => p.venue === 'CoRR';
+const words = (t) => new Set(t.toLowerCase().match(/[a-z0-9]+/g) || []);
+// Jaccard overlap of the two titles' word sets.
+const wordOverlap = (a, b) => {
+  const A = words(a), B = words(b);
+  const shared = [...A].filter((w) => B.has(w)).length;
+  return shared / (A.size + B.size - shared);
+};
 // Proceedings volumes carry no publishedIn; derive "CGO" from rec/conf/cgo/2017.
 const venueFromKey = (uri) => (uri.match(/\/rec\/(?:conf|journals)\/([^/]+)\//)?.[1] || 'Unknown Venue').toUpperCase();
 
@@ -127,13 +134,22 @@ async function fetchPublications() {
     });
   }
 
-  // Fold preprints into their published versions.
+  // Fold preprints into their published versions: same title, or (when the
+  // title was reworded for publication) same author list and mostly the same words.
   const published = new Map();
   for (const p of all) if (!isPreprint(p)) published.set(normTitle(p.title), p);
+  const publishedList = all.filter((p) => !isPreprint(p));
+  const findPublished = (pre) =>
+    published.get(normTitle(pre.title)) ||
+    publishedList
+      .filter((p) => p.authors.join('|') === pre.authors.join('|') && p.year >= pre.year)
+      .map((p) => [p, wordOverlap(p.title, pre.title)])
+      .filter(([, score]) => score >= 0.6)
+      .sort((a, b) => b[1] - a[1])[0]?.[0];
   const publications = [];
   let folded = 0;
   for (const p of all) {
-    const target = isPreprint(p) && published.get(normTitle(p.title));
+    const target = isPreprint(p) && findPublished(p);
     if (target) {
       if (p.ee) target.arxiv = p.ee;
       folded += 1;

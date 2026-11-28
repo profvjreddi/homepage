@@ -1,4 +1,4 @@
-interface Publication {
+export interface Publication {
   title: string;
   authors: string[];
   venue: string;
@@ -8,6 +8,12 @@ interface Publication {
   ee?: string;
   arxiv?: string;
   area?: string;
+  // From public/content/publication-tags.yaml (scripts/applyPublicationTags.js).
+  tagged?: boolean;
+  regions?: string[];
+  featured?: number;
+  benchmark?: boolean;
+  label?: string;
 }
 
 export interface PublicationsPayload {
@@ -24,7 +30,7 @@ interface LocalCache {
   expiresAt: number;
 }
 
-const CACHE_KEY = 'dblp_publications_cache_v3';
+const CACHE_KEY = 'dblp_publications_cache_v4';
 const CACHE_DURATION = 7 * 24 * 60 * 60 * 1000; // 1 week
 const STATIC_URL = '/content/publications.json';
 const MIN_PLAUSIBLE_COUNT = 50;
@@ -50,6 +56,7 @@ const readLocalCache = (): LocalCache | null => {
     // Drop older caches (v1 was poisoned; v2 predates the preprint fold).
     localStorage.removeItem('dblp_publications_cache');
     localStorage.removeItem('dblp_publications_cache_v2');
+    localStorage.removeItem('dblp_publications_cache_v3');
 
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;

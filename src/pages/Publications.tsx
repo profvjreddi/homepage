@@ -4,6 +4,7 @@ import { FiExternalLink } from 'react-icons/fi';
 import { getCachedPublications, getCacheInfo, refreshCache, peekLocalPublications } from '../utils/dblpCache';
 import { getCachedScholarStats, getScholarCacheInfo, refreshScholarCache, peekLocalScholarStats } from '../utils/googleScholar';
 import WordCloud from '../components/WordCloud';
+import { AREAS, LEGACY_AREA_NAMES, REGIONS, areasOf } from '../data/researchMap';
 
 interface Publication {
   title: string;
@@ -15,6 +16,7 @@ interface Publication {
   ee?: string;
   arxiv?: string;
   areas?: string[];
+  regions?: string[];
 }
 
 interface GoogleScholarStats {
@@ -30,48 +32,6 @@ interface CacheInfo {
   expiresAt: Date | null;
   isExpired: boolean;
 }
-
-// Classification system for 3 core research areas - now returns multiple areas
-const classifyPublication = (publication: Publication): string[] => {
-  const title = publication.title.toLowerCase();
-  const venue = publication.venue.toLowerCase();
-  
-  const areas = {
-    'Computer Architecture': [
-      'architecture', 'processor', 'cpu', 'gpu', 'hardware', 'memory', 'cache',
-      'accelerator', 'chip', 'silicon', 'fpga', 'asic', 'microarchitecture',
-      'performance', 'energy', 'power', 'multicore', 'parallel', 'embedded',
-      'mobile', 'iot', 'edge computing'
-    ],
-    'Machine Learning Systems': [
-      'machine learning', 'ml', 'deep learning', 'neural', 'ai', 'artificial intelligence',
-      'tinyml', 'inference', 'training', 'model', 'benchmark', 'mlperf',
-      'distributed learning', 'framework', 'system', 'edge ai', 'dataset'
-    ],
-    'AI Agents': [
-      'autonomous', 'robot', 'robotics', 'agent', 'uav', 'drone', 'control',
-      'navigation', 'planning', 'safety', 'fault', 'real-time', 'multi-agent',
-      'coordination', 'decision making', 'embodied', 'ros'
-    ]
-  };
-  
-  const matchedAreas: string[] = [];
-  
-  for (const [area, keywords] of Object.entries(areas)) {
-    let score = 0;
-    for (const keyword of keywords) {
-      if (title.includes(keyword)) score += 3;
-      if (venue.includes(keyword)) score += 1;
-    }
-    // Lower threshold to allow multiple matches
-    if (score >= 2) {
-      matchedAreas.push(area);
-    }
-  }
-  
-  // If no matches, default to Machine Learning Systems
-  return matchedAreas.length > 0 ? matchedAreas : ['Machine Learning Systems'];
-};
 
 // Venue color system
 const getVenueColor = (venue: string): string => {
@@ -92,9 +52,13 @@ function Publications() {
   const [searchParams] = useSearchParams();
   const [publications, setPublications] = useState<Publication[]>([]);
   const [scholarStats, setScholarStats] = useState<GoogleScholarStats | null>(null);
-  const [selectedArea, setSelectedArea] = useState<string>(
-    // Old links used "Autonomous Agents" before the area was renamed.
-    searchParams.get('area') === 'Autonomous Agents' ? 'AI Agents' : searchParams.get('area') || 'All'
+  const [selectedArea, setSelectedArea] = useState<string>(() => {
+    const area = searchParams.get('area') || 'All';
+    return LEGACY_AREA_NAMES[area] ?? area;
+  });
+  // Set by the research map's "All N papers in <region>" links.
+  const [selectedRegion, setSelectedRegion] = useState<string | null>(
+    () => REGIONS.find((r) => r.id === searchParams.get('region'))?.id ?? null
   );
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -105,15 +69,10 @@ function Publications() {
   const [statusMessage, setStatusMessage] = useState<{ text: string; type: 'loading' | 'success' | 'error' } | null>(null);
   const statusTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const classifyList = (pubs: any[]): Publication[] =>
-    pubs.map((pub) => ({
-      ...pub,
-      areas: pub.areas
-        ? pub.areas
-        : pub.area
-          ? [pub.area]
-          : classifyPublication(pub),
-    }));
+  // Areas come from each paper's regions in public/content/publication-tags.yaml.
+  // Untagged papers have none and appear only under "All".
+  const classifyList = (pubs: (Publication & { regions?: string[] })[]): Publication[] =>
+    pubs.map((pub) => ({ ...pub, areas: areasOf(pub.regions).map((a) => AREAS[a].name) }));
 
   const unifyCacheInfo = () => {
     const dblpCache = getCacheInfo();
@@ -239,7 +198,7 @@ function Publications() {
   }, [publications]);
 
   const publicationsByArea = useMemo(() => {
-    const researchAreas = ['Computer Architecture', 'Machine Learning Systems', 'AI Agents'];
+    const researchAreas = Object.values(AREAS).map((a) => a.name);
     return researchAreas.reduce((acc, area) => {
       acc[area] = publications.filter(pub => pub.areas?.includes(area)).length;
       return acc;
@@ -247,11 +206,14 @@ function Publications() {
   }, [publications]);
 
   const filteredPublications = useMemo(() => {
+    if (selectedRegion) {
+      return publications.filter((pub) => pub.regions?.includes(selectedRegion));
+    }
     if (selectedArea === 'All') {
       return publications;
     }
     return publications.filter(pub => pub.areas?.includes(selectedArea));
-  }, [publications, selectedArea]);
+  }, [publications, selectedArea, selectedRegion]);
 
   if (loading) {
     return (
@@ -456,9 +418,12 @@ function Publications() {
               {['All', ...Object.keys(publicationsByArea)].map((area) => (
                 <button
                   key={area}
-                  onClick={() => setSelectedArea(area)}
+                  onClick={() => {
+                    setSelectedArea(area);
+                    setSelectedRegion(null);
+                  }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                    selectedArea === area
+                    selectedArea === area && !selectedRegion
                       ? "bg-[#A51C30] text-white"
                       : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
                   }`}
@@ -467,6 +432,21 @@ function Publications() {
                 </button>
               ))}
             </div>
+            {selectedRegion && (
+              <div className="mb-6 -mt-4 flex items-center gap-3 text-sm text-gray-700">
+                <span>
+                  Showing papers in{' '}
+                  <strong>{REGIONS.find((r) => r.id === selectedRegion)?.label}</strong> from the research map
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSelectedRegion(null)}
+                  className="text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+                >
+                  Show all
+                </button>
+              </div>
+            )}
 
             {/* Publications List */}
             {filteredPublications.length > 0 ? (

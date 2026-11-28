@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AREAS, REGIONS, shortVenue, type AreaId, type MapPaper, type MapRegion } from '../data/researchMap';
-import { getCachedPublications } from '../utils/dblpCache';
+import { AREAS, REGIONS, paperLabel, shortVenue, type AreaId, type MapRegion } from '../data/researchMap';
+import { getCachedPublications, type Publication } from '../utils/dblpCache';
 
 // Geometry: three equal circles, each pair of centers 140 apart.
 const R = 120;
@@ -32,13 +32,6 @@ function regionAt(x: number, y: number): MapRegion | null {
   return inside.length ? REGION_BY_KEY[regionKey(inside)] ?? null : null;
 }
 
-interface ResolvedPaper extends MapPaper {
-  venue?: string;
-  year?: number;
-  link?: string;
-  title?: string;
-}
-
 const regionAreaNames = (r: MapRegion) => r.areas.map((a) => AREAS[a].short).join(' × ');
 
 /** Fills one region's exact shape: inside its circles, outside the others. */
@@ -67,7 +60,7 @@ export default function ResearchMap() {
     return REGION_BY_ID[h] ? h : null;
   });
   const [hovered, setHovered] = useState<string | null>(null);
-  const [pubs, setPubs] = useState<{ title: string; venue: string; year: number; url?: string; ee?: string }[]>([]);
+  const [pubs, setPubs] = useState<Publication[]>([]);
 
   // Opened from a link like /research#hardware-agents: bring the map into view.
   useEffect(() => {
@@ -96,18 +89,21 @@ export default function ResearchMap() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const resolve = useMemo(
-    () =>
-      (p: MapPaper): ResolvedPaper => {
-        if (!p.match) return { ...p, link: p.href };
-        const needle = p.match.toLowerCase();
-        const hit = pubs.find((x) => x.venue !== 'CoRR' && x.title.toLowerCase().includes(needle))
-          ?? pubs.find((x) => x.title.toLowerCase().includes(needle));
-        if (!hit) return { ...p, link: p.href };
-        return { ...p, title: hit.title.replace(/\.$/, ''), venue: shortVenue(hit.venue), year: hit.year, link: hit.ee || hit.url };
-      },
-    [pubs]
-  );
+  // Each region's papers come from the tag file: featured ones are shown, in
+  // their featured order; the rest are counted and linked.
+  const byRegion = useMemo(() => {
+    const out: Record<string, { featured: Publication[]; count: number }> = {};
+    for (const r of REGIONS) {
+      const inRegion = pubs.filter((p) => p.regions?.includes(r.id));
+      out[r.id] = {
+        featured: inRegion
+          .filter((p) => p.featured)
+          .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0) || b.year - a.year),
+        count: inRegion.length,
+      };
+    }
+    return out;
+  }, [pubs]);
 
   const toPoint = (e: React.MouseEvent<SVGSVGElement>) => {
     const svg = e.currentTarget;
@@ -245,20 +241,31 @@ export default function ResearchMap() {
                         : 'bg-gray-50 text-gray-900 hover:bg-gray-100'
                   }`}
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
+                  <div className="flex items-center justify-between gap-3">
                     <span className="font-semibold">
                       {r.label}
                       {r.subtitle && (
                         <span className={`font-normal ${open ? 'text-white/80' : 'text-gray-500'}`}> · {r.subtitle}</span>
                       )}
                     </span>
-                    <span className={`text-xs sm:whitespace-nowrap ${open ? 'text-white/80' : 'text-gray-400'}`}>
-                      {regionAreaNames(r)}
+                    {/* One dot per area, filled when the region includes it. */}
+                    <span className="flex gap-1 shrink-0" title={regionAreaNames(r)} aria-label={regionAreaNames(r)}>
+                      {ORDER.map((a) => (
+                        <span
+                          key={a}
+                          className="w-2.5 h-2.5 rounded-full border"
+                          style={{
+                            borderColor: open ? 'white' : AREAS[a].color,
+                            backgroundColor: r.areas.includes(a) ? (open ? 'white' : AREAS[a].color) : 'transparent',
+                            opacity: active && !open ? 0.4 : 1,
+                          }}
+                        />
+                      ))}
                     </span>
                   </div>
                   {!open && (
                     <div className="text-xs mt-1 truncate">
-                      {r.papers.map((p) => p.label).join(' · ')}
+                      {byRegion[r.id]?.featured.map(paperLabel).join(' · ')}
                     </div>
                   )}
                 </button>
@@ -266,41 +273,41 @@ export default function ResearchMap() {
                   <div className="border border-t-0 border-[#A51C30]/20 rounded-b-lg px-4 py-4 -mt-1 bg-white">
                     <p className="text-gray-700 text-sm mb-3">{r.blurb}</p>
                     <ul className="space-y-2">
-                      {r.papers.map(resolve).map((p) => (
-                        <li key={p.label} className="text-sm">
-                          {p.link ? (
+                      {byRegion[r.id]?.featured.map((p) => (
+                        <li key={p.url} className="text-sm">
+                          {p.ee || p.url ? (
                             <a
-                              href={p.link}
+                              href={p.ee || p.url}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="font-medium text-[#A51C30] hover:underline"
                             >
-                              {p.label}
+                              {paperLabel(p)}
                             </a>
                           ) : (
-                            <span className="font-medium text-gray-900">{p.label}</span>
+                            <span className="font-medium text-gray-900">{paperLabel(p)}</span>
                           )}
                           <span className="text-gray-500">
                             {' '}
-                            {[p.note, p.year ? `${p.note && p.venue === 'arXiv' ? '' : `${p.venue} `}’${String(p.year).slice(2)}` : null]
-                              .filter(Boolean)
-                              .join(' · ')}
+                            {p.venue === 'CoRR' ? 'preprint' : shortVenue(p.venue)} ’{String(p.year).slice(2)}
                           </span>
                           {p.benchmark && (
                             <span className="ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold text-[#A51C30] bg-[#A51C30]/10 rounded px-1.5 py-0.5">
                               benchmark
                             </span>
                           )}
-                          {p.title && <div className="text-xs text-gray-500">{p.title}</div>}
+                          {paperLabel(p) !== p.title.replace(/\.$/, '') && (
+                            <div className="text-xs text-gray-500">{p.title.replace(/\.$/, '')}</div>
+                          )}
                         </li>
                       ))}
                     </ul>
-                    {r.areas.length === 1 && (
+                    {(byRegion[r.id]?.count ?? 0) > 0 && (
                       <Link
-                        to={`/publications?area=${encodeURIComponent(AREAS[r.areas[0]].name)}`}
+                        to={`/publications?region=${r.id}`}
                         className="inline-block mt-3 text-sm font-medium text-[#A51C30] hover:text-[#8B1A2B]"
                       >
-                        All {AREAS[r.areas[0]].name} publications →
+                        All {byRegion[r.id].count} papers in {r.label} →
                       </Link>
                     )}
                   </div>

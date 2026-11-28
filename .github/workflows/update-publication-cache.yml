@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update-cache:
@@ -33,6 +34,11 @@ jobs:
       - name: Fetch DBLP publications
         id: pubs
         run: node scripts/fetchPublications.js --strict
+
+      # Merge publication-tags.yaml (regions, featured, benchmark) into the list.
+      - name: Apply publication tags
+        if: always()
+        run: node scripts/applyPublicationTags.js
 
       - name: Install Puppeteer system deps
         if: always()
@@ -84,9 +90,32 @@ jobs:
         if: always()
         run: node scripts/checkDataFreshness.js
 
-      - name: Check research-map papers still match DBLP
-        if: always()
-        run: node scripts/checkResearchMap.js
+      # New DBLP papers missing from publication-tags.yaml get suggested tags in
+      # a pull request. Nothing changes on the site until it is merged.
+      - name: Suggest tags for new papers
+        id: suggest
+        if: always() && steps.pubs.outcome == 'success'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          npm install --no-save @anthropic-ai/sdk
+          node scripts/suggestTags.js --summary "$RUNNER_TEMP/tags-pr.md"
+          if git diff --quiet -- public/content/publication-tags.yaml; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open pull request with suggested tags
+        if: always() && steps.suggest.outputs.new == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: publication-tags/new-papers
+          add-paths: public/content/publication-tags.yaml
+          commit-message: Suggest tags for new publications
+          title: Suggested tags for new publications
+          body-path: ${{ runner.temp }}/tags-pr.md
+          delete-branch: true
 
       - name: Summary
         if: always()
@@ -97,6 +126,7 @@ jobs:
             echo "- DBLP fetch: ${{ steps.pubs.outcome }}"
             echo "- Scholar fetch: ${{ steps.scholar.outcome }}"
             echo "- Committed: ${{ steps.git_status.outputs.changed }}"
+            echo "- New papers needing tags: ${{ steps.suggest.outputs.new }}"
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Ship whatever was committed, even if a later check in update-cache failed.

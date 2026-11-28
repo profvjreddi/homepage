@@ -1,0 +1,282 @@
+# What each publication is about. The one hand-maintained list behind the
+# research map (/research) and the publication filters (/publications).
+#
+# Key: the DBLP record id, i.e. the part of the paper's dblp.org/rec/ URL after "rec/".
+# Fields:
+#   regions    one or more of: physical-ai, architecture, ml-systems,
+#              autonomous-systems, efficient-ml, hardware-agents, embodied-intelligence
+#              ([] = reviewed, belongs to no region). Defined in src/data/researchMap.ts.
+#   featured   show on the research map; lower numbers first within a region
+#   benchmark  a benchmark, dataset, or shared infrastructure
+#   label      short name on the map (default: the title before its colon)
+#   title      corrects a title DBLP has garbled
+#
+# New DBLP papers missing from this file still appear on the site, untagged.
+# The weekly refresh opens a pull request suggesting tags for them.
+
+
+# 2026
+journals/corr/abs-2609-12322: {regions: [efficient-ml]}  # Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems
+journals/corr/abs-2606-21836: {regions: [hardware-agents], featured: 4}  # AgentDSE: Reasoning-Augmented Architectural Design Space Exploration
+journals/corr/abs-2607-03601: {regions: [hardware-agents], benchmark: true}  # ArchEval: Measuring AI Agents as Computer Architects
+journals/sigops/Reddi26: {regions: [embodied-intelligence], featured: 3, label: "Architecting the agentic AI systems stack", title: "Architecting the Agentic AI Systems Stack: What Should Infrastructure Manage When the Unit of Work Is a Trajectory?"}  # Architecting the Agentic AI Systems Stack What Should Infrastructure Manage When the Unit 
+journals/micro/HuckelberryGZBMR26: {regions: [efficient-ml]}  # Breaking Tiny Machine Learning: Why Quantized Neural Networks Need Domain-Specific Securit
+conf/fat/QuayePRKIAR26: {regions: [ml-systems]}  # Bridging the Scale Gap: Augmenting Human Red-Teaming to Uncover Latent Risks in T2I Models
+journals/corr/abs-2606-02859: {regions: [autonomous-systems], featured: 3}  # Economy of Minds: Emerging Multi-Agent Intelligence with Economic Interactions
+conf/date/WanSCCKRR26: {regions: [physical-ai]}  # FortiSky: Enhancing Adversarial and Bit-Error Robustness for Efficient and Secure Autonomo
+journals/corr/abs-2602-15241: {regions: [hardware-agents]}  # GenAI for Systems: Recurring Challenges and Design Principles from Software to Silicon
+conf/fat/RastogiBKMRSAKM26: {regions: [ml-systems]}  # Going PLACES: Participatory Localized Red Teaming for Text-to-Image Safety in the Global S
+journals/corr/abs-2609-20614: {regions: [ml-systems]}  # Inference-Engine Fingerprinting Attacks are Practical: Exploring Model-Driven Environmenta
+journals/corr/abs-2607-20466: {regions: [hardware-agents], benchmark: true}  # JAXBench: Benchmarking Autonomous TPU Kernel Optimization
+conf/asplos/PrakashCKAKKRTK26: {regions: [efficient-ml], featured: 6, label: "Lifetime-aware edge"}  # Lifetime-Aware Design for Item-Level Intelligence at the Extreme Edge
+journals/corr/abs-2605-11333: {regions: [efficient-ml], benchmark: true}  # MLCommons Chakra: Advancing Performance Benchmarking and Co-design using Standardized Exec
+journals/micro/TschandIRKR26: {regions: [efficient-ml], benchmark: true}  # MLPerf Power: Addressing the Artificial Intelligence Power Wall
+journals/corr/abs-2607-02558: {regions: [efficient-ml]}  # MLSYSIM: First-Principles Infrastructure Modeling for Machine Learning Systems
+journals/corr/abs-2609-13134: {regions: [efficient-ml]}  # Rethinking Heterogeneous System Disaggregation for Subquadratic Attention
+journals/corr/abs-2603-28733: {regions: [hardware-agents]}  # See it to Place it: Evolving Macro Placements with Vision-Language Models
+conf/iclr/WangWKCXKRD26: {regions: [ml-systems]}  # SLM-MUX: Orchestrating Small Language Models for Reasoning
+journals/corr/abs-2601-19107: {regions: [ml-systems]}  # TinyTorch: Building Machine Learning Systems from First Principles
+conf/iros/HsiaoHSYTSKR23: {regions: [physical-ai]}  # VaPr: Variable-Precision Tensors to Accelerate Robot Motion Planning
+
+# 2025
+conf/dac/KongPKKOVORH25: {regions: [architecture]}  # 333-eDRAM - 3T Embedded DRAM Leveraging Monolithic 3D Integration of 3 Transistor Types: I
+journals/corr/abs-2503-03056: {regions: [embodied-intelligence], benchmark: true}  # A2Perf: Real-World Autonomous Agents Benchmark
+conf/nips/BergheSRC25: {regions: [efficient-ml]}  # Adaptive Surrogate Gradients for Sequential Reinforcement Learning in Spiking Neural Netwo
+journals/corr/abs-2512-11588: {regions: [ml-systems]}  # AI Benchmark Democratization and Carpentry
+journals/computer/ReddiY25: {regions: [hardware-agents], featured: 1}  # Architecture 2.0: Foundations of Artificial Intelligence Agents for Modern Computer System
+conf/hpca/PalABVBWRB25: {regions: [architecture]}  # ARTEMIS: Agile Discovery of Efficient Real-Time Systems-on-Chips in the Heterogeneous Era
+journals/corr/abs-2505-15020: {regions: [efficient-ml]}  # COSMIC: Enabling Full-Stack Co-Design and Optimization of Distributed Machine Learning Sys
+journals/corr/abs-2510-08464: {regions: [embodied-intelligence]}  # Don't Run with Scissors: Pruning Breaks VLA Models but They Can Be Recovered
+journals/corr/abs-2507-17922: {regions: [ml-systems]}  # From Seed to Harvest: Augmenting Human Creativity with AI for Red-teaming Text-to-Image Mo
+journals/queue/Reddi25: {regions: [efficient-ml]}  # Generative AI at the Edge: Challenges and Opportunities: The next phase in AI deployment
+conf/ispass/WanQDJDZRKR25: {regions: [embodied-intelligence], featured: 2, label: "Generative AI in embodied systems"}  # Generative AI in Embodied Systems: System-Level Analysis of Performance, Efficiency and Sc
+journals/corr/abs-2509-08193: {regions: [efficient-ml]}  # Lifetime-Aware Design of Item-Level Intelligence
+journals/corr/abs-2502-06982: {regions: [efficient-ml]}  # Machine Learning Fleet Efficiency: Analyzing and Optimizing Large-Scale Google TPU Systems
+journals/natmi/SloaneMKSWPR25: {regions: [ml-systems]}  # Materiality and risk in the age of pervasive AI sensors
+conf/hpca/TschandRIGH0ABC25: {regions: [efficient-ml], featured: 3, benchmark: true}  # MLPerf Power: Benchmarking the Energy Efficiency of Machine Learning Systems from μWatts t
+journals/corr/abs-2511-21549: {regions: [efficient-ml]}  # Modeling and Optimizing Performance Bottlenecks for Neuromorphic Accelerators
+journals/corr/abs-2507-16249: {regions: [hardware-agents]}  # Multi-Agent Reinforcement Learning for Sample-Efficient Deep Neural Network Mapping
+conf/asplos/ChenLWHYRL25: {regions: [physical-ai], featured: 4}  # OctoCache: Caching Voxels for Accelerating 3D Occupancy Mapping in Autonomous Systems
+journals/corr/abs-2510-22087: {regions: [hardware-agents], benchmark: true}  # QuArch: A Benchmark for Evaluating LLM Reasoning in Computer Architecture
+journals/cal/PrakashCYTGUQMGGBAPCNYR25: {regions: [hardware-agents], featured: 3, benchmark: true}  # QuArch: A Question-Answering Dataset for AI Agents in Computer Architecture
+conf/asplos/WanDIQJZKRR25: {regions: [physical-ai]}  # ReCA: Integrated Acceleration for Real-Time and Efficient Cooperative Embodied Autonomous 
+journals/dt/LiR25: {regions: [efficient-ml]}  # Robust Methods for Deep-Learning Training
+journals/corr/abs-2502-00341: {regions: [ml-systems]}  # SocratiQ: A Generative AI-Powered Learning Companion for Personalized Education and Broade
+journals/corr/abs-2511-06090: {regions: [autonomous-systems], benchmark: true}  # SWE-fficiency: Can Language Models Optimize Real-World Repositories on Real Workloads?
+journals/corr/abs-2508-20258: {regions: [hardware-agents]}  # SwizzlePerf: Hardware-Aware LLMs for GPU Kernel Performance Optimization
+
+# 2024
+conf/fat/QuayePIRKKLBTWC24: {regions: [ml-systems]}  # Adversarial Nibbler: An Open Red-Teaming Method for Identifying Diverse Harms in Text-to-I
+journals/nature/OzerKPRKWNJAKHPR24: {regions: [architecture], featured: 1, label: "Bendable RISC-V CPU"}  # Bendable non-silicon RISC-V microprocessor
+journals/dmlr/OalaMBPGKLDBYBRHAMRLSDN24: {regions: [ml-systems]}  # DMLR: Data-centric Machine Learning Research - Past, Present and Future
+journals/corr/abs-2406-02877: {regions: [ml-systems]}  # FedStaleWeight: Buffered Asynchronous Federated Learning with Fair Aggregation via Stalene
+conf/iccad/JabbourR24: {regions: [autonomous-systems], featured: 2, label: "GenAI agents: a safety perspective"}  # Generative AI Agents in Autonomous Machines: A Safety Perspective
+conf/asplos/LamJ0MGLLLRLRW024: {regions: [efficient-ml]}  # GPU-based Private Information Retrieval for On-Device Machine Learning Inference
+conf/biocas/ZhouSYFRB24: {regions: [efficient-ml], benchmark: true}  # Grand Challenge on Neural Decoding for Motor Control of non-Human Primates
+conf/dac/NeumanPR24: {regions: [physical-ai]}  # Invited: The Magnificent Seven Challenges and Opportunities in Domain-Specific Accelerator
+conf/codesisss/Reddi24: {regions: [ml-systems]}  # MLSysBook.AI: Principles and Practices of Machine Learning Systems Engineering
+conf/asplos/WanCSCBRR24: {regions: [physical-ai]}  # MulBERRY: Enabling Bit-Error Robustness for Energy-Efficient Multi-Agent Autonomous System
+conf/icra/VilchesJHWCSRNV24: {regions: [physical-ai], featured: 3, benchmark: true}  # RobotPerf: An Open-Source, Vendor-Agnostic, Benchmarking Suite for Evaluating Robotics Com
+journals/tcad/HsiaoWJGMRBWR24: {regions: [autonomous-systems]}  # Silent Data Corruption in Robot Operating System: A Case for End-to-End System-Level Fault
+journals/tmlr/LamMRW024: {regions: [efficient-ml]}  # Tabula: Efficiently Computing Nonlinear Activation Functions for Secure Neural Network Inf
+journals/corr/abs-2411-07114: {regions: [efficient-ml]}  # TinyML Security: Exploring Vulnerabilities in Resource-Constrained Machine Learning System
+conf/aaaiss/PlancherBEGKSL024: {regions: [ml-systems]}  # TinyML4D: Scaling Embedded Machine Learning Education in the Developing World
+journals/corr/abs-2405-00892: {regions: [efficient-ml], benchmark: true}  # Wake Vision: A Large-scale, Diverse Dataset and Benchmark Suite for TinyML Person Detectio
+
+# 2023
+journals/corr/abs-2305-14384: {regions: [ml-systems]}  # Adversarial Nibbler: A Data-Centric Challenge for Improving the Safety of Text-to-Image Mo
+journals/jetc/DemirkiranEWEMHBRJB23: {regions: [efficient-ml]}  # An Electro-Photonic System for Accelerating Deep Neural Networks
+conf/isca/KrishnanYPJUGBR23: {regions: [hardware-agents], featured: 2, benchmark: true}  # ArchGym: An Open-Source Gymnasium for Machine Learning Assisted Architecture Design
+conf/dac/ReddiY23: {regions: [hardware-agents]}  # Architecture 2.0: Challenges and Opportunities
+conf/dac/WanCSCRR23: {regions: [physical-ai]}  # BERRY: Bit Error Robustness for Energy-Efficient Reinforcement Learning-Based Autonomous S
+conf/ispass/PrakashCBBGWAR23: {regions: [efficient-ml], featured: 5}  # CFU Playground: Full-Stack Open-Source Framework for Tiny Machine Learning (TinyML) Accele
+conf/date/PrakashCBBGWAR23: {regions: [efficient-ml]}  # CFU Playground: Want a faster ML processor? Do it yourself!
+conf/nips/MazumderBYKRDDH23: {regions: [ml-systems], featured: 2, benchmark: true}  # DataPerf: Benchmarks for Data-Centric AI Development
+journals/corr/abs-2306-08848: {regions: [efficient-ml]}  # Datasheets for Machine Learning Sensors
+journals/tnn/NguyenR23: {regions: [ml-systems]}  # Deep Reinforcement Learning for Cyber Security
+conf/mlsys/BanburyREHTSWMP23: {regions: [efficient-ml], featured: 4}  # Edge Impulse: An MLOps Platform for Tiny Machine Learning
+journals/tecs/BoroujerdianJTKSYLVJSR23: {regions: [architecture]}  # FARSI: An Early-stage Design Space Exploration Framework to Tame the Domain-specific Syste
+journals/natmi/KarargyrisUSAGWPKZBMCGNRKXBCBEATS23: {regions: [ml-systems], featured: 3, benchmark: true, label: "MedPerf"}  # Federated benchmarking of medical artificial intelligence with MedPerf
+journals/cacm/PrakashSBMWPR23: {regions: [efficient-ml]}  # Is TinyML Sustainable?
+journals/corr/abs-2301-11899: {regions: [efficient-ml]}  # Is TinyML Sustainable? Assessing the Environmental Impacts of Machine Learning on Microcon
+journals/corr/abs-2306-09481: {regions: [efficient-ml]}  # Leveraging Residue Number System for Designing High-Precision Analog Deep Neural Network A
+journals/cacm/WardenSPKR23: {regions: [efficient-ml]}  # Machine Learning Sensors
+conf/date/HsiaoWJGMRBWR23: {regions: [autonomous-systems], featured: 1}  # MAVFI: An End-to-End Fault Analysis Framework with Anomaly Detection and Recovery for Micr
+journals/corr/abs-2304-04640: {regions: [efficient-ml], benchmark: true}  # NeuroBench: Advancing Neuromorphic Computing through Collaborative, Fair and Representativ
+conf/isca/NeumanGBPR23: {regions: [physical-ai], featured: 2}  # RoboShape: Using Topology Patterns to Scalably and Flexibly Deploy Accelerators Across Rob
+conf/iccS/NguyenNHPNRR23: {regions: [ml-systems]}  # Solving Complex Sequential Decision-Making Problems by Deep Reinforcement Learning with He
+journals/micro/ReddiM23: {regions: []}  # Special Issue on TinyML
+conf/mlsys/KwonNSYMZSCZVBM23: {regions: [efficient-ml], benchmark: true}  # XRBench: An Extended Reality (XR) Machine Learning Benchmark Suite for the Metaverse
+
+# 2022
+journals/dt/BavikadiDGHHMRS22: {regions: [efficient-ml]}  # A Survey on Machine Learning Accelerators and Evolutionary Hardware Platforms
+conf/micro/KrishnanWBWFNW022: {regions: [physical-ai]}  # Automatic Domain-Specific SoC Design for Autonomous Unmanned Aerial Vehicles
+journals/corr/abs-2201-05232: {regions: [architecture]}  # FARSI: Facebook AR System Investigator for Agile Domain-Specific System-on-Chip Exploratio
+journals/corr/abs-2207-07958: {regions: [efficient-ml], benchmark: true}  # FastML Science Benchmarks: Accelerating Real-Time Scientific Edge Machine Learning
+conf/date/WanAMJHRR22: {regions: [autonomous-systems]}  # FRL-FI: Transient Fault Analysis for Federated Reinforcement Learning-Based Navigation Sys
+conf/icra/PlancherNGKR22: {regions: [physical-ai]}  # GRiD: GPU-Accelerated Rigid Body Dynamics with Analytical Gradients
+conf/mlsys/ReddiKMDNCSTCCE22: {regions: [efficient-ml], benchmark: true}  # MLPerf Mobile Inference Benchmark: An Industry-Standard Open-Source Machine Learning Bench
+journals/corr/abs-2211-16385: {regions: [hardware-agents]}  # Multi-Agent Reinforcement Learning for Microprocessor Design Space Exploration
+conf/date/JiaYHCBWR22: {regions: [physical-ai]}  # OMU: A Probabilistic 3D Occupancy Mapping Accelerator for Real-time OctoMap at the Edge
+journals/tmlr/KrishnanLCWBFR22: {regions: [efficient-ml]}  # QuaRL: Quantization for Fast and Environmentally Sustainable Reinforcement Learning
+conf/iros/VilchesNPR22: {regions: [physical-ai]}  # RobotCore: An Open Architecture for Hardware Acceleration in ROS 2
+conf/aicas/WanLYLWRHR22: {regions: [physical-ai]}  # Robotic Computing on FPGAs: Current Progress, Research Challenges, and Opportunities
+conf/ispass/KrishnanWBJFR22: {regions: [physical-ai]}  # Roofline Model for UAVs: A Bottleneck Analysis Tool for Onboard Compute Characterization o
+conf/nips/RojasDKKRC22: {regions: [ml-systems], benchmark: true}  # The Dollar Street Dataset: Images Representing the Geographic and Socioeconomic Diversity 
+conf/aicas/NeumanPDKBMPJFC22: {regions: [physical-ai]}  # Tiny Robot Learning: Challenges and Directions for Machine Learning in Resource-Constraine
+conf/sigcse/PlancherR21: {regions: [ml-systems]}  # TinyMLedu: The Tiny Machine Learning Open Education Initiative
+conf/dac/HsiaoHF00RSK22: {regions: [autonomous-systems]}  # Zhuyi: perception processing rate estimation for safety in autonomous vehicles
+
+# 2021
+journals/ral/PlancherNBKDR21: {regions: [physical-ai]}  # Accelerating Robot Dynamics Gradients on a CPU, GPU, and FPGA
+journals/cacm/HillR21: {regions: [architecture]}  # Accelerator-level parallelism
+conf/ispass/BuchAJR21: {regions: [efficient-ml]}  # AI Tax in Mobile SoCs: End-to-end Performance Analysis of Machine Learning in Smartphones
+journals/ml/KrishnanBFFR21: {regions: [embodied-intelligence], featured: 1, benchmark: true}  # Air Learning: a deep reinforcement learning gym for autonomous aerial robot visual navigat
+conf/dac/WanAHJRR21: {regions: [autonomous-systems]}  # Analyzing and Improving Fault Tolerance of Learning-Based Navigation Systems
+journals/corr/abs-2109-05683: {regions: [physical-ai]}  # AutoSoC: Automating Algorithm-SOC Co-design for Aerial Robots
+journals/corr/abs-2102-11447: {regions: [ml-systems]}  # Data Engineering for Everyone
+journals/tcad/LengBBBZR21a: {regions: []}  # Erratum to "Predictive Guardbanding: Program-Driven Timing Margin Reduction for GPUs"
+conf/interspeech/MazumderBMWR21: {regions: [efficient-ml]}  # Few-Shot Keyword Spotting in Any Language
+conf/icml/LamW0RM21: {regions: [ml-systems]}  # Gradient Disaggregation: Breaking Privacy in Federated Learning by Reconstructing the User
+journals/corr/abs-2102-02988: {regions: [physical-ai]}  # Machine Learning-Based Automated Design Space Exploration for Autonomous Aerial Robots
+journals/corr/abs-2110-01406: {regions: [ml-systems], benchmark: true}  # MedPerf: Open Benchmarking Platform for Medical Artificial Intelligence using Federated Ev
+conf/mlsys/BanburyZFNTGRMW21: {regions: [efficient-ml]}  # MicroNets: Neural Network Architectures for Deploying TinyML Applications on Commodity Mic
+conf/nips/BanburyRTJ0HMKW21: {regions: [efficient-ml], featured: 2, benchmark: true, label: "MLPerf Tiny"}  # MLPerf Tiny Benchmark
+conf/nips/MazumderCBKCAGS21: {regions: [ml-systems], benchmark: true}  # Multilingual Spoken Words Corpus
+conf/IEEEpact/LamYBR21: {regions: [efficient-ml]}  # Precision Batching: Bitserial Decomposition for Efficient Neural Network Inference on GPUs
+journals/tcad/LengBBBZR21: {regions: [architecture]}  # Predictive Guardbanding: Program-Driven Timing Margin Reduction for GPUs
+conf/mlsys/0001GPLKR21: {regions: [efficient-ml]}  # RL-Scope: Cross-stack Profiling for Deep Reinforcement Learning Workloads
+conf/asplos/NeumanPBTDR21: {regions: [physical-ai]}  # Robomorphic computing: a design methodology for domain-specific accelerators parameterized
+conf/dac/BoroujerdianGCP21: {regions: [autonomous-systems]}  # RoboRun: A Robot Runtime to Exploit Spatial Heterogeneity
+conf/iros/DuisterhofLBRC21: {regions: [autonomous-systems]}  # Sniffy Bug: A Fully Autonomous Swarm of Gas-Seeking Nano Quadcopters in Cluttered Environm
+journals/taco/ZouZLHRGZ21: {regions: [architecture]}  # System-level Early-stage Modeling and Evaluation of IVR-assisted Processor Power Delivery 
+conf/mlsys/DavidDJRJLKNNWW21: {regions: [efficient-ml]}  # TensorFlow Lite Micro: Embedded Machine Learning for TinyML Systems
+conf/nips/GalvezDTACGKLMR21: {regions: [ml-systems], benchmark: true}  # The People's Speech: A Large-Scale Diverse English Speech Recognition Dataset for Commerci
+journals/tocs/BoroujerdianGKD22: {regions: [physical-ai]}  # The Role of Compute in Autonomous Micro Aerial Vehicles: Optimizing for Mission Time and E
+journals/micro/ReddiCKMSW21: {regions: [efficient-ml], benchmark: true}  # The Vision Behind MLPerf: Understanding AI Inference Performance
+conf/icra/DuisterhofKCBFF21: {regions: [embodied-intelligence]}  # Tiny Robot Learning (tinyRL) for Source Seeking on a Nano Quadcopter
+conf/dac/0001TRM21: {regions: [efficient-ml]}  # TinyML: Current Progress, Research Challenges, and Future Roadmap
+journals/corr/abs-2106-04008: {regions: [ml-systems]}  # Widening Access to Applied Machine Learning with TinyML
+
+# 2020
+conf/dac/TambeYWDRR0W20: {regions: [efficient-ml]}  # Algorithm-Hardware Co-Design of Adaptive Floating-Point Encodings for Resilient Deep Learn
+conf/hpca/LengBBB0GR20: {regions: [architecture]}  # Asymmetric Resilience: Exploiting Task-Level Idempotency for Transient Error Recovery in A
+journals/corr/abs-2003-04821: {regions: [efficient-ml]}  # Benchmarking TinyML Systems: Challenges and Direction
+journals/corr/abs-2006-01049: {regions: [architecture]}  # Exceeding Conservative Limits: A Consolidated Analysis on Modern Hardware Margins
+conf/hpca/RichinsDBNPPDDI20: {regions: [efficient-ml]}  # Missing the Forest for the Trees: End-to-End AI Application Performance in Edge Data Cente
+conf/isca/ReddiCKMSWABCCC20: {regions: [efficient-ml], featured: 1, benchmark: true, label: "MLPerf Inference"}  # MLPerf Inference Benchmark
+journals/corr/abs-2012-02328: {regions: [efficient-ml], benchmark: true}  # MLPerf Mobile Inference Benchmark: Why Mobile AI Benchmarking Is Hard and What to Do About
+conf/mlsys/MattsonCDCMPTWB20: {regions: [ml-systems], featured: 1, benchmark: true, label: "MLPerf Training"}  # MLPerf Training Benchmark
+journals/micro/MattsonTWWRCCDK20: {regions: [ml-systems, efficient-ml], benchmark: true}  # MLPerf: An Industry Standard Benchmark Suite for Machine Learning Performance
+journals/corr/abs-2003-00822: {regions: [efficient-ml]}  # Quantized Neural Network Inference with Precision Batching
+journals/corr/abs-2010-08678: {regions: [efficient-ml]}  # TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems
+journals/cal/KrishnanWBWFWBR20: {regions: [physical-ai]}  # The Sky Is Not the Limit: A Visual Performance Model for Cyber-Physical Co-Design in Auton
+journals/tcad/ZouLHZGRZ20: {regions: [architecture]}  # Voltage-Stacked Power Delivery Systems: Reliability, Efficiency, and Power Management
+
+# 2019
+journals/corr/abs-1909-13271: {regions: [efficient-ml]}  # AdaptivFloat: A Floating-point based Data Type for Resilient Deep Learning Inference
+journals/tocs/RichinsDBNPPDDI21: {regions: [efficient-ml]}  # AI Tax: The Hidden Cost of AI Data Center Applications
+journals/corr/abs-1906-00421: {regions: [embodied-intelligence], benchmark: true}  # Air Learning: An AI Research Platform for Algorithm-Hardware Benchmarking of Autonomous Ae
+journals/cal/LengBBBR19: {regions: [architecture]}  # Asymmetric Resilience for Accelerator-Rich Systems
+conf/hpca/ZuRLR19: {regions: [architecture]}  # Fine-Tuning the Active Timing Margin (ATM) Control Loop for Maximizing Multi-core Efficien
+conf/hpca/HillR19: {regions: [architecture]}  # Gables: A Roofline Model for Mobile SoCs
+journals/corr/abs-1910-04695: {regions: [autonomous-systems]}  # GLADAS: Gesture Learning for Advanced Driver Assistance Systems
+journals/corr/abs-1909-11236: {regions: [embodied-intelligence]}  # Learning to Seek: Autonomous Source Seeking with Deep Reinforcement Learning Onboard a Nan
+conf/iolts/GizopoulosPCR0U19: {regions: [architecture]}  # Modern Hardware Margins: CPUs, GPUs, FPGAs Recent System-Level Studies
+conf/ispass/HalpernBMDR19: {regions: [efficient-ml]}  # One Size Does Not Fit All: Quantifying and Exposing the Accuracy-Latency Trade-Off in Mach
+journals/corr/abs-1910-01055: {regions: [efficient-ml]}  # Quantized Reinforcement Learning (QUARL)
+conf/vee/CuiRZR19: {regions: [architecture]}  # Tail latency in node.js: energy efficient turbo boosting for long latency requests in even
+journals/corr/abs-1906-10513: {regions: [physical-ai]}  # The Role of Compute in Autonomous Aerial Vehicles
+
+# 2018
+conf/hpca/RichinsACR18: {regions: [architecture]}  # Amdahl's Law in Big Data Analytics: Alive and Kicking in TPCx-BB (BigBench)
+journals/micro/ChinYHGTR18: {regions: [efficient-ml]}  # Domain-Specific Approximation for Object Detection
+conf/dac/ZouLHZRZ18: {regions: [architecture]}  # Efficient and reliable power delivery in voltage-stacked manycore system with hybrid charg
+conf/micro/BoroujerdianGKC18: {regions: [physical-ai], featured: 1, benchmark: true}  # MAVBench: Micro Aerial Vehicle Benchmarking
+journals/micro/ReddiYK18: {regions: []}  # Two Billion Devices and Counting
+conf/micro/ZouLHZGRZ18: {regions: [architecture]}  # Voltage-Stacked GPUs: A Control Theory Driven Cross-Layer Solution for Practical Voltage S
+
+# 2017
+journals/micro/ZhuRARRWB17: {regions: [efficient-ml]}  # Cognitive Computing Safety: The New Horizon for Reliability / The Design and Evolution of 
+journals/micro/GencZCHR17: {regions: [physical-ai]}  # Flying IoT: Toward Low-Power Vision in the Sky
+conf/dac/ZouLZTRBWZ17: {regions: [architecture]}  # Ivory: Early-Stage Design Space Exploration Tool for Integrated Voltage Regulators
+journals/tocs/ZhuR17: {regions: [architecture]}  # Optimizing General-Purpose CPUs for Energy-Efficient Mobile Web Computing
+conf/cgo/2017: {regions: []}  # Proceedings of the 2017 International Symposium on Code Generation and Optimization, CGO 2
+journals/cacm/BailisYRZ17: {regions: []}  # Research for practice: web security and mobile web computing
+conf/hotstorage/MohanPHCR17: {regions: [architecture]}  # Storage on Your SmartPhone Uses More Energy Than You Think
+journals/micro/ZuHPR17: {regions: [architecture]}  # Ti-States: Power Management in Active Timing Margin Processors
+
+# 2016
+conf/ics/LiuYERLWWX16: {regions: [architecture]}  # Barrier-Aware Warp Scheduling for Throughput Processors
+journals/corr/KazdagliHRT16: {regions: [architecture], benchmark: true}  # EMMA: A New Platform to Evaluate Hardware-based Mobile Malware Analyses
+conf/pldi/ZhuR16: {regions: [architecture]}  # GreenWeb: language extensions for energy-efficient mobile web computing
+conf/hpca/HalpernZR16: {regions: [architecture]}  # Mobile CPU's rise to power: Quantifying the impact of generational mobile CPU design trend
+journals/micro/ReddiK16: {regions: []}  # On the Internet of Things
+conf/micro/KazdagliRT16: {regions: [architecture]}  # Quantifying and improving the efficiency of hardware-based mobile malware detectors
+journals/queue/YangRZB16: {regions: []}  # Research for Practice: Web Security and Mobile Web Computing
+conf/ics/ChachmonRCCCR16: {regions: [architecture]}  # Simulation and Analysis Engine for Scale-Out Workloads
+conf/micro/ZuHPR16: {regions: [architecture]}  # Ti-states: Processor power management in the temperature inversion region
+
+# 2015
+conf/micro/ZuLLHFR15: {regions: [architecture]}  # Adaptive guardband scheduling to improve system-level efficiency of the POWER7+
+conf/hpca/ZhuHR15: {regions: [architecture]}  # Event-based scheduling for energy-efficient QoS (eQoS) in mobile Web applications
+conf/hpca/LengZR15: {regions: [architecture]}  # GPU voltage noise: Characterization and hierarchical smoothing of spatial and temporal vol
+conf/micro/ZhuRHR15: {regions: [architecture]}  # Microarchitectural implications of event-driven server-side web applications
+conf/ispass/HalpernZPR15: {regions: [architecture]}  # Mosaic: cross-platform user-interaction record and replay for the fragmented android ecosy
+conf/micro/LengBBBR15: {regions: [architecture]}  # Safe limits on voltage reduction efficiency in GPUs: a direct measurement approach
+journals/micro/ZhuHR15: {regions: [architecture]}  # The Role of the CPU in Energy-Efficient Mobile Web Browsing
+
+# 2014
+journals/cal/ZhuSLR14: {regions: [architecture]}  # Exploiting Webpage Characteristics for Energy-Efficient Mobile Web Browsing
+conf/islped/LengZRGR14: {regions: [architecture]}  # GPUVolt: modeling and characterizing voltage noise in GPU architectures
+conf/isca/KazdagliHRT14: {regions: [architecture], benchmark: true}  # Morpheus: benchmarking computational diversity in mobile malware
+conf/isca/ZhuR14: {regions: [architecture], featured: 3}  # WebCore: Architectural support for mobile Web browsing
+
+# 2013
+conf/isca/LengHEGKAR13: {regions: [architecture]}  # GPUWattch: enabling energy optimizations in GPGPUs
+conf/hpca/ZhuR13: {regions: [architecture]}  # High-performance and energy-efficient mobile web browsing on big/little systems
+journals/micro/Reddi13: {regions: []}  # Reliability-Aware Microarchitecture Design
+series/synthesis/2013Reddi: {regions: [architecture]}  # Resilient Architecture Design for Voltage Variation
+
+# 2012
+conf/cts/Reddi12: {regions: [architecture]}  # Hardware and software co-design for robust and resilient execution
+conf/cgo/CampanoniJHRWB12: {regions: [architecture]}  # HELIX: automatic parallelization of irregular programs for chip multiprocessing
+conf/aspdac/ReddiPNB12: {regions: [architecture]}  # Robust and resilient designs from the bottom-up: Technology, CAD, circuit, and system issu
+
+# 2011
+conf/dac/BailisRGBS11: {regions: [architecture]}  # Dimetrodon: processor-level preventive thermal management via idle cycle injection
+journals/tocs/ReddiLCV11: {regions: [architecture]}  # Mobile processors for energy-efficient web search
+journals/tcad/ReddiB11: {regions: [architecture]}  # Resilient Architectures via Collaborative Design: Maximizing Commodity Processor Performan
+journals/micro/ReddiKKCSWB11: {regions: [architecture]}  # Voltage Noise in Production Processors
+
+# 2010
+journals/taco/ReddiCGSWBH10: {regions: [architecture]}  # Eliminating voltage emergencies via software-guided code transformations
+journals/micro/ReddiGHSWB10: {regions: [architecture]}  # Predicting Voltage Droops Using Recurring Program and Microarchitectural Event Activity
+conf/micro/ReddiKKCSWB10: {regions: [architecture]}  # Voltage Smoothing: Characterizing and Mitigating Voltage Noise in Production Processors vi
+conf/isca/ReddiLCV10: {regions: [architecture]}  # Web search using mobile cores: quantifying and mitigating the price of efficiency
+
+# 2009
+conf/date/GuptaRHWB09: {regions: [architecture]}  # An event-guided approach to reducing voltage noise in processors
+journals/tdsc/ShyeBMRC09: {regions: [architecture]}  # PLR: A Software Approach to Transient Fault Tolerance for Multicore Architectures
+conf/dac/ReddiGSWBC09: {regions: [architecture]}  # Software-assisted hardware reliability: abstracting circuit-level challenges to the softwa
+conf/hpca/ReddiGHWSB09: {regions: [architecture], featured: 2, label: "Voltage emergency prediction"}  # Voltage emergency prediction: Using signatures to reduce operating margins
+
+# 2007
+conf/cgo/ReddiCCS07: {regions: [architecture]}  # Persistent Code Caching: Exploiting Code Reuse Across Executions and Applications
+conf/cgo/MoseleySRGP07: {regions: [architecture]}  # Shadow Profiling: Hiding Instrumentation Costs with Parallelism
+conf/dsn/ShyeMRBC07: {regions: [architecture]}  # Using Process-Level Redundancy to Exploit Multiple Cores for Transient Fault Tolerance
+
+# 2006
+journals/micro/WuMCRCWLB06: {regions: [architecture]}  # Dynamic-Compiler-Driven Control for Microprocessor Energy and Performance
+
+# 2005
+conf/micro/WuMCRCWLB05: {regions: [architecture]}  # A Dynamic Compilation Framework for Controlling Microprocessor Energy and Performance
+conf/IEEEinteract/ShyeIMHFRC05: {regions: [architecture]}  # Analysis of path profiling information generated with performance monitoring hardware
+conf/aadebug/ShyeIRC05: {regions: [architecture]}  # Code coverage testing using hardware performance monitoring support
+conf/cf/MoseleySRIFHKSGC05: {regions: [architecture]}  # Dynamic run-time architecture techniques for enabling continuous optimization
+journals/sigarch/ReddiCC05: {regions: [architecture]}  # Persistence in dynamic code transformation systems
+conf/pldi/LukCMPKLWRH05: {regions: [architecture], featured: 4, label: "Pin"}  # Pin: building customized program analysis tools with dynamic instrumentation
+conf/europar/FigueiraR05: {regions: [architecture]}  # Topology-Based Hypercube Structures for Global Communication in Heterogeneous Networks
+
+# 2004
+conf/wcae/ReddiSCC04: {regions: [architecture]}  # PIN: a binary instrumentation tool for computer architecture research and education
