@@ -67,23 +67,25 @@ function ProfilePage() {
               </p>
               
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
-                <strong>Dr. Prof. Janapa Reddi is widely recognized for his pioneering contributions to the field</strong>, including 
+                <strong>Janapa Reddi is widely recognized for his pioneering contributions to the field</strong>, including 
                 developing the emerging field of Tiny Machine Learning (TinyML) and co-founding MLPerf as a founding member 
-                and co-chair of the Inference Working Group—now the industry-standard benchmarking suite that evaluates 
+                and co-chair of the Inference Working Group, now the industry-standard benchmarking suite that evaluates 
                 machine learning systems from megawatt to microwatt scales. 
-                These foundational works have shaped how the industry approaches efficient AI deployment and performance measurement.
+                These foundational works have shaped how the industry approaches efficient AI deployment and performance measurement. 
+                More recently, he has championed Architecture 2.0: using machine learning to design computer systems and chips, 
+                with shared datasets, models, and evaluations such as QuArch.
               </p>
 
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
-                In addition to his academic role, Dr. Prof. Janapa Reddi is deeply involved in shaping the future of machine learning 
+                In addition to his academic role, he is deeply involved in shaping the future of machine learning 
                 and edge AI technologies. He serves as Vice President and co-founder of MLCommons, a nonprofit organization 
-                dedicated to accelerating machine learning innovation. He also serves on the boards of directors for the 
+                dedicated to accelerating machine learning innovation. He also serves on the board of directors of the 
                 EDGE AI Foundation, fostering academic-industry partnerships at the edge of AI.
               </p>
 
               <p className="text-lg leading-relaxed text-gray-700">
-                Dr. Prof. Janapa Reddi is passionate about expanding access to applied machine learning and promoting diversity in STEM. 
-                His open-source book <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">"Machine Learning Systems"</a> is widely adopted by institutions worldwide, 
+                Janapa Reddi is passionate about expanding access to applied machine learning and promoting diversity in STEM. 
+                His open-source, two-volume textbook <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">"Machine Learning Systems"</a> (Harvard &amp; MIT Press) is widely adopted by institutions worldwide, 
                 and his <a href="https://www.edx.org/professional-certificate/harvardx-tiny-machine-learning" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">Tiny Machine Learning (TinyML) series on edX</a> has trained over 100,000 students globally, 
                 democratizing access to cutting-edge AI education.
               </p>
