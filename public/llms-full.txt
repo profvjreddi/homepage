@@ -5,7 +5,7 @@ Generated 2026-11-29 by scripts/exportSiteText.js.
 URL: https://vijay.seas.harvard.edu/
 
 Harvard University
-Advancing the Future of
+Research in
 Physical AI, Edge AI, ML Systems, Architecture 2.0, AI Engineering
 Physical AI
 Edge AI
@@ -13,7 +13,7 @@ ML Systems
 Architecture 2.0
 AI Engineering
 
-Machine learning systems that sense and act — from datacenter scale down to microwatt devices — and the architectures, benchmarks, and engineering practice that make them efficient, reliable, and accountable.
+I am a computer architect. My group builds and measures the systems that run machine learning, from datacenter servers to microwatt sensors, and the computers inside robots and drones. We helped create MLPerf, the benchmark the industry uses to compare ML systems, and the open courses and tools that brought TinyML into classrooms.
 
 View Research
 Recent Publications
@@ -60,7 +60,7 @@ These themes are different entry points into it, from the silicon up through the
 
 Physical AI
 
-Robots, drones, and sensor-driven systems where latency, energy, and safety are hard constraints with real-world consequences — not metrics on a chart.
+Robots, drones, and sensor-driven systems where latency, energy, and safety are hard constraints with real-world consequences, not metrics on a chart.
 
 Edge AI
 
@@ -97,22 +97,22 @@ Harvard University School of Engineering and Applied Sciences
 On sabbatical at ETH Zurich, 2026–2027
 Download CV
 
-Prof. Vijay Janapa Reddi is a Gordon McKay Professor of Engineering and Applied Sciences at Harvard University, where his research focuses on Physical AI: building the systems, architectures, and measurement infrastructure for AI that operates in the real world. As AI moves into physical environments, his work addresses the critical challenges of safety, efficiency, and rigorous evaluation. He is currently on sabbatical at ETH Zurich, hosted by the Department of Information Technology and Electrical Engineering (D-ITET), where he co-advises Master's theses and semester projects in machine learning systems and AI for system design.
+Vijay Janapa Reddi is a Gordon McKay Professor of Electrical and Computer Engineering at Harvard University. His group builds the systems, computer architectures, and measurement infrastructure for AI that operates in the physical world, where safety and energy are hard limits. He is on sabbatical at ETH Zurich for 2026–2027, hosted by the Department of Information Technology and Electrical Engineering (D-ITET), where he co-advises Master's theses and semester projects in machine learning systems and AI for system design.
 
-Janapa Reddi is widely recognized for his pioneering contributions to the field, including developing the emerging field of Tiny Machine Learning (TinyML) and co-founding MLPerf as a founding member and co-chair of the Inference Working Group, now the industry-standard benchmarking suite that evaluates machine learning systems from megawatt to microwatt scales. These foundational works have shaped how the industry approaches efficient AI deployment and performance measurement. More recently, he has championed Architecture 2.0: using machine learning to design computer systems and chips, with shared datasets, models, and evaluations such as QuArch.
+Janapa Reddi helped start MLPerf as a founding member and co-chaired its Inference Working Group. MLPerf is now the benchmark suite the industry uses to compare machine learning systems, from datacenter accelerators to microcontrollers. He also helped turn TinyML into a field, through the MLPerf Tiny benchmark, the TensorFlow Lite Micro paper, and the HarvardX TinyML course series. His current work, Architecture 2.0, uses machine learning to design computer systems and chips, with shared datasets and evaluations such as QuArch.
 
-In addition to his academic role, he is deeply involved in shaping the future of machine learning and edge AI technologies. He serves as Vice President and co-founder of MLCommons, a nonprofit organization dedicated to accelerating machine learning innovation. He also serves on the board of directors of the EDGE AI Foundation, fostering academic-industry partnerships at the edge of AI.
+He is Vice President and a co-founder of MLCommons, the nonprofit that runs MLPerf, and serves on the board of directors of the EDGE AI Foundation.
 
-Janapa Reddi is passionate about expanding access to applied machine learning and promoting diversity in STEM. His open-source, two-volume textbook "Machine Learning Systems" (Harvard & MIT Press) is widely adopted by institutions worldwide, and his Tiny Machine Learning (TinyML) series on edX has trained over 100,000 students globally, democratizing access to cutting-edge AI education.
+He writes and teaches in the open. His two-volume textbook Machine Learning Systems (Harvard & MIT Press) is free to read online, and his TinyML series on edX has reached more than 100,000 learners.
 
-Pioneering Contributions
+Selected Contributions
 Tiny Machine Learning (TinyML)
 
-Developed and pioneered the field of TinyML, enabling AI on ultra-low-power devices and IoT systems.
+Co-created MLPerf Tiny and the HarvardX TinyML series, which brought machine learning on microcontrollers into courses and labs.
 
 MLPerf Benchmarks
 
-Founding member and co-chair of the Inference Working Group, building the industry-standard benchmarking suite for ML systems across all scales.
+Founding member of MLPerf and co-chair of its Inference Working Group.
 
 Education
 Ph.D. in Computer Science
@@ -132,7 +132,7 @@ Board of Directors
 
 Contact & CV
 
-For detailed information about publications, awards, and professional experience, please refer to my curriculum vitae.
+The CV lists publications, awards, and professional experience.
 
 Download CV
 Get in Touch
@@ -209,60 +209,36 @@ The only constant in computer systems is change. Each new generation of hardware
 Physical AI Systems
 Current Focus
 
-As AI moves into the physical world, safety and efficiency become hard requirements. Building the systems, architectures, and measurement infrastructure that enable AI to operate reliably in real-world environments.
+Robots, drones, and other machines that act in the world need computing that is safe, fast, and frugal with energy. The group builds that computing and the benchmarks that measure it.
 
 Key Contributions
 2019
 Machine Learning Systems
 
-Combined machine learning with systems expertise to bring AI inference to microcontrollers and ultra-low-power devices. This work helped democratize AI and established reproducible ML benchmarking standards.
+Brought machine learning inference to microcontrollers and other ultra-low-power devices, and helped build MLPerf, the shared benchmarks that let anyone reproduce and compare ML system results.
 
 Key Contributions
 2013
 Mobile & Embedded Computing
 
-Focused on real-time performance and energy efficiency in mobile and embedded platforms, while beginning to explore mission-aware systems. This work laid the groundwork for edge intelligence in physical environments.
+Studied real-time performance and energy efficiency on mobile and embedded platforms, from web browsing on phones to early work on computing for drones.
 
 Key Contributions
 2008
 Microprocessor Design
 
-Expanded into understanding how systems fail and how to build robust, energy-efficient computing platforms. This work on reliability and power optimization became essential as computing moved into battery-powered and safety-critical applications.
+Studied how processors fail under voltage noise and how to build reliable, energy-efficient chips. The same questions returned when computing moved into phones, drones, and other battery-powered machines.
 
 Key Contributions
 2003
 Compiler Technology
 
-Started with compiler optimizations and performance analysis, focusing on how software and hardware interact to achieve optimal execution. This foundation in understanding the full computing stack became crucial for all subsequent work.
+Started with dynamic compilers and performance analysis, including the Pin instrumentation tool, studying how software and hardware interact while a program runs.
 
 Key Contributions
-Research Synthesis
-
-How It All Connects
-
-Each research phase built systematically toward intelligent systems that can operate autonomously in the real world. From compilation tools to agentic AI systems, the common thread is treating complex systems as coordination problems that span multiple layers of the computing stack.
-
-Core Principles
-
-Systems thinking: Every problem spans hardware, software, and runtime
-
-Adaptive execution: Systems must respond to changing conditions
-
-Real-world deployment: Research must translate to practical impact
-
-Evolution Path
-
-Foundation: Dynamic instrumentation and runtime adaptation
-
-Scaling: Energy-aware systems for mobile and embedded platforms
-
-Intelligence: ML systems that bridge research and deployment
-
-Autonomy: Physical AI systems that act safely in the real world
-
 Working with the Group
 
-Undergraduates are welcome, and joining a project is a real commitment. Other collaborations — academic, industry, or visiting — are welcome too.
+Undergraduates are welcome, and joining a project is a real commitment. Other collaborations, whether academic, industry, or visiting, are welcome too.
 
 Undergraduate research
 Other collaborations
@@ -274,19 +250,19 @@ URL: https://vijay.seas.harvard.edu/teaching
 
 Teaching
 
-Democratizing access to education from silicon to software—covering hardware design, systems optimization, and machine learning deployment—through innovative courses, open-source materials, and global outreach initiatives.
+Courses, an open textbook, and online programs that teach how computing systems are built, from logic gates to machine learning systems on microcontrollers and in datacenters.
 
 100,000+
-Students Trained
-Global
-Reach & Access
-Open Source
-Educational Materials
+TinyML learners on edX
+2
+Textbook volumes, free online
+6
+Courses taught at Harvard and UT Austin
 Core Educational Resources
 Machine Learning Systems
 Free
 
-Open-source, two-volume textbook (Harvard & MIT Press) on designing, building, and scaling machine learning systems. Widely adopted by institutions worldwide.
+Open-source, two-volume textbook (Harvard & MIT Press) on designing, building, and scaling machine learning systems.
 
 Read Online at mlsysbook.ai
 Volume I: Introduction to Machine Learning Systems
@@ -294,14 +270,14 @@ Volume II: Scaling Machine Learning Systems
 TinyML Professional Certificate
 edX
 
-Comprehensive course series on Tiny Machine Learning, training over 100,000 students globally in deploying AI on ultra-low-power devices and IoT systems.
+A course series on tiny machine learning that has reached more than 100,000 learners. Students train models and deploy them on microcontrollers.
 
 Enroll on edX
 Professional Certificate Program · Self-paced · Beginner to Advanced
 TinyML Outreach & Community
 Global TinyML Initiative
 
-Community-driven initiatives focused on expanding TinyML education globally, fostering academic-industry partnerships, and promoting diversity in STEM through accessible AI education.
+A community effort to teach TinyML worldwide through shared course materials, workshops, and university-industry partnerships. TinyML4D brings the material to universities in the developing world.
 
 Community Building
 Educational Resources
@@ -309,7 +285,7 @@ Industry Partnerships
 Visit TinyML Site
 Courses Taught
 
-My teaching portfolio covers the full computing stack, from low-level hardware to high-level AI systems. The courses build upon one another to provide a comprehensive understanding of how modern intelligent systems are built from the ground up.
+The courses cover the computing stack from digital logic to machine learning systems. Each one builds on the layer below it.
 
 Intelligent Systems
 Machine Learning Systems
@@ -345,25 +321,25 @@ ES 50 (Harvard)
 Principles of electrical engineering, including circuit analysis, signals, and electronic systems design.
 
 Teaching Philosophy
-Democratizing Access
+Open by Default
 
-Making cutting-edge machine learning systems education accessible to learners worldwide through open-source materials and free online courses.
+The textbook and the TinyML courses are free online, so a student anywhere can learn from the same material as a student at Harvard.
 
-Practical Application
+Learn by Building
 
-Bridging theory and practice by focusing on real-world implementations and hands-on experience with ML systems deployment.
+Students learn a system by building it, from training a model to running it on a microcontroller they can hold.
 
-Industry Relevance
+Keep Pace with the Field
 
-Ensuring curriculum stays current with industry needs and emerging technologies in machine learning systems and edge AI.
+The textbook is revised as practice changes, so students learn the systems engineers build today.
 
-Global Community
+Measure What You Build
 
-Building a diverse, inclusive community of learners and practitioners advancing the field of machine learning systems.
+Every system students build gets measured. A performance claim without a measurement does not count.
 
 Get Involved
 
-Interested in collaborating on educational initiatives, adopting course materials, or contributing to the TinyML community? Let's connect.
+Instructors who want to adopt the textbook or the TinyML materials, or to contribute to them, are welcome to get in touch.
 
 Contact for Collaboration
 
@@ -397,7 +373,7 @@ You should be able to name a project or a research question, even if it's still 
 
 A mentor who has agreed
 
-Someone in the group — often a PhD student — has to have said yes. Please do approach people. A friendly conversation is not the same as a match.
+Someone in the group, often a PhD student, has to have said yes. Please do approach people. A friendly conversation is not the same as a match.
 
 An explicit agreement
 
@@ -409,7 +385,7 @@ What the work is like
 
 You should own a real piece of the work, not watch from the side or loosely help with someone else's project.
 
-Research is messy. Things break. Staying with it when it's hard is most of the job — not only showing up when it's going well.
+Research is messy. Things break. Staying with it when it's hard is most of the job, not only showing up when it's going well.
 
 You don't need to arrive as an expert. Curiosity, a willingness to learn, and showing up reliably matter more than already knowing everything.
 
@@ -419,7 +395,7 @@ PhD students and other mentors put a lot of time into undergraduate researchers.
 
 How to start
 
-Look at the research and recent publications. Then write me — or a group member, if you already know one. I can route you. A first email needs four things:
+Look at the research and recent publications. Then write to me, or to a group member if you already know one. I can route you. A first email needs four things:
 
 Who you are, in one line. Year, major, maybe a class you took.
 One thing you actually read, used, or got stuck on, and a question about it. The question can be naive. It cannot be fake.
@@ -471,7 +447,7 @@ Students who like building and who like measuring. Most of this work rewards som
 Research Areas & Project Ideas
 Expand all
 
-Each card is a research area I am actively working in, not a fixed assignment. The bullets inside are starter ideas — examples of the kinds of work that fit — not a required checklist. You can take one of those ideas, reshape it, combine threads, or propose something of your own in the same space. A thoughtful proposal inside one of these areas matters more than matching a bullet point.
+Each card is a research area I am actively working in, not a fixed assignment. The bullets inside are starter ideas, examples of the kinds of work that fit, not a required checklist. You can take one of those ideas, reshape it, combine threads, or propose something of your own in the same space. A thoughtful proposal inside one of these areas matters more than matching a bullet point.
 
 1
 MLPerf EDU: A Benchmark Suite Built for the Classroom
@@ -485,7 +461,7 @@ Open Source
 2
 Architecture 2.0: Machine Learning for Chip and System Design
 
-An open research area, not a single fixed project. Threads include datasets, learning algorithms, and agent harnesses — take a starter idea below or propose your own cut inside this space.
+An open research area, not a single fixed project. Threads include datasets, learning algorithms, and agent harnesses. Take a starter idea below or propose your own cut inside this space.
 
 Architecture 2.0
 Datasets
@@ -503,7 +479,7 @@ Education
 4
 Tiny Agents: On-Device Agency Under Hard Constraints
 
-TinyML put inference on microcontrollers. The next step is agents that sense, decide, and act on the device — without calling the cloud for every thought.
+TinyML put inference on microcontrollers. The next step is agents that sense, decide, and act on the device without calling the cloud for every thought.
 
 TinyML
 Agents
@@ -521,7 +497,7 @@ Hardware
 6
 AI Engineering as a Discipline: Curriculum and Tooling
 
-If AI engineering is becoming its own discipline, it needs a pedagogy and a toolchain. Neither exists yet.
+If AI engineering is becoming its own discipline, it needs a pedagogy and a toolchain. Both are still taking shape.
 
 AI Engineering
 Evaluation
@@ -561,7 +537,7 @@ URL: https://vijay.seas.harvard.edu/contact
 
 Contact
 
-I welcome thoughtful inquiries from students, researchers, industry partners, and media. Please review the guidelines below before writing.
+I read messages from students, researchers, industry partners, and journalists. The notes below make a useful reply more likely.
 
 Currently on sabbatical at ETH Zurich (2026–2027)
 
@@ -577,19 +553,19 @@ Working with the group
 →
 Before You Reach Out
 
-Please do your homework first. I receive many inquiries daily, and I can provide the most helpful response when you've taken time to:
+A specific message gets a specific answer. I receive many inquiries each day. Before writing:
 
 Review my research areas and recent publications
 Explore my teaching materials and course offerings
 Check if your question is already answered on this website
 Be specific about what you're looking for or how I can help
 
-I do my best to reply to all thoughtful, well-researched inquiries.
+I try to answer every message that shows its writer has read the site.
 
 Schedule a Meeting
 Book Time Directly
 
-For meeting requests, please use my scheduling system to find available times. This helps streamline the process and ensures we can connect efficiently.
+To request a meeting, pick a time on my calendar. Undergraduates writing for the first time should email instead.
 
 Please include a brief agenda or purpose for our meeting when booking.
 
@@ -635,13 +611,13 @@ Conference talks, interviews, and media requests
 
 Response Expectations
 What to Expect
-• I aim to respond within 1-2 weeks
+• I aim to respond within one to two weeks
 • Detailed inquiries receive priority
 • I may suggest alternative resources if appropriate
-How to Help Me Help You
+Making a Reply Easy
 • Be specific about your request
 • Include relevant background information
-• Suggest 2-3 meeting time options
+• Suggest two or three meeting times
 
 ---
 

@@ -57,7 +57,7 @@ function ProfilePage() {
           <div className="prose prose-lg max-w-none">
             <div className="bg-gray-50 rounded-lg p-8 mb-8">
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
-                Vijay Janapa Reddi is a Gordon McKay Professor of Engineering and Applied Sciences at Harvard
+                Vijay Janapa Reddi is a Gordon McKay Professor of Electrical and Computer Engineering at Harvard
                 University. His group builds the systems, computer architectures, and measurement
                 infrastructure for AI that operates in the physical world, where safety and energy are hard
                 limits. He is on sabbatical at ETH Zurich for 2026–2027, hosted by the Department of
