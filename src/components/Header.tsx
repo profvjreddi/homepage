@@ -11,7 +11,7 @@ function Header() {
     { path: "/publications", label: "Publications" },
     { path: "/teaching", label: "Teaching" },
     { path: "/blog", label: "Blog" },
-    { path: "/profile", label: "Profile" },
+    { path: "/profile", label: "About" },
     { path: "/join", label: "Join" },
     { path: "/contact", label: "Contact" },
   ];

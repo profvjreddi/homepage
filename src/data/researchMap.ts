@@ -13,13 +13,14 @@ export type AreaId = 'arch' | 'mlsys' | 'agents';
 export const AREAS: Record<AreaId, { name: string; short: string; color: string }> = {
   arch: { name: 'Computer Architecture', short: 'Computer Architecture', color: '#3B6FD8' },
   mlsys: { name: 'Machine Learning Systems', short: 'ML Systems', color: '#D9A21B' },
-  agents: { name: 'Autonomous Systems & AI Agents', short: 'Autonomous Systems & AI Agents', color: '#2E9E6A' },
+  agents: { name: 'Autonomous Agents', short: 'Autonomous Agents', color: '#2E9E6A' },
 };
 
 /** Publication filter values used before the areas were renamed. */
 export const LEGACY_AREA_NAMES: Record<string, string> = {
   'Autonomous Agents': AREAS.agents.name,
   'AI Agents': AREAS.agents.name,
+  'Autonomous Systems & AI Agents': AREAS.agents.name,
 };
 
 export interface MapRegion {
@@ -53,7 +54,7 @@ export const REGIONS: MapRegion[] = [
   },
   {
     id: 'autonomous-systems',
-    label: 'Autonomous systems',
+    label: 'Autonomous agents',
     areas: ['agents'],
     blurb: 'How autonomous machines and AI agents behave, fail, and stay safe.',
   },

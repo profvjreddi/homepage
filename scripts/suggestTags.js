@@ -82,7 +82,7 @@ async function claudeSuggest(untagged, tagged, regions) {
     output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
     system:
       "You tag Prof. Vijay Janapa Reddi's publications with regions of his research map. " +
-      'The map has three areas: Computer Architecture, Machine Learning Systems, and Autonomous Systems & AI Agents. ' +
+      'The map has three areas: Computer Architecture, Machine Learning Systems, and Autonomous Agents (robots, drones, learned policies, and AI agents). ' +
       'Region ids and areas: physical-ai = all three; architecture = architecture only; ml-systems = ML systems only; ' +
       'autonomous-systems = autonomy/agents only; efficient-ml = architecture + ML systems; ' +
       'hardware-agents = architecture + agents (AI for chip and system design); ' +

@@ -18,7 +18,7 @@ const LABELS: Record<string, { x: number; y: number; lines: string[]; size?: num
   'physical-ai': { x: 300, y: 214, lines: ['Physical AI'], size: 12.5 },
   architecture: { x: 170, y: 150, lines: ['Computer', 'architecture'] },
   'ml-systems': { x: 430, y: 150, lines: ['ML', 'systems'] },
-  'autonomous-systems': { x: 300, y: 352, lines: ['Autonomous', 'systems'] },
+  'autonomous-systems': { x: 300, y: 352, lines: ['Autonomous', 'agents'] },
   'efficient-ml': { x: 300, y: 122, lines: ['Efficient', 'ML'] },
   'hardware-agents': { x: 234, y: 254, lines: ['Arch', '2.0'], size: 12.5 },
   'embodied-intelligence': { x: 366, y: 254, lines: ['Embodied', 'AI'], size: 12.5 },
