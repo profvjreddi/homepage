@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Lightbulb, Link2 } from 'lucide-react';
 import ResearchMap from '../components/ResearchMap';
 
 function Research() {
@@ -102,8 +101,8 @@ function Research() {
                       </span>
                     </div>
                     <p className="text-gray-600 mb-6 leading-relaxed">
-                      As AI moves into the physical world, safety and efficiency become hard requirements. 
-                      Building the systems, architectures, and measurement infrastructure that enable AI to operate reliably in real-world environments.
+                      Robots, drones, and other machines that act in the world need computing that is safe, fast,
+                      and frugal with energy. The group builds that computing and the benchmarks that measure it.
                     </p>
                     <button
                       onClick={() => toggleSection('2024-present')}
@@ -127,7 +126,7 @@ function Research() {
                         className="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-100"
                       >
                         <p className="text-sm text-gray-700 mb-4 italic font-medium">
-                          <strong className="text-gray-900">Approach:</strong> Treating AI deployment as a full-stack systems problem—defining how embodied and agentic AI systems execute, how we measure their behavior, and what architectural patterns enable safe, efficient operation in the real world.
+                          <strong className="text-gray-900">Approach:</strong> Treat AI deployment as a full-stack systems problem, from how embodied and agentic AI systems execute to how their behavior is measured and which architectures keep them safe and efficient.
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
@@ -175,8 +174,8 @@ function Research() {
                       </div>
                     </div>
                     <p className="text-gray-600 mb-6 leading-relaxed">
-                      Combined machine learning with systems expertise to bring AI inference to microcontrollers and ultra-low-power devices. 
-                      This work helped democratize AI and established reproducible ML benchmarking standards.
+                      Brought machine learning inference to microcontrollers and other ultra-low-power devices, and
+                      helped build MLPerf, the shared benchmarks that let anyone reproduce and compare ML system results.
                     </p>
                     <button
                       onClick={() => toggleSection('2019-2024')}
@@ -200,7 +199,7 @@ function Research() {
                         className="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-100"
                       >
                         <p className="text-sm text-gray-700 mb-4 italic font-medium">
-                          <strong className="text-gray-900">Approach:</strong> Positioned ML deployment as a full-stack systems problem—emphasizing runtime efficiency, hardware awareness, and data quality over model-centric design alone.
+                          <strong className="text-gray-900">Approach:</strong> Treated ML deployment as a full-stack systems problem, where runtime efficiency, hardware, and data quality matter as much as the model.
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
@@ -248,8 +247,8 @@ function Research() {
                       </div>
                     </div>
                     <p className="text-gray-600 mb-6 leading-relaxed">
-                      Focused on real-time performance and energy efficiency in mobile and embedded platforms, while beginning to explore mission-aware systems. 
-                      This work laid the groundwork for edge intelligence in physical environments.
+                      Studied real-time performance and energy efficiency on mobile and embedded platforms, from web
+                      browsing on phones to early work on computing for drones.
                     </p>
                     <button
                       onClick={() => toggleSection('2013-2018')}
@@ -273,7 +272,7 @@ function Research() {
                         className="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-100"
                       >
                         <p className="text-sm text-gray-700 mb-4 italic font-medium">
-                          <strong className="text-gray-900">Approach:</strong> Treated resource constraints not as limitations but as system-level design primitives, with a focus on responsiveness, low-latency interaction, and mission-aligned execution.
+                          <strong className="text-gray-900">Approach:</strong> Treated energy and latency limits as design inputs rather than obstacles, and judged a system by whether it met the user's or the mission's deadline.
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
@@ -321,8 +320,9 @@ function Research() {
                       </div>
                     </div>
                     <p className="text-gray-600 mb-6 leading-relaxed">
-                      Expanded into understanding how systems fail and how to build robust, energy-efficient computing platforms. 
-                      This work on reliability and power optimization became essential as computing moved into battery-powered and safety-critical applications.
+                      Studied how processors fail under voltage noise and how to build reliable, energy-efficient
+                      chips. The same questions returned when computing moved into phones, drones, and other
+                      battery-powered machines.
                     </p>
                     <button
                       onClick={() => toggleSection('2008-2013')}
@@ -346,7 +346,7 @@ function Research() {
                         className="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-100"
                       >
                         <p className="text-sm text-gray-700 mb-4 italic font-medium">
-                          <strong className="text-gray-900">Approach:</strong> Redefined architectural reliability and energy efficiency as a coordination problem spanning compiler, runtime, and hardware, enabling adaptation to environmental and workload variability.
+                          <strong className="text-gray-900">Approach:</strong> Treated reliability and energy efficiency as a problem shared by the compiler, the runtime, and the hardware, so a chip could adapt as its workload and operating conditions changed.
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
@@ -394,8 +394,8 @@ function Research() {
                       </div>
                     </div>
                     <p className="text-gray-600 mb-6 leading-relaxed">
-                      Started with compiler optimizations and performance analysis, focusing on how software and hardware interact to achieve optimal execution. 
-                      This foundation in understanding the full computing stack became crucial for all subsequent work.
+                      Started with dynamic compilers and performance analysis, including the Pin instrumentation
+                      tool, studying how software and hardware interact while a program runs.
                     </p>
                     <button
                       onClick={() => toggleSection('2003-2008')}
@@ -419,7 +419,7 @@ function Research() {
                         className="mt-6 p-6 bg-gray-50 rounded-lg border border-gray-100"
                       >
                         <p className="text-sm text-gray-700 mb-4 italic font-medium">
-                          <strong className="text-gray-900">Approach:</strong> Framed compilation as a dynamic, system-aware process—moving beyond static optimization to design tooling that integrates tightly with runtime behavior and architectural context.
+                          <strong className="text-gray-900">Approach:</strong> Treated compilation as work that continues while a program runs, with tools that watch runtime behavior and adapt to the hardware.
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
@@ -451,72 +451,6 @@ function Research() {
             </div>
           </div>
 
-          {/* Research Synthesis Section */}
-          <div className="relative max-w-4xl mx-auto mt-12">
-              <div className="absolute left-8 top-0 h-16 w-0.5 bg-gray-200" aria-hidden="true"></div>
-              <div className="relative">
-                  <div className="absolute left-8 top-8 transform -translate-x-1/2 z-10 hidden md:block">
-                      <div className="bg-[#A51C30] p-3 rounded-full shadow-md">
-                          <Link2 className="text-white h-6 w-6" />
-                      </div>
-                  </div>
-                  <div className="ml-0 md:ml-20 bg-white rounded-2xl shadow-lg border-2 border-[#A51C30] p-10 relative">
-                      <div className="absolute top-8 right-8">
-                          <div className="bg-[#A51C30] p-3 rounded-full shadow-md">
-                              <Lightbulb className="text-white h-6 w-6" />
-                          </div>
-                      </div>
-                      <h2 className="text-3xl font-bold text-gray-900">Research Synthesis</h2>
-                      <p className="text-lg text-[#A51C30] font-semibold mt-1 mb-6">How It All Connects</p>
-                      <p className="text-gray-700 max-w-4xl leading-relaxed mb-10">
-                        Each research phase built systematically toward intelligent systems that can operate
-                        autonomously in the real world. From compilation tools to agentic AI systems, the common
-                        thread is treating complex systems as coordination problems that span multiple layers of the
-                        computing stack.
-                      </p>
-                      <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
-                          <div>
-                              <h3 className="text-xl font-bold text-gray-900 mb-4">Core Principles</h3>
-                              <ul className="space-y-3">
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Systems thinking:</strong> Every problem spans hardware, software, and runtime</p>
-                                  </li>
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Adaptive execution:</strong> Systems must respond to changing conditions</p>
-                                  </li>
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Real-world deployment:</strong> Research must translate to practical impact</p>
-                                  </li>
-                              </ul>
-                          </div>
-                          <div>
-                              <h3 className="text-xl font-bold text-gray-900 mb-4">Evolution Path</h3>
-                              <ul className="space-y-3">
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Foundation:</strong> Dynamic instrumentation and runtime adaptation</p>
-                                  </li>
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Scaling:</strong> Energy-aware systems for mobile and embedded platforms</p>
-                                  </li>
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Intelligence:</strong> ML systems that bridge research and deployment</p>
-                                  </li>
-                                  <li className="flex items-start">
-                                      <div className="w-2 h-2 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                                      <p className="text-gray-600"><strong className="text-gray-800">Autonomy:</strong> Physical AI systems that act safely in the real world</p>
-                                  </li>
-                              </ul>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-          </div>
         </div>
       </div>
 
@@ -527,7 +461,7 @@ function Research() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Working with the Group</h2>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
               Undergraduates are welcome, and joining a project is a real commitment.
-              Other collaborations — academic, industry, or visiting — are welcome too.
+              Other collaborations, whether academic, industry, or visiting, are welcome too.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

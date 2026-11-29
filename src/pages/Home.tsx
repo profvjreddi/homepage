@@ -19,7 +19,7 @@ const focusAreas = [
     title: 'Physical AI',
     region: 'physical-ai',
     blurb:
-      'Robots, drones, and sensor-driven systems where latency, energy, and safety are hard constraints with real-world consequences — not metrics on a chart.',
+      'Robots, drones, and sensor-driven systems where latency, energy, and safety are hard constraints with real-world consequences, not metrics on a chart.',
     icon: (
       <path
         strokeLinecap="round"
@@ -100,13 +100,14 @@ function Home() {
                 </span>
               </div>
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-                Advancing the Future of{' '}
+                Research in{' '}
                 <RotatingText items={researchThemes} className="text-[#A51C30]" />
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Machine learning systems that sense and act — from datacenter scale down to microwatt
-                devices — and the architectures, benchmarks, and engineering practice that make them
-                efficient, reliable, and accountable.
+                I am a computer architect. My group builds and measures the systems that run machine
+                learning, from datacenter servers to microwatt sensors, and the computers inside robots
+                and drones. We helped create MLPerf, the benchmark the industry uses to compare ML
+                systems, and the open courses and tools that brought TinyML into classrooms.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/research" className="bg-[#A51C30] text-white px-6 py-3 rounded-lg font-medium hover:bg-[#8B1A2B] transition-colors text-center">

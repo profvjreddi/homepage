@@ -68,7 +68,7 @@ function Join() {
             <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-[#A51C30]">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">A mentor who has agreed</h3>
               <p className="text-gray-600">
-                Someone in the group — often a PhD student — has to have said yes. Please
+                Someone in the group, often a PhD student, has to have said yes. Please
                 do approach people. A friendly conversation is not the same as a match.
               </p>
             </div>
@@ -101,7 +101,7 @@ function Join() {
             </p>
             <p>
               Research is messy. Things break. Staying with it when it&apos;s hard is most
-              of the job — not only showing up when it&apos;s going well.
+              of the job, not only showing up when it&apos;s going well.
             </p>
             <p>
               You don&apos;t need to arrive as an expert. Curiosity, a willingness to learn,
@@ -134,7 +134,7 @@ function Join() {
             <Link to="/publications" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">
               publications
             </Link>
-            . Then write me — or a group member, if you already know one. I can route you.
+            . Then write to me, or to a group member if you already know one. I can route you.
             A first email needs four things:
           </p>
           <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4 mb-6 max-w-3xl">

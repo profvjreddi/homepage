@@ -11,8 +11,8 @@ function Contact() {
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Contact</h1>
             <div className="w-24 h-1 bg-[#A51C30]"></div>
             <p className="text-lg text-gray-600 mt-6">
-              I welcome thoughtful inquiries from students, researchers, industry partners, and media.
-              Please review the guidelines below before writing.
+              I read messages from students, researchers, industry partners, and journalists. The notes
+              below make a useful reply more likely.
             </p>
           </div>
 
@@ -68,7 +68,7 @@ function Contact() {
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Before You Reach Out</h2>
             <div className="space-y-4">
               <p className="text-gray-700">
-                <strong>Please do your homework first.</strong> I receive many inquiries daily, and I can provide the most helpful response when you've taken time to:
+                <strong>A specific message gets a specific answer.</strong> I receive many inquiries each day. Before writing:
               </p>
               <ul className="list-disc list-inside space-y-2 text-gray-700 ml-4">
                 <li>Review my research areas and recent publications</li>
@@ -77,7 +77,7 @@ function Contact() {
                 <li>Be specific about what you're looking for or how I can help</li>
               </ul>
               <p className="text-gray-700">
-                <strong>I do my best to reply to all thoughtful, well-researched inquiries.</strong>
+                <strong>I try to answer every message that shows its writer has read the site.</strong>
               </p>
             </div>
           </div>
@@ -90,8 +90,8 @@ function Contact() {
                 <div className="mb-6 md:mb-0 md:mr-8">
                   <h3 className="text-xl font-semibold text-gray-900 mb-3">Book Time Directly</h3>
                   <p className="text-gray-700 mb-4">
-                    For meeting requests, please use my scheduling system to find available times. 
-                    This helps streamline the process and ensures we can connect efficiently.
+                    To request a meeting, pick a time on my calendar. Undergraduates writing for the first
+                    time should email instead.
                   </p>
                   <p className="text-sm text-gray-600">
                     Please include a brief agenda or purpose for our meeting when booking.
@@ -242,17 +242,17 @@ function Contact() {
               <div>
                 <h3 className="font-semibold text-gray-900 mb-2">What to Expect</h3>
                 <ul className="space-y-2 text-gray-700">
-                  <li>• I aim to respond within 1-2 weeks</li>
+                  <li>• I aim to respond within one to two weeks</li>
                   <li>• Detailed inquiries receive priority</li>
                   <li>• I may suggest alternative resources if appropriate</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-gray-900 mb-2">How to Help Me Help You</h3>
+                <h3 className="font-semibold text-gray-900 mb-2">Making a Reply Easy</h3>
                 <ul className="space-y-2 text-gray-700">
                   <li>• Be specific about your request</li>
                   <li>• Include relevant background information</li>
-                  <li>• Suggest 2-3 meeting time options</li>
+                  <li>• Suggest two or three meeting times</li>
                 </ul>
               </div>
             </div>

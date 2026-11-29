@@ -152,7 +152,7 @@ function EthSabbatical() {
           </div>
           <p className="text-gray-600 mb-8 max-w-3xl">
             Each card is a research area I am actively working in, not a fixed assignment. The
-            bullets inside are starter ideas — examples of the kinds of work that fit — not a
+            bullets inside are starter ideas, examples of the kinds of work that fit, not a
             required checklist. You can take one of those ideas, reshape it, combine threads, or
             propose something of your own in the same space. A thoughtful proposal inside one of
             these areas matters more than matching a bullet point.
@@ -230,7 +230,7 @@ function EthSabbatical() {
                               Example directions
                             </h4>
                             <p className="text-xs text-gray-500 mb-2">
-                              Starter ideas in this area — not a required checklist. Your own angle in the same space is welcome.
+                              Starter ideas in this area, not a required checklist. Your own angle in the same space is welcome.
                             </p>
                             <ul className="space-y-2">
                               {project.whatYouBuild.map((item) => (

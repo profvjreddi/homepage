@@ -57,51 +57,49 @@ function ProfilePage() {
           <div className="prose prose-lg max-w-none">
             <div className="bg-gray-50 rounded-lg p-8 mb-8">
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
-                Prof. Vijay Janapa Reddi is a Gordon McKay Professor of Engineering and Applied Sciences at Harvard University, 
-                where his research focuses on Physical AI: building the systems, architectures, and measurement infrastructure 
-                for AI that operates in the real world. As AI moves into physical environments, his work addresses the 
-                critical challenges of safety, efficiency, and rigorous evaluation. He is currently
-                on sabbatical at ETH Zurich, hosted by the Department of Information Technology and
-                Electrical Engineering (D-ITET), where he co-advises Master&apos;s theses and
-                semester projects in machine learning systems and AI for system design.
+                Vijay Janapa Reddi is a Gordon McKay Professor of Engineering and Applied Sciences at Harvard
+                University. His group builds the systems, computer architectures, and measurement
+                infrastructure for AI that operates in the physical world, where safety and energy are hard
+                limits. He is on sabbatical at ETH Zurich for 2026–2027, hosted by the Department of
+                Information Technology and Electrical Engineering (D-ITET), where he co-advises
+                Master&apos;s theses and semester projects in machine learning systems and AI for system
+                design.
               </p>
               
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
-                <strong>Janapa Reddi is widely recognized for his pioneering contributions to the field</strong>, including 
-                developing the emerging field of Tiny Machine Learning (TinyML) and co-founding MLPerf as a founding member 
-                and co-chair of the Inference Working Group, now the industry-standard benchmarking suite that evaluates 
-                machine learning systems from megawatt to microwatt scales. 
-                These foundational works have shaped how the industry approaches efficient AI deployment and performance measurement. 
-                More recently, he has championed Architecture 2.0: using machine learning to design computer systems and chips, 
-                with shared datasets, models, and evaluations such as QuArch.
+                Janapa Reddi helped start MLPerf as a founding member and co-chaired its Inference Working
+                Group. MLPerf is now the benchmark suite the industry uses to compare machine learning
+                systems, from datacenter accelerators to microcontrollers. He also helped turn TinyML into a
+                field, through the MLPerf Tiny benchmark, the TensorFlow Lite Micro paper, and the HarvardX
+                TinyML course series. His current work, Architecture 2.0, uses machine learning to design
+                computer systems and chips, with shared datasets and evaluations such as QuArch.
               </p>
 
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
-                In addition to his academic role, he is deeply involved in shaping the future of machine learning 
-                and edge AI technologies. He serves as Vice President and co-founder of MLCommons, a nonprofit organization 
-                dedicated to accelerating machine learning innovation. He also serves on the board of directors of the 
-                EDGE AI Foundation, fostering academic-industry partnerships at the edge of AI.
+                He is Vice President and a co-founder of MLCommons, the nonprofit that runs MLPerf, and
+                serves on the board of directors of the EDGE AI Foundation.
               </p>
 
               <p className="text-lg leading-relaxed text-gray-700">
-                Janapa Reddi is passionate about expanding access to applied machine learning and promoting diversity in STEM. 
-                His open-source, two-volume textbook <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">"Machine Learning Systems"</a> (Harvard &amp; MIT Press) is widely adopted by institutions worldwide, 
-                and his <a href="https://www.edx.org/professional-certificate/harvardx-tiny-machine-learning" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">Tiny Machine Learning (TinyML) series on edX</a> has trained over 100,000 students globally, 
-                democratizing access to cutting-edge AI education.
+                He writes and teaches in the open. His two-volume textbook{' '}
+                <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium"><em>Machine Learning Systems</em></a>{' '}
+                (Harvard &amp; MIT Press) is free to read online, and his{' '}
+                <a href="https://www.edx.org/professional-certificate/harvardx-tiny-machine-learning" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">TinyML series on edX</a>{' '}
+                has reached more than 100,000 learners.
               </p>
             </div>
 
-            {/* Pioneering Contributions Section */}
+            {/* Selected Contributions Section */}
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Pioneering Contributions</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Selected Contributions</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-white border border-gray-200 rounded-lg p-6">
                   <h3 className="font-semibold text-[#A51C30] mb-2">Tiny Machine Learning (TinyML)</h3>
-                  <p className="text-gray-600">Developed and pioneered the field of TinyML, enabling AI on ultra-low-power devices and IoT systems.</p>
+                  <p className="text-gray-600">Co-created MLPerf Tiny and the HarvardX TinyML series, which brought machine learning on microcontrollers into courses and labs.</p>
                 </div>
                 <div className="bg-white border border-gray-200 rounded-lg p-6">
                   <h3 className="font-semibold text-[#A51C30] mb-2">MLPerf Benchmarks</h3>
-                  <p className="text-gray-600">Founding member and co-chair of the Inference Working Group, building the industry-standard benchmarking suite for ML systems across all scales.</p>
+                  <p className="text-gray-600">Founding member of MLPerf and co-chair of its Inference Working Group.</p>
                 </div>
               </div>
             </div>
@@ -151,9 +149,8 @@ function ProfilePage() {
             <div className="space-y-4">
               <div>
                 <p className="text-gray-700 mb-4">
-                  For detailed information about publications, awards, and professional experience, 
-                  please refer to my curriculum vitae.
-                </p>
+                The CV lists publications, awards, and professional experience.
+              </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
                 <a 

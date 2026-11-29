@@ -12,9 +12,8 @@ import { MdOutlinePsychology } from 'react-icons/md';
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Teaching</h1>
             <div className="w-24 h-1 bg-[#A51C30]"></div>
             <p className="text-lg text-gray-600 mt-6">
-              Democratizing access to education from silicon to software—covering hardware design, 
-              systems optimization, and machine learning deployment—through innovative courses, 
-              open-source materials, and global outreach initiatives.
+              Courses, an open textbook, and online programs that teach how computing systems are built,
+              from logic gates to machine learning systems on microcontrollers and in datacenters.
             </p>
           </div>
 
@@ -23,15 +22,15 @@ import { MdOutlinePsychology } from 'react-icons/md';
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <div>
                 <div className="text-3xl font-bold text-[#A51C30] mb-2">100,000+</div>
-                <div className="text-gray-700">Students Trained</div>
+                <div className="text-gray-700">TinyML learners on edX</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-[#A51C30] mb-2">Global</div>
-                <div className="text-gray-700">Reach & Access</div>
+                <div className="text-3xl font-bold text-[#A51C30] mb-2">2</div>
+                <div className="text-gray-700">Textbook volumes, free online</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-[#A51C30] mb-2">Open Source</div>
-                <div className="text-gray-700">Educational Materials</div>
+                <div className="text-3xl font-bold text-[#A51C30] mb-2">6</div>
+                <div className="text-gray-700">Courses taught at Harvard and UT Austin</div>
               </div>
             </div>
           </div>
@@ -54,7 +53,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                 </div>
                 <p className="text-gray-600 mb-6">
                   Open-source, two-volume textbook (Harvard &amp; MIT Press) on designing, building, and
-                  scaling machine learning systems. Widely adopted by institutions worldwide.
+                  scaling machine learning systems.
                 </p>
                 <div className="space-y-3">
                   <a 
@@ -100,8 +99,8 @@ import { MdOutlinePsychology } from 'react-icons/md';
                   <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">edX</span>
                 </div>
                 <p className="text-gray-600 mb-6">
-                  Comprehensive course series on Tiny Machine Learning, training over 100,000 students globally 
-                  in deploying AI on ultra-low-power devices and IoT systems.
+                  A course series on tiny machine learning that has reached more than 100,000 learners.
+                  Students train models and deploy them on microcontrollers.
                 </p>
                 <div className="space-y-3">
                   <a 
@@ -130,9 +129,9 @@ import { MdOutlinePsychology } from 'react-icons/md';
                 <div className="mb-6 md:mb-0 md:mr-8">
                   <h3 className="text-xl font-semibold text-gray-900 mb-3">Global TinyML Initiative</h3>
                   <p className="text-gray-700 mb-4">
-                    Community-driven initiatives focused on expanding TinyML education globally, 
-                    fostering academic-industry partnerships, and promoting diversity in STEM through 
-                    accessible AI education.
+                    A community effort to teach TinyML worldwide through shared course materials, workshops,
+                    and university-industry partnerships. TinyML4D brings the material to universities in the
+                    developing world.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     <span className="bg-white text-gray-700 text-sm px-3 py-1 rounded-full">Community Building</span>
@@ -165,7 +164,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
           <div className="mb-12 rounded-xl p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Courses Taught</h2>
             <p className="text-gray-600 mb-8 max-w-3xl">
-              My teaching portfolio covers the full computing stack, from low-level hardware to high-level AI systems. The courses build upon one another to provide a comprehensive understanding of how modern intelligent systems are built from the ground up.
+              The courses cover the computing stack from digital logic to machine learning systems. Each one builds on the layer below it.
             </p>
             <div className="space-y-8">
               {/* Intelligent Systems */}
@@ -279,31 +278,31 @@ import { MdOutlinePsychology } from 'react-icons/md';
             <div className="bg-gray-200 border border-gray-200 rounded-xl p-8 shadow-md">
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Democratizing Access</h3>
+                  <h3 className="font-semibold text-[#A51C30] mb-3">Open by Default</h3>
                   <p className="text-gray-700">
-                    Making cutting-edge machine learning systems education accessible to learners worldwide 
-                    through open-source materials and free online courses.
+                    The textbook and the TinyML courses are free online, so a student anywhere can learn
+                    from the same material as a student at Harvard.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Practical Application</h3>
+                  <h3 className="font-semibold text-[#A51C30] mb-3">Learn by Building</h3>
                   <p className="text-gray-700">
-                    Bridging theory and practice by focusing on real-world implementations and 
-                    hands-on experience with ML systems deployment.
+                    Students learn a system by building it, from training a model to running it on a
+                    microcontroller they can hold.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Industry Relevance</h3>
+                  <h3 className="font-semibold text-[#A51C30] mb-3">Keep Pace with the Field</h3>
                   <p className="text-gray-700">
-                    Ensuring curriculum stays current with industry needs and emerging technologies 
-                    in machine learning systems and edge AI.
+                    The textbook is revised as practice changes, so students learn the systems engineers
+                    build today.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Global Community</h3>
+                  <h3 className="font-semibold text-[#A51C30] mb-3">Measure What You Build</h3>
                   <p className="text-gray-700">
-                    Building a diverse, inclusive community of learners and practitioners 
-                    advancing the field of machine learning systems.
+                    Every system students build gets measured. A performance claim without a measurement
+                    does not count.
                   </p>
                 </div>
               </div>
@@ -313,8 +312,8 @@ import { MdOutlinePsychology } from 'react-icons/md';
           <div className="rounded-lg p-8 bg-[#A51C30]/5">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Get Involved</h2>
             <p className="text-gray-700 mb-6">
-              Interested in collaborating on educational initiatives, adopting course materials, 
-              or contributing to the TinyML community? Let's connect.
+              Instructors who want to adopt the textbook or the TinyML materials, or to contribute to
+              them, are welcome to get in touch.
             </p>
             <Link
               to="/contact"

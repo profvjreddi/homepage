@@ -71,13 +71,13 @@ export const projectIdeas: ProjectIdea[] = [
     id: 'architecture-2-0',
     title: 'Architecture 2.0: Machine Learning for Chip and System Design',
     tagline:
-      'An open research area, not a single fixed project. Threads include datasets, learning algorithms, and agent harnesses — take a starter idea below or propose your own cut inside this space.',
+      'An open research area, not a single fixed project. Threads include datasets, learning algorithms, and agent harnesses. Take a starter idea below or propose your own cut inside this space.',
     tags: ['Architecture 2.0', 'Datasets', 'ML Algorithms', 'Agent Harnesses'],
     whyItMatters:
-      'Design space exploration, RTL assistance, and performance and power prediction are all in principle learnable, and the bottleneck is not model capacity. It is that the field has almost no datasets or evaluations with the rigor that ImageNet or GLUE brought to vision and language, almost no algorithms trained for architectural structure rather than generic language, and almost no harnesses for measuring whether agentic workflows actually help a designer. QuArch was a first step toward measuring whether a model understands architecture, and it exposed how much is missing. This is my main research focus right now, and it is one of the rare areas where a careful, well-scoped contribution moves the whole field rather than a decimal point on a leaderboard. The bullets below are example directions inside the area — each is large enough for a Master\'s thesis. Bring your own angle if it still lives in this space; we lock the concrete scope together in the first few weeks.',
+      'Design space exploration, RTL assistance, and performance and power prediction are all in principle learnable, and the bottleneck is not model capacity. It is that the field has almost no datasets or evaluations with the rigor that ImageNet or GLUE brought to vision and language, almost no algorithms trained for architectural structure rather than generic language, and almost no harnesses for measuring whether agentic workflows actually help a designer. QuArch was a first step toward measuring whether a model understands architecture, and it exposed how much is missing. This is my main research focus right now, and it is one of the rare areas where a careful, well-scoped contribution moves the whole field rather than a decimal point on a leaderboard. The bullets below are example directions inside the area, and each is large enough for a Master\'s thesis. Bring your own angle if it still lives in this space; we lock the concrete scope together in the first few weeks.',
     whatYouBuild: [
-      'Datasets: curated design knowledge, design-space trajectories, or multi-step reasoning tasks that test understanding rather than recall — extending QuArch or a sibling collection',
-      'Machine learning algorithms: models for performance and power prediction, design-space search, RTL or microarchitecture assistance — trained and evaluated for architecture, not as a generic LLM demo',
+      'Datasets: curated design knowledge, design-space trajectories, or multi-step reasoning tasks that test understanding rather than recall, extending QuArch or a sibling collection',
+      'Machine learning algorithms: models for performance and power prediction, design-space search, RTL or microarchitecture assistance, trained and evaluated for architecture, not as a generic LLM demo',
       'Agent harnesses: evaluation infrastructures and agentic workflows for real design tasks (cache and memory configuration, accelerator sizing, RTL bug localization), with rules that resist gaming and honest comparisons',
       'Your proposal in this space: a strong idea at the intersection of threads, or a new cut of the same problem we have not listed, is welcome',
     ],
@@ -127,15 +127,15 @@ export const projectIdeas: ProjectIdea[] = [
     id: 'tiny-agents',
     title: 'Tiny Agents: On-Device Agency Under Hard Constraints',
     tagline:
-      'TinyML put inference on microcontrollers. The next step is agents that sense, decide, and act on the device — without calling the cloud for every thought.',
+      'TinyML put inference on microcontrollers. The next step is agents that sense, decide, and act on the device without calling the cloud for every thought.',
     tags: ['TinyML', 'Agents', 'Edge AI', 'Embodied'],
     whyItMatters:
-      'Most agent stacks assume a fat model, a reliable network, and power that does not run out. That is the opposite of the edge. TinyML solved a narrower problem first: run a classifier on a milliwatt budget. The open problem is the loop around that model — short planning, local memory, a tiny tool surface for sensors and actuators, recovery when the world misbehaves — still inside the same energy and latency envelope. Without that stack, “edge AI” stays a buzzword for one-shot inference, and “agents” stay a cloud product. The hard science is measurement: when is a smaller on-device agent better than a larger remote one, and by which metrics that a student or a reviewer can actually check.',
+      'Most agent stacks assume a fat model, a reliable network, and power that does not run out. That is the opposite of the edge. TinyML solved a narrower problem first: run a classifier on a milliwatt budget. The open problem is the loop around that model (short planning, local memory, a tiny tool surface for sensors and actuators, recovery when the world misbehaves), still inside the same energy and latency envelope. Without that stack, “edge AI” stays a buzzword for one-shot inference, and “agents” stay a cloud product. The hard science is measurement: when is a smaller on-device agent better than a larger remote one, and by which metrics that a student or a reviewer can actually check.',
     whatYouBuild: [
       'A minimal on-device agent runtime: sense → short plan → act → log, with hard memory and energy bounds',
       'A tiny tool and memory API (sensors, actuators, local scratchpad) designed for MCUs and edge SoCs, not for a laptop demo',
       'Reference agents on 1–2 physical or hardware-in-the-loop tasks where missing a deadline has a real cost',
-      'A measurement harness for agency under constraint: task completion vs energy, latency, recovery after fault — not just accuracy',
+      'A measurement harness for agency under constraint: task completion vs energy, latency, recovery after fault, not just accuracy',
       'An honest comparison study: on-device tiny agent vs larger cloud-backed agent on the same tasks',
     ],
     whatYouLearn: [
@@ -184,7 +184,7 @@ export const projectIdeas: ProjectIdea[] = [
     id: 'ai-engineering-education',
     title: 'AI Engineering as a Discipline: Curriculum and Tooling',
     tagline:
-      'If AI engineering is becoming its own discipline, it needs a pedagogy and a toolchain. Neither exists yet.',
+      'If AI engineering is becoming its own discipline, it needs a pedagogy and a toolchain. Both are still taking shape.',
     tags: ['AI Engineering', 'Evaluation', 'Agents', 'Education'],
     whyItMatters:
       'I have argued that AI engineering deserves recognition as a distinct discipline, the way software engineering was recognized after 1968. Disciplines need more than a name: they need a way to teach the practice and a way to assess whether someone can do it. Building systems around models, covering data, evaluation, deployment, and monitoring, is largely taught by apprenticeship today, which does not scale. There is also a sharper technical question underneath: can a model usefully evaluate systems work, where the evidence is code plus measurements rather than prose?',
