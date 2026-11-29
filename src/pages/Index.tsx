@@ -7,7 +7,7 @@ function Index() {
     <div className="flex flex-col items-center justify-center h-screen space-y-2">
       <div className="w-full max-w-4xl mx-auto px-8 py-8 animate-pulse">
         <div className="flex justify-center mb-8">
-          <span className="text-sm text-gray-400 font-medium px-6 py-2 bg-gray-100 rounded-full">
+          <span className="text-sm text-gray-500 font-medium px-6 py-2 bg-gray-100 rounded-full">
             Your project will appear here
           </span>
         </div>

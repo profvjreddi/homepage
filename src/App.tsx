@@ -20,7 +20,7 @@ function App() {
   return (
     <BrowserRouter basename="/">
       <Layout>
-        <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+        <Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
         <Routes>
           {/* Define all routes here */}
           <Route path="/" element={<Home />} />

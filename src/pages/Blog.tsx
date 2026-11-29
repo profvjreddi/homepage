@@ -59,6 +59,9 @@ function Blog() {
             <p className="text-lg text-gray-600 mt-6 max-w-3xl">
               Thoughts on research methodology, advice for students, and reflections on the evolving landscape of Physical AI systems.
             </p>
+            <a href="/rss.xml" className="inline-block mt-3 text-sm text-[#A51C30] underline underline-offset-2 hover:no-underline">
+              Follow by RSS
+            </a>
           </div>
         </div>
       </div>

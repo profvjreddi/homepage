@@ -18,7 +18,7 @@ import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import TableOfContents from '../components/TableOfContents';
 import SocialShare from '../components/SocialShare';
-import DisqusComments from '../components/DisqusComments';
+import Comments from '../components/Comments';
 
 // Only the languages a post is likely to tag (```python, ```bash, ...). The
 // rehype-highlight default bundles ~35 grammars; add one here if a post needs it.
@@ -52,6 +52,38 @@ function Sidenote({ children, id }: SidenoteProps) {
   );
 }
 
+import IMAGE_SIZES from '../data/blogImageSizes.json';
+
+/** Blog PNG/JPEG images have a WebP copy beside them (scripts/makeWebp.js). */
+const webpOf = (src?: string) =>
+  src && /^\/images\/blog\/[^?#]+\.(png|jpe?g)$/i.test(src) ? src.replace(/\.(png|jpe?g)$/i, '.webp') : null;
+
+/** An image served as WebP where the browser supports it, the original otherwise. */
+function BlogImage({ src, alt, className, lazy = false }: { src?: string; alt?: string; className?: string; lazy?: boolean }) {
+  // Known dimensions let the browser reserve the image's space, so text does not jump as it loads.
+  const size = src ? (IMAGE_SIZES as Record<string, number[]>)[src] : undefined;
+  const img = (
+    <img
+      src={src}
+      alt={alt || ''}
+      className={className}
+      width={size?.[0]}
+      height={size?.[1]}
+      decoding="async"
+      loading={lazy ? 'lazy' : undefined}
+    />
+  );
+  const webp = webpOf(src);
+  return webp ? (
+    <picture>
+      <source srcSet={webp} type="image/webp" />
+      {img}
+    </picture>
+  ) : (
+    img
+  );
+}
+
 interface MarginFigureProps {
   src?: string;
   alt?: string;
@@ -61,13 +93,7 @@ interface MarginFigureProps {
 }
 
 function MarginFigure({ src, alt, caption, href, credit }: MarginFigureProps) {
-  const img = (
-    <img 
-      src={src} 
-      alt={alt || ''} 
-      className="marginfigure-img"
-    />
-  );
+  const img = <BlogImage src={src} alt={alt} className="marginfigure-img" lazy />;
 
   return (
     <span className="marginfigure">
@@ -348,7 +374,7 @@ function BlogPost() {
                   ),
                   img: ({ src, alt }) => (
                     <Zoom>
-                      <img
+                      <BlogImage
                         src={src}
                         alt={alt}
                         className="max-w-full h-auto rounded-lg shadow-md my-6 cursor-zoom-in"
@@ -376,13 +402,7 @@ function BlogPost() {
               excerpt={post.excerpt}
             />
 
-            {/* Disqus Comments */}
-            {slug && (
-              <DisqusComments 
-                slug={slug}
-                title={post.title}
-              />
-            )}
+            {slug && <Comments slug={slug} title={post.title} />}
 
             {/* Previous/Next Navigation */}
             {(prevPost || nextPost) && (

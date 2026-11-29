@@ -16,7 +16,6 @@ exclude = [
   'localhost',
   'disqus\.com',
   'w3\.org/2000/svg',
-  'api\.countapi\.xyz',
   'api\.allorigins\.win',
   'mckinsey\.com',     # rejects non-browser HTTP/2 clients
   'dblp\.org',         # bot-walled for scripts; the refresh workflow checks DBLP itself

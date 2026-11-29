@@ -5,8 +5,8 @@
   "type": "module",
   "homepage": "https://profvjreddi.github.io",
   "scripts": {
-    "dev": "node scripts/generateBlogIndex.js && node scripts/fetchPublications.js && node scripts/applyPublicationTags.js && vite",
-    "build": "node scripts/generateBlogIndex.js && node scripts/fetchPublications.js && node scripts/applyPublicationTags.js && tsc --noEmit && vite build && node scripts/prerenderRouteHtml.js",
+    "dev": "node scripts/generateBlogIndex.js && node scripts/makeWebp.js && node scripts/fetchPublications.js && node scripts/applyPublicationTags.js && vite",
+    "build": "node scripts/generateBlogIndex.js && node scripts/makeWebp.js && node scripts/fetchPublications.js && node scripts/applyPublicationTags.js && tsc --noEmit && vite build && node scripts/prerenderRouteHtml.js",
     "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist",
@@ -58,6 +58,7 @@
     "gh-pages": "^6.3.0",
     "globals": "^15.14.0",
     "postcss": "^8.5.3",
+    "sharp": "^0.34.5",
     "tailwindcss": "3",
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.22.0",

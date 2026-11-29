@@ -100,7 +100,7 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
   if (homeStyle) {
     return (
       <div className="bg-gradient-to-br from-[#A51C30] to-[#8B1A2B] rounded-xl p-6 text-white">
-        <h3 className="text-lg font-semibold mb-3">Latest Updates</h3>
+        <h2 className="text-lg font-semibold mb-3">Latest Updates</h2>
         <div className="space-y-3">
           {updates.map((update, index) => (
             <div key={index} className="bg-white/10 rounded-lg p-3">

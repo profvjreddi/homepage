@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Heart, Twitter, Linkedin, Link as LinkIcon, Check } from 'lucide-react';
+import { useState } from 'react';
+import { Twitter, Linkedin, Link as LinkIcon, Check } from 'lucide-react';
 
 interface SocialShareProps {
   title: string;
@@ -8,66 +8,8 @@ interface SocialShareProps {
 }
 
 function SocialShare({ title, url, excerpt }: SocialShareProps) {
-  const [isLiked, setIsLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState<number | null>(null);
   const [isCopied, setIsCopied] = useState(false);
-  const [isAnimating, setIsAnimating] = useState(false);
-
   const fullUrl = `https://vijay.seas.harvard.edu${url}`;
-  const storageKey = `blog-liked-${url}`;
-
-  // Load like state from localStorage
-  useEffect(() => {
-    const liked = localStorage.getItem(storageKey) === 'true';
-    setIsLiked(liked);
-    
-    // Fetch like count from CountAPI
-    fetchLikeCount();
-  }, [url]);
-
-  const fetchLikeCount = async () => {
-    try {
-      // Using CountAPI.xyz - a free, simple counting API
-      const namespace = 'vijaysankar-blog';
-      const key = encodeURIComponent(url);
-      const response = await fetch(`https://api.countapi.xyz/get/${namespace}/${key}`);
-      const data = await response.json();
-      setLikeCount(data.value || 0);
-    } catch (error) {
-      console.error('Failed to fetch like count:', error);
-      // Silently fail - the like button will still work locally
-    }
-  };
-
-  const handleLike = async () => {
-    const newLikedState = !isLiked;
-    setIsLiked(newLikedState);
-    setIsAnimating(true);
-    
-    // Save to localStorage
-    localStorage.setItem(storageKey, String(newLikedState));
-    
-    // Update count on server
-    try {
-      const namespace = 'vijaysankar-blog';
-      const key = encodeURIComponent(url);
-      const action = newLikedState ? 'hit' : 'get'; // 'hit' increments, 'get' just fetches
-      
-      if (newLikedState) {
-        // Increment on server
-        const response = await fetch(`https://api.countapi.xyz/hit/${namespace}/${key}`);
-        const data = await response.json();
-        setLikeCount(data.value);
-      } else {
-        // Decrement locally (CountAPI doesn't support decrement easily)
-        setLikeCount(prev => Math.max(0, (prev || 0) - 1));
-      }
-    } catch (error) {
-      console.error('Failed to update like count:', error);
-    }
-    
-    setTimeout(() => setIsAnimating(false), 600);
-  };
 
   const handleTwitterShare = () => {
     const text = `${title}\n\n${excerpt}`;
@@ -92,32 +34,7 @@ function SocialShare({ title, url, excerpt }: SocialShareProps) {
 
   return (
     <div className="border-t border-b border-gray-200 py-6 my-8">
-      <div className="flex items-center justify-between gap-4 flex-wrap">
-        {/* Like Button */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handleLike}
-            className={`group flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
-              isLiked
-                ? 'bg-[#A51C30] text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-            }`}
-            aria-label={isLiked ? 'Unlike this post' : 'Like this post'}
-          >
-            <Heart
-              className={`w-5 h-5 transition-transform duration-200 ${
-                isAnimating ? 'scale-125' : 'scale-100'
-              } ${isLiked ? 'fill-current' : ''}`}
-            />
-            <span className="font-medium text-sm">
-              {likeCount !== null ? likeCount : '—'}
-            </span>
-          </button>
-          <span className="text-sm text-gray-500">
-            {isLiked ? "You liked this post" : "Like this post"}
-          </span>
-        </div>
-
+      <div className="flex items-center justify-end gap-4 flex-wrap">
         {/* Share Buttons */}
         <div className="flex items-center gap-2">
           <span className="text-sm text-gray-500 mr-2">Share:</span>

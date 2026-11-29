@@ -193,7 +193,7 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
       `}>
         <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-[#A51C30] text-sm uppercase tracking-wider">Contents</h3>
+            <h2 className="font-bold text-[#A51C30] text-sm uppercase tracking-wider">Contents</h2>
             <button
               onClick={onToggle}
               className="lg:hidden p-1 hover:bg-gray-100 rounded"

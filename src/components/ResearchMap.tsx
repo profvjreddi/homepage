@@ -286,9 +286,9 @@ function Overview({ data, onPick, onHover }: { data: RegionData; onPick: (id: st
               <MiniVenn region={r} size={28} />
               <span className="flex-1 min-w-0">
                 <span className="block font-semibold text-gray-900 group-hover:text-[#A51C30]">{r.label}</span>
-                <span className="block text-xs text-gray-500 truncate">{data[r.id]?.featured.map(paperLabel).join(' · ')}</span>
+                <span className="block text-xs text-gray-500 truncate min-h-4">{data[r.id]?.featured.map(paperLabel).join(' · ')}</span>
               </span>
-              <span className="text-xs text-gray-400 shrink-0">{data[r.id]?.count ?? 0} papers</span>
+              <span className="text-xs text-gray-500 shrink-0">{data[r.id]?.count ?? 0} papers</span>
             </button>
           </li>
         ))}
@@ -402,11 +402,11 @@ export default function ResearchMap() {
           <h3 className="font-semibold text-gray-900 mb-1">Building the field</h3>
           <p className="text-sm text-gray-600">
             Teaching AI engineering as a discipline: the open{' '}
-            <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:underline">
+            <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] underline underline-offset-2 hover:no-underline">
               Machine Learning Systems
             </a>{' '}
             textbook, the TinyML series on edX, Harvard&apos;s CS249r, and the case for{' '}
-            <Link to="/blog/ai-engineering" className="text-[#A51C30] hover:underline">
+            <Link to="/blog/ai-engineering" className="text-[#A51C30] underline underline-offset-2 hover:no-underline">
               AI engineering
             </Link>
             .

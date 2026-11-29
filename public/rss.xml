@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vijay Janapa Reddi: Blog</title>
+    <link>https://vijay.seas.harvard.edu/blog</link>
+    <atom:link href="https://vijay.seas.harvard.edu/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Essays on machine learning systems, AI engineering, research, and graduate school.</description>
+    <language>en-us</language>
+    <item>
+      <title>What Art History Taught Me About &quot;AI Slop&quot;</title>
+      <link>https://vijay.seas.harvard.edu/blog/how-human-should-we-be</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/how-human-should-we-be</guid>
+      <pubDate>Sun, 13 Sep 2026 12:00:00 GMT</pubDate>
+      <description>I use generative AI heavily, but using these tools effectively is much harder than it looks. Here is an honest reflection on why AI delivers negative value without human critical rigor, what 2,400 years of cognitive panic teach us about education, and why empirical ground truth is the only real ceiling.</description>
+    </item>
+    <item>
+      <title>Pick One Thing and Do It Well: Advice for Undergraduate Researchers</title>
+      <link>https://vijay.seas.harvard.edu/blog/undergraduate-research</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/undergraduate-research</guid>
+      <pubDate>Wed, 09 Sep 2026 12:00:00 GMT</pubDate>
+      <description>I got into research as an undergrad, and that's the usual story. Here's what I wish students heard earlier: have a real why, pick something, and stay with it long enough that someone can actually vouch for you.</description>
+    </item>
+    <item>
+      <title>Managed Trajectories: Rethinking the Unit of Work for Agentic AI Systems</title>
+      <link>https://vijay.seas.harvard.edu/blog/managed-trajectories</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/managed-trajectories</guid>
+      <pubDate>Tue, 28 Jul 2026 12:00:00 GMT</pubDate>
+      <description>Agentic AI is changing the unit of work in computer systems. This essay explains why model calls are no longer sufficient, and why infrastructure may need to manage entire trajectories.</description>
+    </item>
+    <item>
+      <title>English Is a Programming Language</title>
+      <link>https://vijay.seas.harvard.edu/blog/english-is-pl</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/english-is-pl</guid>
+      <pubDate>Thu, 05 Mar 2026 12:00:00 GMT</pubDate>
+      <description>If English is a programming language, then everyone is a programmer, and the cost of missing guardrails is borne by everyone. Natural language will fail for production orchestration unless we build formal foundations.</description>
+    </item>
+    <item>
+      <title>AI Engineering: Time to Recognize a New Discipline</title>
+      <link>https://vijay.seas.harvard.edu/blog/ai-engineering</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/ai-engineering</guid>
+      <pubDate>Mon, 26 Jan 2026 12:00:00 GMT</pubDate>
+      <description>Just as the 1968 NATO conference catalyzed software engineering in response to the software crisis, the computing community should now recognize AI engineering as a discipline adequate to the AI systems crisis we face.</description>
+    </item>
+    <item>
+      <title>What's Expected During a PhD: The Implicit Contract</title>
+      <link>https://vijay.seas.harvard.edu/blog/phd-expectations</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/phd-expectations</guid>
+      <pubDate>Mon, 05 Jan 2026 12:00:00 GMT</pubDate>
+      <description>The working relationship between PhD students and advisors is built on expectations that are rarely stated explicitly. This post tries to make them visible.</description>
+    </item>
+    <item>
+      <title>Understanding PhD Admissions: How the Process Actually Works</title>
+      <link>https://vijay.seas.harvard.edu/blog/phd-admissions-reality</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/phd-admissions-reality</guid>
+      <pubDate>Tue, 18 Nov 2025 12:00:00 GMT</pubDate>
+      <description>Demystifying PhD admissions from faculty perspective - what committees actually evaluate, why the process feels opaque, and what applicants can control during the application process.</description>
+    </item>
+    <item>
+      <title>Internships Should Support Your Research, Not Define It</title>
+      <link>https://vijay.seas.harvard.edu/blog/internships-support-not-define</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/internships-support-not-define</guid>
+      <pubDate>Fri, 24 Oct 2025 12:00:00 GMT</pubDate>
+      <description>A frank discussion about how PhD students should think about internships - as strategic reinforcement of their research agenda, not as a substitute for developing one.</description>
+    </item>
+    <item>
+      <title>What Your Research Mentor Actually Writes About: A Guide to PhD Recommendation Letters</title>
+      <link>https://vijay.seas.harvard.edu/blog/recommendation-letters</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/recommendation-letters</guid>
+      <pubDate>Fri, 15 Aug 2025 12:00:00 GMT</pubDate>
+      <description>Understanding what faculty actually observe and evaluate when writing recommendation letters - from research contributions to collaboration skills to comparative rankings.</description>
+    </item>
+    <item>
+      <title>How to Have Effective Research Meetings as a PhD Student</title>
+      <link>https://vijay.seas.harvard.edu/blog/effective-research-meetings</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/effective-research-meetings</guid>
+      <pubDate>Thu, 07 Aug 2025 12:00:00 GMT</pubDate>
+      <description>A practical guide to running and participating in research meetings that actually move projects forward, written from a professor's perspective for students everywhere.</description>
+    </item>
+    <item>
+      <title>Painting Pots: What a PhD Is Really About</title>
+      <link>https://vijay.seas.harvard.edu/blog/painting-pots</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/painting-pots</guid>
+      <pubDate>Tue, 07 Jan 2025 12:00:00 GMT</pubDate>
+      <description>For PhD applicants: understanding the true purpose of PhD education through an art studio analogy, and how this perspective can transform your interviews.</description>
+    </item>
+    <item>
+      <title>PhD Survival Guide: Essential Resources for Academic Success</title>
+      <link>https://vijay.seas.harvard.edu/blog/phd-survival-guide</link>
+      <guid isPermaLink="true">https://vijay.seas.harvard.edu/blog/phd-survival-guide</guid>
+      <pubDate>Sat, 15 Jun 2024 12:00:00 GMT</pubDate>
+      <description>A curated collection of essential resources for graduate students and early-career researchers, covering research methodology, productivity, and academic career development.</description>
+    </item>
+  </channel>
+</rss>

@@ -25,7 +25,7 @@ function getBlogImage(slug) {
   }
   
   // Fallback to profile image
-  return `${siteUrl}/images/profile.jpg`;
+  return `${siteUrl}/images/og-card.png`;
 }
 
 // Generate static HTML for a blog post with OG tags (for social media previews)
@@ -106,6 +106,34 @@ ${urls.join('\n')}
   console.log(`Generated sitemap with ${urls.length} URLs`);
 }
 
+// RSS feed of every post, newest first, so readers can follow the blog in a feed reader.
+function generateRss(posts) {
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const items = posts.map(
+    (post) => `    <item>
+      <title>${esc(post.title)}</title>
+      <link>${siteUrl}/blog/${post.slug}</link>
+      <guid isPermaLink="true">${siteUrl}/blog/${post.slug}</guid>
+      <pubDate>${new Date(`${post.date}T12:00:00Z`).toUTCString()}</pubDate>
+      <description>${esc(post.excerpt)}</description>
+    </item>`
+  );
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vijay Janapa Reddi: Blog</title>
+    <link>${siteUrl}/blog</link>
+    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Essays on machine learning systems, AI engineering, research, and graduate school.</description>
+    <language>en-us</language>
+${items.join('\n')}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(process.cwd(), 'public/rss.xml'), rss);
+  console.log(`Generated RSS feed with ${posts.length} posts`);
+}
+
 function generateBlogIndex() {
   try {
     // Ensure output directory exists
@@ -166,6 +194,7 @@ function generateBlogIndex() {
     console.log(`Generated ${posts.length} static blog post pages for social previews`);
 
     generateSitemap(posts);
+    generateRss(posts);
 
     // Write the index file
     fs.writeFileSync(outputFile, JSON.stringify(posts, null, 2));
