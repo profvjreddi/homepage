@@ -12,7 +12,6 @@ const CENTERS: Record<AreaId, { x: number; y: number }> = {
 };
 const ORDER: AreaId[] = ['arch', 'mlsys', 'agents'];
 const CRIMSON = '#A51C30';
-const DEFAULT_REGION = 'physical-ai';
 
 // Where each region's name sits inside the diagram.
 const LABELS: Record<string, { x: number; y: number; lines: string[]; size?: number }> = {
@@ -89,10 +88,10 @@ function Diagram({
   onHover,
   onPick,
 }: {
-  selected: string;
+  selected: string | null;
   hovered: string | null;
   onHover: (id: string | null) => void;
-  onPick: (id: string) => void;
+  onPick: (id: string | null) => void;
 }) {
   const toPoint = (e: React.MouseEvent<SVGSVGElement>) => {
     const svg = e.currentTarget;
@@ -118,8 +117,7 @@ function Diagram({
       onMouseLeave={() => onHover(null)}
       onClick={(e) => {
         const p = toPoint(e);
-        const r = regionAt(p.x, p.y);
-        if (r) onPick(r.id);
+        onPick(regionAt(p.x, p.y)?.id ?? null);
       }}
     >
       <Clips prefix={prefix} />
@@ -138,7 +136,7 @@ function Diagram({
       {hovered && hovered !== selected && (
         <RegionShape region={REGION_BY_ID[hovered]} fill="#111827" opacity={0.1} prefix={prefix} />
       )}
-      <RegionShape region={REGION_BY_ID[selected]} fill={CRIMSON} opacity={0.92} prefix={prefix} />
+      {selected && <RegionShape region={REGION_BY_ID[selected]} fill={CRIMSON} opacity={0.92} prefix={prefix} />}
 
       <text x={168} y={30} textAnchor="middle" fontSize={16} fontWeight={700} fill={AREAS.arch.color}>
         {AREAS.arch.short}
@@ -242,7 +240,7 @@ function RegionDetail({ region, data }: { region: MapRegion; data?: RegionData[s
 }
 
 /** Region buttons under the diagram: the legend on desktop, the navigation on phones. */
-function RegionPills({ selected, onPick, onHover }: { selected: string; onPick: (id: string) => void; onHover: (id: string | null) => void }) {
+function RegionPills({ selected, onPick, onHover }: { selected: string | null; onPick: (id: string) => void; onHover: (id: string | null) => void }) {
   return (
     <div className="flex flex-wrap justify-center gap-2 mt-4">
       {REGIONS.map((r) => {
@@ -267,19 +265,50 @@ function RegionPills({ selected, onPick, onHover }: { selected: string; onPick: 
   );
 }
 
+/** Shown when no region is picked: every region, its place on the map, and its paper count. */
+function Overview({ data, onPick, onHover }: { data: RegionData; onPick: (id: string) => void; onHover: (id: string | null) => void }) {
+  return (
+    <div>
+      <h3 className="text-xl font-bold text-gray-900 mb-1">Seven regions</h3>
+      <p className="text-sm text-gray-600 mb-4">
+        Each paper is tagged with the region it belongs to. Pick one to see its representative papers.
+      </p>
+      <ul className="divide-y divide-gray-100">
+        {REGIONS.map((r) => (
+          <li key={r.id}>
+            <button
+              type="button"
+              onClick={() => onPick(r.id)}
+              onMouseEnter={() => onHover(r.id)}
+              onMouseLeave={() => onHover(null)}
+              className="w-full flex items-center gap-3 py-2.5 text-left group"
+            >
+              <MiniVenn region={r} size={28} />
+              <span className="flex-1 min-w-0">
+                <span className="block font-semibold text-gray-900 group-hover:text-[#A51C30]">{r.label}</span>
+                <span className="block text-xs text-gray-500 truncate">{data[r.id]?.featured.map(paperLabel).join(' · ')}</span>
+              </span>
+              <span className="text-xs text-gray-400 shrink-0">{data[r.id]?.count ?? 0} papers</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function ResearchMap() {
   const hashRegion = () => {
     const h = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
     return REGION_BY_ID[h] ? h : null;
   };
-  const [selected, setSelected] = useState<string>(() => hashRegion() ?? DEFAULT_REGION);
-  const [picked, setPicked] = useState(() => hashRegion() !== null);
+  const [selected, setSelected] = useState<string | null>(hashRegion);
   const [hovered, setHovered] = useState<string | null>(null);
   const [pubs, setPubs] = useState<Publication[]>([]);
 
   // Opened from a link like /research#hardware-agents: bring the map into view.
   useEffect(() => {
-    if (picked) document.getElementById('research-map')?.scrollIntoView({ block: 'start' });
+    if (selected) document.getElementById('research-map')?.scrollIntoView({ block: 'start' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -289,16 +318,16 @@ export default function ResearchMap() {
       .catch(() => setPubs([]));
   }, []);
 
-  // Once someone picks a region, keep it in the hash so it can be linked to.
+  // Keep the picked region in the hash so it can be linked to.
   useEffect(() => {
-    if (!picked) return;
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${selected}`);
-  }, [selected, picked]);
+    const url = `${window.location.pathname}${window.location.search}${selected ? `#${selected}` : ''}`;
+    window.history.replaceState(null, '', url);
+  }, [selected]);
 
   useEffect(() => {
     const onHash = () => {
       const h = hashRegion();
-      if (h) setSelected(h);
+      setSelected(h);
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
@@ -320,11 +349,8 @@ export default function ResearchMap() {
     return out;
   }, [pubs]);
 
-  const pick = (id: string) => {
-    setSelected(id);
-    setPicked(true);
-  };
-  const region = REGION_BY_ID[selected];
+  // Picking the selected region again clears the selection.
+  const pick = (id: string | null) => setSelected((cur) => (id === cur ? null : id));
 
   return (
     <section id="research-map" aria-labelledby="research-map-title" className="scroll-mt-24">
@@ -333,7 +359,7 @@ export default function ResearchMap() {
           What the group works on
         </h2>
         <p className="text-gray-600">
-          Three areas, and the work that lives where they overlap. Pick a region to see representative papers.
+          Three areas, and the work that lives where they overlap. Pick a region to see representative papers; pick it again to clear.
         </p>
       </div>
 
@@ -343,7 +369,20 @@ export default function ResearchMap() {
           <RegionPills selected={selected} onPick={pick} onHover={setHovered} />
         </div>
         <div className="rounded-xl border border-gray-200 bg-white p-6">
-          <RegionDetail region={region} data={byRegion[selected]} />
+          {selected ? (
+            <>
+              <RegionDetail region={REGION_BY_ID[selected]} data={byRegion[selected]} />
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className="block mt-3 text-sm text-gray-500 hover:text-gray-800"
+              >
+                Show all regions
+              </button>
+            </>
+          ) : (
+            <Overview data={byRegion} onPick={pick} onHover={setHovered} />
+          )}
         </div>
       </div>
 
