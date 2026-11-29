@@ -82,9 +82,8 @@
       "ee": "https://doi.org/10.1145/3830422.3830429",
       "tagged": true,
       "regions": [
-        "embodied-intelligence"
+        "ml-systems"
       ],
-      "featured": 3,
       "label": "Architecting the agentic AI systems stack",
       "dblpTitle": "Architecting the Agentic AI Systems Stack What Should Infrastructure Manage When the Unit of Work Is a Trajectory-."
     },
@@ -159,7 +158,7 @@
       "regions": [
         "autonomous-systems"
       ],
-      "featured": 3
+      "featured": 5
     },
     {
       "title": "FortiSky: Enhancing Adversarial and Bit-Error Robustness for Efficient and Secure Autonomous Systems.",
@@ -323,7 +322,6 @@
       "regions": [
         "efficient-ml"
       ],
-      "featured": 6,
       "label": "Lifetime-aware edge"
     },
     {
@@ -714,7 +712,9 @@
       "tagged": true,
       "regions": [
         "embodied-intelligence"
-      ]
+      ],
+      "featured": 4,
+      "label": "Pruning and VLA robot models"
     },
     {
       "title": "From Seed to Harvest: Augmenting Human Creativity with AI for Red-teaming Text-to-Image Models.",
@@ -775,7 +775,7 @@
       "regions": [
         "embodied-intelligence"
       ],
-      "featured": 2,
+      "featured": 3,
       "label": "Generative AI in embodied systems"
     },
     {
@@ -961,8 +961,7 @@
       "tagged": true,
       "regions": [
         "physical-ai"
-      ],
-      "featured": 4
+      ]
     },
     {
       "title": "QuArch: A Benchmark for Evaluating LLM Reasoning in Computer Architecture.",
@@ -1061,7 +1060,8 @@
       "tagged": true,
       "regions": [
         "physical-ai"
-      ]
+      ],
+      "featured": 5
     },
     {
       "title": "Robust Methods for Deep-Learning Training.",
@@ -1075,9 +1075,7 @@
       "url": "https://dblp.org/rec/journals/dt/LiR25",
       "ee": "https://doi.org/10.1109/MDAT.2024.3499878",
       "tagged": true,
-      "regions": [
-        "efficient-ml"
-      ]
+      "regions": []
     },
     {
       "title": "SocratiQ: A Generative AI-Powered Learning Companion for Personalized Education and Broader Accessibility.",
@@ -1117,7 +1115,7 @@
       "ee": "https://doi.org/10.48550/ARXIV.2511.06090",
       "tagged": true,
       "regions": [
-        "autonomous-systems"
+        "hardware-agents"
       ],
       "benchmark": true
     },
@@ -1141,7 +1139,8 @@
       "tagged": true,
       "regions": [
         "hardware-agents"
-      ]
+      ],
+      "featured": 5
     },
     {
       "title": "Adversarial Nibbler: An Open Red-Teaming Method for Identifying Diverse Harms in Text-to-Image Generation.",
@@ -1171,7 +1170,8 @@
       "tagged": true,
       "regions": [
         "ml-systems"
-      ]
+      ],
+      "benchmark": true
     },
     {
       "title": "Bendable non-silicon RISC-V microprocessor.",
@@ -1199,7 +1199,7 @@
       "regions": [
         "architecture"
       ],
-      "featured": 1,
+      "featured": 6,
       "label": "Bendable RISC-V CPU"
     },
     {
@@ -1289,7 +1289,7 @@
       "regions": [
         "autonomous-systems"
       ],
-      "featured": 2,
+      "featured": 4,
       "label": "GenAI agents: a safety perspective"
     },
     {
@@ -1373,7 +1373,8 @@
       "tagged": true,
       "regions": [
         "ml-systems"
-      ]
+      ],
+      "featured": 5
     },
     {
       "title": "MulBERRY: Enabling Bit-Error Robustness for Energy-Efficient Multi-Agent Autonomous Systems.",
@@ -1429,7 +1430,7 @@
       "regions": [
         "physical-ai"
       ],
-      "featured": 3,
+      "featured": 4,
       "benchmark": true
     },
     {
@@ -1598,7 +1599,8 @@
       "tagged": true,
       "regions": [
         "ml-systems"
-      ]
+      ],
+      "benchmark": true
     },
     {
       "title": "An Electro-Photonic System for Accelerating Deep Neural Networks.",
@@ -1712,7 +1714,7 @@
       "regions": [
         "efficient-ml"
       ],
-      "featured": 5
+      "featured": 6
     },
     {
       "title": "CFU Playground: Want a faster ML processor? Do it yourself!",
@@ -1839,7 +1841,7 @@
       "arxiv": "https://doi.org/10.48550/ARXIV.1906.05799",
       "tagged": true,
       "regions": [
-        "ml-systems"
+        "autonomous-systems"
       ]
     },
     {
@@ -1872,7 +1874,7 @@
       "regions": [
         "efficient-ml"
       ],
-      "featured": 4
+      "featured": 5
     },
     {
       "title": "FARSI: An Early-stage Design Space Exploration Framework to Tame the Domain-specific System-on-chip Complexity.",
@@ -2094,7 +2096,8 @@
       "regions": [
         "autonomous-systems"
       ],
-      "featured": 1
+      "featured": 1,
+      "benchmark": true
     },
     {
       "title": "NeuroBench: Advancing Neuromorphic Computing through Collaborative, Fair and Representative Benchmarking.",
@@ -2199,8 +2202,7 @@
       "tagged": true,
       "regions": [
         "physical-ai"
-      ],
-      "featured": 2
+      ]
     },
     {
       "title": "Solving Complex Sequential Decision-Making Problems by Deep Reinforcement Learning with Heuristic Rules.",
@@ -2220,7 +2222,7 @@
       "ee": "https://doi.org/10.1007/978-3-031-36021-3_30",
       "tagged": true,
       "regions": [
-        "ml-systems"
+        "autonomous-systems"
       ]
     },
     {
@@ -2316,7 +2318,9 @@
       "tagged": true,
       "regions": [
         "physical-ai"
-      ]
+      ],
+      "featured": 3,
+      "label": "AutoPilot: SoC design for drones"
     },
     {
       "title": "FARSI: Facebook AR System Investigator for Agile Domain-Specific System-on-Chip Exploration.",
@@ -2659,7 +2663,8 @@
       "tagged": true,
       "regions": [
         "autonomous-systems"
-      ]
+      ],
+      "featured": 3
     },
     {
       "title": "Accelerating Robot Dynamics Gradients on a CPU, GPU, and FPGA.",
@@ -3100,7 +3105,8 @@
       "tagged": true,
       "regions": [
         "physical-ai"
-      ]
+      ],
+      "featured": 2
     },
     {
       "title": "RoboRun: A Robot Runtime to Exploit Spatial Heterogeneity.",
@@ -3119,7 +3125,7 @@
       "arxiv": "https://doi.org/10.48550/ARXIV.2108.13354",
       "tagged": true,
       "regions": [
-        "autonomous-systems"
+        "physical-ai"
       ]
     },
     {
@@ -3140,7 +3146,8 @@
       "tagged": true,
       "regions": [
         "autonomous-systems"
-      ]
+      ],
+      "featured": 2
     },
     {
       "title": "System-level Early-stage Modeling and Evaluation of IVR-assisted Processor Power Delivery System.",
@@ -3187,7 +3194,8 @@
       "tagged": true,
       "regions": [
         "efficient-ml"
-      ]
+      ],
+      "featured": 4
     },
     {
       "title": "The People's Speech: A Large-Scale Diverse English Speech Recognition Dataset for Commercial Usage.",
@@ -3213,7 +3221,9 @@
       "regions": [
         "ml-systems"
       ],
-      "benchmark": true
+      "featured": 4,
+      "benchmark": true,
+      "label": "The People's Speech"
     },
     {
       "title": "The Role of Compute in Autonomous Micro Aerial Vehicles: Optimizing for Mission Time and Energy Efficiency.",
@@ -3280,7 +3290,9 @@
       "tagged": true,
       "regions": [
         "embodied-intelligence"
-      ]
+      ],
+      "featured": 2,
+      "label": "tinyRL"
     },
     {
       "title": "TinyML: Current Progress, Research Challenges, and Future Roadmap.",
@@ -3930,7 +3942,7 @@
       "arxiv": "https://doi.org/10.48550/ARXIV.1906.11307",
       "tagged": true,
       "regions": [
-        "efficient-ml"
+        "ml-systems"
       ]
     },
     {
@@ -4090,7 +4102,9 @@
       "url": "https://dblp.org/rec/journals/micro/ReddiYK18",
       "ee": "https://doi.org/10.1109/MM.2018.011441560",
       "tagged": true,
-      "regions": []
+      "regions": [
+        "architecture"
+      ]
     },
     {
       "title": "Voltage-Stacked GPUs: A Control Theory Driven Cross-Layer Solution for Practical Voltage Stacking in GPUs.",
@@ -4502,7 +4516,8 @@
       "tagged": true,
       "regions": [
         "architecture"
-      ]
+      ],
+      "benchmark": true
     },
     {
       "title": "Safe limits on voltage reduction efficiency in GPUs: a direct measurement approach.",
@@ -4611,7 +4626,7 @@
       "regions": [
         "architecture"
       ],
-      "featured": 3
+      "featured": 5
     },
     {
       "title": "GPUWattch: enabling energy optimizations in GPGPUs.",
@@ -4632,7 +4647,9 @@
       "tagged": true,
       "regions": [
         "architecture"
-      ]
+      ],
+      "featured": 4,
+      "benchmark": true
     },
     {
       "title": "High-performance and energy-efficient mobile web browsing on big/little systems.",
@@ -4884,7 +4901,8 @@
       "tagged": true,
       "regions": [
         "architecture"
-      ]
+      ],
+      "featured": 3
     },
     {
       "title": "An event-guided approach to reducing voltage noise in processors.",
@@ -5168,7 +5186,7 @@
       "regions": [
         "architecture"
       ],
-      "featured": 4,
+      "featured": 1,
       "label": "Pin"
     },
     {
