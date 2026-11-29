@@ -35,7 +35,6 @@ function regionAt(x: number, y: number): MapRegion | null {
 }
 
 type RegionData = Record<string, { featured: Publication[]; count: number }>;
-type Variant = 'labeled' | 'tiles' | 'dark';
 
 /** Fills one region's exact shape: inside its circles, outside the others. */
 function RegionShape({ region, fill, opacity = 1, prefix }: { region: MapRegion; fill: string; opacity?: number; prefix: string }) {
@@ -70,13 +69,13 @@ const Clips = ({ prefix }: { prefix: string }) => (
 );
 
 /** A small Venn glyph with one region filled: shows where a region sits at a glance. */
-function MiniVenn({ region, size = 34, dim = false }: { region: MapRegion; size?: number; dim?: boolean }) {
+function MiniVenn({ region, size = 34 }: { region: MapRegion; size?: number }) {
   const prefix = `mini-${region.id}`;
   return (
     <svg viewBox="100 40 400 380" width={size} height={size} aria-hidden="true" className="shrink-0">
       <Clips prefix={prefix} />
       {ORDER.map((a) => (
-        <circle key={a} cx={CENTERS[a].x} cy={CENTERS[a].y} r={R} fill="none" stroke={dim ? '#D1D5DB' : '#9CA3AF'} strokeWidth={14} />
+        <circle key={a} cx={CENTERS[a].x} cy={CENTERS[a].y} r={R} fill="none" stroke="#9CA3AF" strokeWidth={14} />
       ))}
       <RegionShape region={region} fill={CRIMSON} prefix={prefix} />
     </svg>
@@ -89,13 +88,11 @@ function Diagram({
   hovered,
   onHover,
   onPick,
-  dark = false,
 }: {
   selected: string;
   hovered: string | null;
   onHover: (id: string | null) => void;
   onPick: (id: string) => void;
-  dark?: boolean;
 }) {
   const toPoint = (e: React.MouseEvent<SVGSVGElement>) => {
     const svg = e.currentTarget;
@@ -105,8 +102,8 @@ function Diagram({
     const m = svg.getScreenCTM();
     return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
   };
-  const prefix = dark ? 'rmd' : 'rml';
-  const ink = dark ? '#F3F4F6' : '#1F2937';
+  const prefix = 'rm';
+  const ink = '#1F2937';
 
   return (
     <svg
@@ -133,13 +130,13 @@ function Diagram({
           cy={CENTERS[a].y}
           r={R}
           fill={AREAS[a].color}
-          fillOpacity={dark ? 0.22 : 0.14}
+          fillOpacity={0.14}
           stroke={AREAS[a].color}
           strokeWidth={2.5}
         />
       ))}
       {hovered && hovered !== selected && (
-        <RegionShape region={REGION_BY_ID[hovered]} fill={dark ? '#FFFFFF' : '#111827'} opacity={dark ? 0.14 : 0.1} prefix={prefix} />
+        <RegionShape region={REGION_BY_ID[hovered]} fill="#111827" opacity={0.1} prefix={prefix} />
       )}
       <RegionShape region={REGION_BY_ID[selected]} fill={CRIMSON} opacity={0.92} prefix={prefix} />
 
@@ -181,14 +178,14 @@ function Diagram({
 }
 
 /** One region in full: what it is, which areas it joins, and its representative papers. */
-function RegionDetail({ region, data, dark = false }: { region: MapRegion; data?: RegionData[string]; dark?: boolean }) {
-  const muted = dark ? 'text-gray-400' : 'text-gray-500';
+function RegionDetail({ region, data }: { region: MapRegion; data?: RegionData[string] }) {
+  const muted = 'text-gray-500';
   return (
     <div>
       <div className="flex items-start gap-3 mb-3">
-        <MiniVenn region={region} size={40} dim={dark} />
+        <MiniVenn region={region} size={40} />
         <div>
-          <h3 className={`text-xl font-bold ${dark ? 'text-white' : 'text-gray-900'}`}>{region.label}</h3>
+          <h3 className="text-xl font-bold text-gray-900">{region.label}</h3>
           {region.subtitle && <p className={`text-sm ${muted}`}>{region.subtitle}</p>}
         </div>
       </div>
@@ -196,16 +193,14 @@ function RegionDetail({ region, data, dark = false }: { region: MapRegion; data?
         {region.areas.map((a) => (
           <span
             key={a}
-            className={`inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-2.5 py-1 ${
-              dark ? 'bg-white/10 text-gray-200' : 'bg-gray-100 text-gray-700'
-            }`}
+            className="inline-flex items-center gap-1.5 text-xs font-medium rounded-full px-2.5 py-1 bg-gray-100 text-gray-700"
           >
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: AREAS[a].color }} />
             {AREAS[a].short}
           </span>
         ))}
       </div>
-      <p className={`text-sm mb-4 ${dark ? 'text-gray-300' : 'text-gray-700'}`}>{region.blurb}</p>
+      <p className="text-sm mb-4 text-gray-700">{region.blurb}</p>
       <ul className="space-y-2.5">
         {data?.featured.map((p) => (
           <li key={p.url} className="text-sm">
@@ -213,7 +208,7 @@ function RegionDetail({ region, data, dark = false }: { region: MapRegion; data?
               href={p.ee || p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={`font-semibold hover:underline ${dark ? 'text-red-300' : 'text-[#A51C30]'}`}
+              className="font-semibold hover:underline text-[#A51C30]"
             >
               {paperLabel(p)}
             </a>
@@ -223,9 +218,7 @@ function RegionDetail({ region, data, dark = false }: { region: MapRegion; data?
             </span>
             {p.benchmark && (
               <span
-                className={`ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold rounded px-1.5 py-0.5 ${
-                  dark ? 'text-red-200 bg-red-300/15' : 'text-[#A51C30] bg-[#A51C30]/10'
-                }`}
+                className="ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold rounded px-1.5 py-0.5 text-[#A51C30] bg-[#A51C30]/10"
               >
                 benchmark
               </span>
@@ -239,7 +232,7 @@ function RegionDetail({ region, data, dark = false }: { region: MapRegion; data?
       {(data?.count ?? 0) > 0 && (
         <Link
           to={`/publications?region=${region.id}`}
-          className={`inline-block mt-4 text-sm font-semibold ${dark ? 'text-red-300 hover:text-red-200' : 'text-[#A51C30] hover:text-[#8B1A2B]'}`}
+          className="inline-block mt-4 text-sm font-semibold text-[#A51C30] hover:text-[#8B1A2B]"
         >
           All {data!.count} papers in {region.label} →
         </Link>
@@ -249,7 +242,7 @@ function RegionDetail({ region, data, dark = false }: { region: MapRegion; data?
 }
 
 /** Region buttons under the diagram: the legend on desktop, the navigation on phones. */
-function RegionPills({ selected, onPick, onHover, dark = false }: { selected: string; onPick: (id: string) => void; onHover: (id: string | null) => void; dark?: boolean }) {
+function RegionPills({ selected, onPick, onHover }: { selected: string; onPick: (id: string) => void; onHover: (id: string | null) => void }) {
   return (
     <div className="flex flex-wrap justify-center gap-2 mt-4">
       {REGIONS.map((r) => {
@@ -263,11 +256,7 @@ function RegionPills({ selected, onPick, onHover, dark = false }: { selected: st
             onMouseLeave={() => onHover(null)}
             aria-pressed={on}
             className={`text-xs font-medium rounded-full px-3 py-1.5 border transition-colors ${
-              on
-                ? 'bg-[#A51C30] border-[#A51C30] text-white'
-                : dark
-                  ? 'border-white/20 text-gray-300 hover:border-white/50'
-                  : 'border-gray-300 text-gray-700 hover:border-gray-500'
+              on ? 'bg-[#A51C30] border-[#A51C30] text-white' : 'border-gray-300 text-gray-700 hover:border-gray-500'
             }`}
           >
             {r.label}
@@ -278,65 +267,7 @@ function RegionPills({ selected, onPick, onHover, dark = false }: { selected: st
   );
 }
 
-// Tiles are stacked like the diagram reads: the center, the overlaps, then the three areas.
-const TILE_ROWS: string[][] = [
-  ['physical-ai'],
-  ['efficient-ml', 'hardware-agents', 'embodied-intelligence'],
-  ['architecture', 'ml-systems', 'autonomous-systems'],
-];
-
-function Tiles({ selected, onPick, data }: { selected: string; onPick: (id: string) => void; data: RegionData }) {
-  return (
-    <div className="space-y-3">
-      {TILE_ROWS.map((row, i) => (
-        <div key={i}>
-          <p className="text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-1.5">
-            {['Where all three meet', 'Where two meet', 'The three areas'][i]}
-          </p>
-          <div className={`grid gap-3 ${row.length === 1 ? 'grid-cols-1' : 'sm:grid-cols-3'}`}>
-            {row.map((id) => {
-              const r = REGION_BY_ID[id];
-              const on = id === selected;
-              const stops = r.areas.map((a) => AREAS[a].color);
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => onPick(id)}
-                  aria-pressed={on}
-                  className={`relative text-left rounded-xl bg-white border overflow-hidden px-4 pt-4 pb-3 transition-shadow ${
-                    on ? 'border-[#A51C30] ring-2 ring-[#A51C30]/30 shadow-md' : 'border-gray-200 hover:shadow-md'
-                  }`}
-                >
-                  <span
-                    className="absolute inset-x-0 top-0 h-1.5"
-                    style={{ background: stops.length > 1 ? `linear-gradient(90deg, ${stops.join(', ')})` : stops[0] }}
-                  />
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="font-semibold text-gray-900 leading-tight">{r.label}</div>
-                      {r.subtitle && <div className="text-xs text-gray-500 mt-0.5">{r.subtitle}</div>}
-                    </div>
-                    <MiniVenn region={r} size={30} />
-                  </div>
-                  <div className="text-xs text-gray-600 mt-2 line-clamp-2">
-                    {data[id]?.featured.map(paperLabel).join(' · ')}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function ResearchMap() {
-  const variant: Variant = (() => {
-    const v = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('map') : null;
-    return v === 'tiles' || v === 'dark' ? v : 'labeled';
-  })();
   const hashRegion = () => {
     const h = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
     return REGION_BY_ID[h] ? h : null;
@@ -394,7 +325,6 @@ export default function ResearchMap() {
     setPicked(true);
   };
   const region = REGION_BY_ID[selected];
-  const dark = variant === 'dark';
 
   return (
     <section id="research-map" aria-labelledby="research-map-title" className="scroll-mt-24">
@@ -407,28 +337,15 @@ export default function ResearchMap() {
         </p>
       </div>
 
-      {variant === 'tiles' ? (
-        <div className="grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-6 items-start">
-          <Tiles selected={selected} onPick={pick} data={byRegion} />
-          <div className="rounded-xl border border-gray-200 bg-white p-6 lg:sticky lg:top-24">
-            <RegionDetail region={region} data={byRegion[selected]} />
-          </div>
+      <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-start">
+        <div className="rounded-xl border border-gray-200 bg-white p-5">
+          <Diagram selected={selected} hovered={hovered} onHover={setHovered} onPick={pick} />
+          <RegionPills selected={selected} onPick={pick} onHover={setHovered} />
         </div>
-      ) : (
-        <div
-          className={`grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-start rounded-2xl ${
-            dark ? 'bg-gray-900 p-6 sm:p-8' : ''
-          }`}
-        >
-          <div className={dark ? '' : 'rounded-xl border border-gray-200 bg-white p-5'}>
-            <Diagram selected={selected} hovered={hovered} onHover={setHovered} onPick={pick} dark={dark} />
-            <RegionPills selected={selected} onPick={pick} onHover={setHovered} dark={dark} />
-          </div>
-          <div className={dark ? 'lg:pt-4' : 'rounded-xl border border-gray-200 bg-white p-6'}>
-            <RegionDetail region={region} data={byRegion[selected]} dark={dark} />
-          </div>
+        <div className="rounded-xl border border-gray-200 bg-white p-6">
+          <RegionDetail region={region} data={byRegion[selected]} />
         </div>
-      )}
+      </div>
 
       <div className="mt-10 grid md:grid-cols-2 gap-6">
         <div className="rounded-xl border border-gray-200 p-5">
