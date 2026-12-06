@@ -5,7 +5,7 @@ excerpt: "The working relationship between PhD students and advisors is built on
 tags: ["phd", "advising", "graduate-school", "mentorship", "research", "career-advice"]
 ---
 
-PhD programs teach you how to do research, but they rarely explain what's expected of you in the advisor-student relationship. Who drives what? Who owns what? What does success actually look like? Students usually discover the answers through trial and error, or through conflict that could have been avoided.
+PhD programs teach you how to do research, but they rarely explain what's expected of you in the advisor-student relationship. Who drives what? Who owns what? What does success look like? Students usually discover the answers through trial and error, or through conflict that could have been avoided.
 
 This post tries to make those expectations explicit. Not as a set of rules, but as a framework for understanding what makes PhD advising work.
 
@@ -159,7 +159,7 @@ This doesn't mean moving slowly for its own sake. It means investing the time to
 
 ## Getting There
 
-So how do you actually finish?
+So how do you finish?
 
 You drive it. You own the vision. You take initiative. You treat setbacks as problems to diagnose, not reasons to wait for rescue.
 

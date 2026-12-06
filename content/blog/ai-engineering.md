@@ -38,7 +38,7 @@ The distinction from traditional software engineering is subtler but equally imp
 
 Data science presents a different boundary. Data scientists excel at extracting insight from data, at building models that answer analytical questions, and at communicating findings to stakeholders. The transition from a notebook that demonstrates a working model to a production system that reliably produces predictions at scale is not a matter of polishing. It represents a fundamental change in the construction process. The data scientist asks, “Can this model solve the problem?” The AI engineer asks, “Can this model solve the problem **continuously, reliably, and maintainably** for the next five years?”
 
-Together, these distinctions clarify that AI engineering is neither applied machine learning nor MLOps, nor a rebranding of machine learning systems research. It is the discipline concerned with building AI systems that operate in the real world over time under constraints.
+Together, these distinctions clarify that AI engineering is neither applied machine learning nor MLOps (the tooling and practices for deploying and operating models), nor a rebranding of machine learning systems research. It is the discipline concerned with building AI systems that operate in the real world over time under constraints.
 
 ## Historical Precedent: When Disciplines Branch
 

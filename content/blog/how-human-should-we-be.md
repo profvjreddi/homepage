@@ -50,11 +50,11 @@ When people complain about synthetic noise, they are not really objecting to the
 
 When I was an undergraduate studying computer engineering at Santa Clara University, a Jesuit institution where the engineering curriculum was steeped in classical liberal arts, I had to take an art history class. At the time, like many young engineering students immersed in circuits, code, and systems, I did not appreciate it. It felt distant from the practical work of building technology. But decades later, as generative AI began flooding our feeds with synthetic text, code, and images, that class has turned out to be one of the most enduring courses I ever took. I find myself reflecting on it constantly.
 
-What that curriculum gave me was historical perspective: whenever a technology externalizes an aspect of human cognition or craft, society goes through the exact same psychological cycle. We panic, we predict intellectual decay, we complain about the flood of cheap imitation, and then we eventually adapt by shifting human effort up the stack of abstraction.
+What that curriculum gave me was historical perspective: whenever a technology externalizes an aspect of human cognition or craft, society goes through the same psychological cycle. We panic, we predict intellectual decay, we complain about the flood of cheap imitation, and then we eventually adapt by shifting human effort up the stack of abstraction.
 
 It also convinced me of something I now emphasize to my students: in an age where machines can generate plausible technical syntax on demand, a liberal arts education will be increasingly important, not less. When the marginal cost of execution drops to zero, what becomes scarce is historical perspective, philosophical taste, and the judgment to know what is worth creating in the first place.
 
-Consider four moments where the exact same drama played out.
+Consider four moments where the same drama played out.
 
 ### Socrates and the "Illusion of Wisdom" (~370 BCE)
 In [Plato's *Phaedrus*](https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0174%3Atext%3DPhaedrus%3Asection%3D274e), Socrates recounts the Egyptian myth of the god Theuth, who invented numbers, geometry, and the alphabet. When Theuth presents writing to King Thamus of Thebes, he boasts that letters will improve human memory and wisdom.
@@ -131,10 +131,10 @@ When workers treated the AI as a passive autopilot, accepting first drafts witho
 
 In contrast, workers who adopted a centaur model divided labor deliberately. They used the model for hypothesis generation and rapid drafting, while reserving problem framing, boundary auditing, and domain validation for themselves. By actively steering the machine rather than riding along, they experienced a dramatic boost in performance.
 
-The takeaway is clear: AI only delivers net positive value once human critical rigor crosses a threshold. Low human effort does not give you average results; it gives you negative value.
+AI only delivers net positive value once human critical rigor crosses a threshold. Low human effort does not give you average results; it gives you negative value.
 
 ### What the Centaur Model Looks Like in My Own Work
-In my daily work teaching and researching computer systems across courses like ES50, TinyML, and Computer Architecture, active steering is deeply concrete.
+In my daily work teaching and researching computer systems across courses like ES50, TinyML, and Computer Architecture, active steering looks like this.
 
 One way I use the model is as an associative search engine for teaching intuitions. When explaining a difficult computer systems concept like cache coherence protocols, branch prediction, or electrical impedance matching, I will prompt the model for comparisons from unrelated fields, such as evolutionary biology, postal logistics, or auction markets. It will offer ten wild comparisons. Eight are superficial, and one is physically flawed. But the tenth sparks an intuition I had not considered. My job as the instructor is to stress-test that analogy against the underlying physics and system principles before bringing it to the blackboard.
 
@@ -192,9 +192,9 @@ Yet during Game 2 of the 2016 match against Lee Sedol, the system revealed the p
 
 That breakthrough revealed that imitating human play was an artificial constraint. In 2017, DeepMind took this realization to its ultimate conclusion with [*AlphaGo Zero* (Silver et al., *Nature* 2017)](https://doi.org/10.1038/nature24270). They stripped out all human games entirely. The system started from a blank slate (*tabula rasa*), learning purely by playing against itself against empirical ground truth. Within 40 days, AlphaGo Zero surpassed 5,000 Elo and defeated the human-trained AlphaGo Lee 100 to 0.
 
-We see the exact same pattern with [*AlphaFold*](https://doi.org/10.1038/s41586-021-03819-2) (Jumper et al., *Nature* 2021). Structural biologists spent fifty years trying to solve the protein folding problem using human heuristics. AlphaFold broke through because it was anchored not in human opinion, but in the empirical laws of physical chemistry and crystallography data.
+We see the same pattern with [*AlphaFold*](https://doi.org/10.1038/s41586-021-03819-2) (Jumper et al., *Nature* 2021). Structural biologists spent fifty years trying to solve the protein folding problem using human heuristics. AlphaFold broke through because it was anchored not in human opinion, but in the empirical laws of physical chemistry and crystallography data.
 
-The lesson is profound: in domains governed by subjective taste and human convention, human consensus is the ceiling. But in domains governed by ground truth, such as physics, crystallography, formal mathematics, and game rules, empirical feedback allows systems to move far beyond the limits of human consensus.
+In domains governed by subjective taste and human convention, human consensus is the ceiling. But in domains governed by ground truth, such as physics, crystallography, formal mathematics, and game rules, empirical feedback allows systems to move far beyond the limits of human consensus.
 
 ---
 

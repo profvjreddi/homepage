@@ -7,11 +7,9 @@ tags: ["phd", "graduate-school", "academia", "research", "productivity", "career
 
 ![Resources.](/images/blog/phd-resources.png)
 
-Technical knowledge in machine learning systems—or any field—is essential, but it's only one dimension of successful research and scholarship. The journey through graduate school and beyond demands a broader set of skills: the ability to read and synthesize complex literature, communicate ideas effectively, manage time, and navigate academic careers thoughtfully.
+Technical knowledge in machine learning systems, or any field, is only part of doing research well. Graduate school also asks you to read and synthesize a large literature, communicate your ideas, manage your time, and make careful career decisions.
 
-This guide is a curated collection of resources that address these important but often under-discussed aspects of academic life. The materials span from seminal works that have guided multiple generations of researchers to contemporary discussions of productivity and scientific communication.
-
-Many of these resources originated in computer science and engineering contexts, with each section focusing on a distinct aspect of academic life and presenting authoritative sources that have proven particularly valuable for graduate students and early-career researchers.
+Nobody teaches most of these skills in a course, so I've collected the resources that cover them. Some are classics that have guided generations of researchers. Others are recent takes on productivity and scientific communication. Most come from computer science and engineering, and each section below covers one part of academic life.
 
 ---
 
@@ -19,9 +17,9 @@ Many of these resources originated in computer science and engineering contexts,
 
 ### The Hidden Curriculum of Graduate School
 
-Graduate school teaches you to become a researcher, but much of what you need to succeed isn't explicitly taught in courses or covered in your program's handbook. While you'll learn the technical knowledge of your field through coursework and research, the meta-skills—how to read effectively, manage your time, communicate your ideas, and navigate academic careers—are often left for you to figure out on your own.
+Your courses and research teach you your field. They rarely teach you how to read efficiently, manage your time, communicate your ideas, or plan an academic career. You're usually left to figure those out on your own.
 
-These skills can make the difference between a fulfilling, productive PhD experience and years of struggle. They're what separate students who thrive from those who merely survive.
+Yet these skills often decide whether a PhD is fulfilling and productive or years of struggle. They separate the students who thrive from those who merely survive.
 
 ### Beyond Technical Knowledge
 
@@ -37,11 +35,11 @@ These skills compound over time. A PhD student who learns to read papers efficie
 
 ### Learning from the Best
 
-The resources in this guide come from researchers who've not only achieved technical excellence but also learned to excel at the human side of research. They've figured out how to do impactful work consistently, and more importantly, they've taken the time to share what they've learned. I myself try to practice these from time to time. 
+The authors here are researchers who mastered both the technical and the human side of research, did important work again and again, and then took the time to write down how. I try to practice their advice myself.
 
-Richard Hamming's "You and Your Research" isn't just about doing good research—it's about understanding what makes the difference between good researchers and great ones. David Patterson's guide on having a "bad" career uses humor to highlight the common pitfalls that derail promising researchers.
+Richard Hamming's "You and Your Research" asks what separates great researchers from merely good ones. David Patterson's guide to having a "bad" career uses humor to show the pitfalls that derail promising researchers.
 
-These aren't abstract theories. They're hard-won insights from people who've succeeded at the highest levels of research and want to help others do the same.
+None of this is abstract theory. It's hard-won advice from people at the top of their fields who want to help you get there too.
 
 ---
 
