@@ -16,7 +16,7 @@
 
 
 # 2026
-journals/corr/abs-2609-12322: {regions: [efficient-ml]}  # Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems
+journals/internet/MunWR26: {regions: [efficient-ml]}  # Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems
 journals/corr/abs-2606-21836: {regions: [hardware-agents], featured: 4}  # AgentDSE: Reasoning-Augmented Architectural Design Space Exploration
 journals/corr/abs-2607-03601: {regions: [hardware-agents], benchmark: true}  # ArchEval: Measuring AI Agents as Computer Architects
 journals/sigops/Reddi26: {regions: [ml-systems], label: "Architecting the agentic AI systems stack", title: "Architecting the Agentic AI Systems Stack: What Should Infrastructure Manage When the Unit of Work Is a Trajectory?"}  # Architecting the Agentic AI Systems Stack What Should Infrastructure Manage When the Unit 
