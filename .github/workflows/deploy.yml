@@ -33,14 +33,14 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: ${{ inputs.ref }}
 
     - name: Setup Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
-        node-version: '20'
+        node-version: '24'
         cache: 'npm'
 
     - name: Install dependencies
@@ -54,11 +54,11 @@ jobs:
 
     - name: Setup Pages
       if: github.event_name != 'pull_request'
-      uses: actions/configure-pages@v4
+      uses: actions/configure-pages@v6
 
     - name: Upload artifact
       if: github.event_name != 'pull_request'
-      uses: actions/upload-pages-artifact@v3
+      uses: actions/upload-pages-artifact@v5
       with:
         path: './dist'
 
@@ -66,7 +66,7 @@ jobs:
       id: deploy
       if: github.event_name != 'pull_request'
       continue-on-error: true
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
 
     # The Pages API fails transiently now and then ("Fetching artifact metadata
     # failed"); the 2026-11-19 deploy was lost that way. Retry once, then fail.
@@ -76,4 +76,4 @@ jobs:
 
     - name: Retry deploy to GitHub Pages
       if: steps.deploy.outcome == 'failure'
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
