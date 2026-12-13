@@ -1,9 +1,9 @@
 {
   "source": "https://sparql.dblp.org/sparql",
   "pid": "88/2610",
-  "fetchedAt": "2026-12-06T09:50:28.393Z",
+  "fetchedAt": "2026-12-13T15:28:33.158Z",
   "totalCount": 222,
-  "recordCount": 272,
+  "recordCount": 273,
   "publications": [
     {
       "title": "Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems.",
@@ -12,15 +12,12 @@
         "Zishen Wan",
         "Vijay Janapa Reddi"
       ],
-      "venue": "CoRR",
+      "venue": "IEEE Internet Comput.",
       "year": 2026,
       "type": "article",
-      "url": "https://dblp.org/rec/journals/corr/abs-2609-12322",
-      "ee": "https://doi.org/10.48550/ARXIV.2609.12322",
-      "tagged": true,
-      "regions": [
-        "efficient-ml"
-      ]
+      "url": "https://dblp.org/rec/journals/internet/MunWR26",
+      "ee": "https://doi.org/10.1109/MIC.2026.3732091",
+      "arxiv": "https://doi.org/10.48550/ARXIV.2609.12322"
     },
     {
       "title": "AgentDSE: Reasoning-Augmented Architectural Design Space Exploration.",
