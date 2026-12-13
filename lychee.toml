@@ -2,8 +2,9 @@
 max_concurrency = 8
 timeout = 20
 max_retries = 2
-# 401/403/429: paywalls and sites that refuse bots or rate-limit them are not dead links.
-accept = ["200..=299", "401", "403", "429"]
+# 401/403/429/503: paywalls, bot walls (Amazon, Cloudflare fronts), and rate
+# limits answer GitHub runners with these; a dead link gives 404/410 or no host.
+accept = ["200..=299", "401", "403", "429", "503"]
 # Root-relative links (/blog/..., /images/...) resolve against the served tree.
 root_dir = "public"
 exclude = [
@@ -19,5 +20,5 @@ exclude = [
   'api\.allorigins\.win',
   'mckinsey\.com',     # rejects non-browser HTTP/2 clients
   'dblp\.org',         # bot-walled for scripts; the refresh workflow checks DBLP itself
-  'nctm\.org',         # Cloudflare answers GitHub runners with 503; loads fine in a browser
+  'perseus\.tufts\.edu', # drops connections from GitHub runners; loads fine in a browser
 ]
