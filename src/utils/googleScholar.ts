@@ -32,7 +32,7 @@ const FALLBACK_STATS: ScholarStatsPayload = {
   hIndex: 66,
   i10Index: 169,
   totalPublications: 265,
-  fetchedAt: '2026-12-13T16:33:13.750Z',
+  fetchedAt: '2026-12-13T16:35:47.671Z',
   source: 'fallback',
 };
 
