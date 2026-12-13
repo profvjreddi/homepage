@@ -2,10 +2,14 @@
 /**
  * Fetch Google Scholar stats and write public/content/scholar-stats.json.
  * Also keeps the embedded fallback in googleScholar.ts in sync.
- * Used by GitHub Actions for weekly updates.
+ *
+ * Google Scholar serves GitHub Actions runners a bot check instead of the
+ * profile page, so the weekly workflow reads the profile through SerpApi's
+ * Google Scholar Author API. The key comes from SERPAPI_KEY (a repo secret in
+ * CI; locally, `export SERPAPI_KEY=$(cat ~/.serpapi_key)`). One call per run;
+ * the free plan allows 250 a month.
  */
 
-import puppeteer from 'puppeteer';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -13,73 +17,48 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const SCHOLAR_URL = 'https://scholar.google.com/citations?hl=en&user=gy4UVGcAAAAJ';
+const SCHOLAR_ID = 'gy4UVGcAAAAJ';
+const SCHOLAR_URL = `https://scholar.google.com/citations?hl=en&user=${SCHOLAR_ID}`;
+const SERPAPI_URL = 'https://serpapi.com/search.json';
 const JSON_PATH = path.join(__dirname, '../public/content/scholar-stats.json');
 const GOOGLE_SCHOLAR_TS_PATH = path.join(__dirname, '../src/utils/googleScholar.ts');
 
 async function fetchScholarStats() {
-  console.log('Launching browser...');
-
-  const browser = await puppeteer.launch({
-    headless: 'new',
-    args: [
-      '--no-sandbox',
-      '--disable-setuid-sandbox',
-      '--disable-dev-shm-usage',
-      '--disable-accelerated-2d-canvas',
-      '--disable-gpu',
-    ],
-  });
-
-  try {
-    const page = await browser.newPage();
-    await page.setUserAgent(
-      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-    );
-
-    console.log(`Navigating to ${SCHOLAR_URL}...`);
-    await page.goto(SCHOLAR_URL, {
-      waitUntil: 'networkidle2',
-      timeout: 30000,
-    });
-
-    await page.waitForSelector('#gsc_rsb_st', { timeout: 10000 });
-
-    const stats = await page.evaluate(() => {
-      const table = document.querySelector('#gsc_rsb_st');
-      if (!table) return null;
-
-      const rows = table.querySelectorAll('tbody tr');
-      const result = {};
-
-      rows.forEach((row) => {
-        const cells = row.querySelectorAll('td');
-        if (cells.length >= 2) {
-          const label = cells[0].textContent.trim().toLowerCase();
-          const value = parseInt(cells[1].textContent.trim().replace(/,/g, ''), 10);
-
-          if (label.includes('citations')) {
-            result.totalCitations = value;
-          } else if (label.includes('h-index')) {
-            result.hIndex = value;
-          } else if (label.includes('i10-index')) {
-            result.i10Index = value;
-          }
-        }
-      });
-
-      return result;
-    });
-
-    if (!stats || !stats.totalCitations || !stats.hIndex) {
-      throw new Error('Failed to extract stats from page');
-    }
-
-    console.log('Extracted stats:', stats);
-    return stats;
-  } finally {
-    await browser.close();
+  const apiKey = (process.env.SERPAPI_KEY || '').trim();
+  if (!apiKey) {
+    throw new Error('SERPAPI_KEY is not set');
   }
+
+  const url = new URL(SERPAPI_URL);
+  url.search = new URLSearchParams({
+    engine: 'google_scholar_author',
+    author_id: SCHOLAR_ID,
+    hl: 'en',
+    api_key: apiKey,
+  }).toString();
+
+  console.log(`Fetching Scholar profile ${SCHOLAR_ID} via SerpApi...`);
+  const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || body.error) {
+    throw new Error(`SerpApi returned HTTP ${response.status}: ${body.error || 'no error message'}`);
+  }
+
+  // cited_by.table is [{citations:{all}}, {h_index:{all}}, {i10_index:{all}}].
+  const table = body.cited_by?.table || [];
+  const pick = (key) => table.find((row) => row[key])?.[key]?.all;
+  const stats = {
+    totalCitations: pick('citations'),
+    hIndex: pick('h_index'),
+    i10Index: pick('i10_index'),
+  };
+
+  if (![stats.totalCitations, stats.hIndex, stats.i10Index].every(Number.isInteger)) {
+    throw new Error(`Unexpected SerpApi response shape: ${JSON.stringify(table)}`);
+  }
+
+  console.log('Extracted stats:', stats);
+  return stats;
 }
 
 function writeScholarJson(stats) {

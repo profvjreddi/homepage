@@ -40,25 +40,15 @@ jobs:
         if: always()
         run: node scripts/applyPublicationTags.js
 
-      - name: Install Puppeteer system deps
-        if: always()
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
-            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
-            libxrandr2 libgbm1 libasound2t64
-
-      - name: Install Puppeteer
-        if: always()
-        run: npm install --no-save puppeteer
-
-      # Google Scholar blocks automated clients some weeks. One miss is a
-      # warning; the staleness check below fails the run if misses pile up.
+      # Scholar blocks GitHub's runners, so the stats come through SerpApi
+      # (SERPAPI_KEY secret, free plan). A miss is a warning; the staleness
+      # check below fails the run if misses pile up.
       - name: Fetch Google Scholar stats
         id: scholar
         if: always()
         continue-on-error: true
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/updateScholarStats.js
 
       - name: Warn on Scholar miss

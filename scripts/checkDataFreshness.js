@@ -3,8 +3,8 @@
  * Fail (exit 1) if a shipped data snapshot is older than MAX_AGE_DAYS.
  *
  * The weekly refresh runs every 7 days, so 21 days means at least two weekly
- * runs in a row failed to refresh that source. One miss is tolerated (Google
- * Scholar blocks scrapers some weeks); a pattern of misses fails the run and
+ * runs in a row failed to refresh that source. One miss is tolerated (a
+ * DBLP or SerpApi outage); a pattern of misses fails the run and
  * GitHub emails the repo owner.
  */
 
