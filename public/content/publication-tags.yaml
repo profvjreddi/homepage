@@ -37,6 +37,7 @@ journals/corr/abs-2603-28733: {regions: [hardware-agents]}  # See it to Place it
 conf/iclr/WangWKCXKRD26: {regions: [ml-systems]}  # SLM-MUX: Orchestrating Small Language Models for Reasoning
 journals/corr/abs-2601-19107: {regions: [ml-systems]}  # TinyTorch: Building Machine Learning Systems from First Principles
 conf/iros/HsiaoHSYTSKR23: {regions: [physical-ai]}  # VaPr: Variable-Precision Tensors to Accelerate Robot Motion Planning
+journals/dmlr/BanburyNGMWKJFR26: {regions: [efficient-ml], benchmark: true}  # Wake Vision: A Tailored Dataset and Benchmark Suite for TinyML Computer Vision Application
 
 # 2025
 conf/dac/KongPKKOVORH25: {regions: [architecture]}  # 333-eDRAM - 3T Embedded DRAM Leveraging Monolithic 3D Integration of 3 Transistor Types: I
