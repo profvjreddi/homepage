@@ -1,9 +1,9 @@
 {
   "source": "https://sparql.dblp.org/sparql",
   "pid": "88/2610",
-  "fetchedAt": "2026-12-13T16:35:47.451Z",
-  "totalCount": 222,
-  "recordCount": 273,
+  "fetchedAt": "2026-12-20T07:33:54.742Z",
+  "totalCount": 223,
+  "recordCount": 274,
   "publications": [
     {
       "title": "Affective Agent: On-Device Personalized Intervention Reasoning for Wearable Systems.",
@@ -17,7 +17,11 @@
       "type": "article",
       "url": "https://dblp.org/rec/journals/internet/MunWR26",
       "ee": "https://doi.org/10.1109/MIC.2026.3732091",
-      "arxiv": "https://doi.org/10.48550/ARXIV.2609.12322"
+      "arxiv": "https://doi.org/10.48550/ARXIV.2609.12322",
+      "tagged": true,
+      "regions": [
+        "efficient-ml"
+      ]
     },
     {
       "title": "AgentDSE: Reasoning-Augmented Architectural Design Space Exploration.",
@@ -505,6 +509,25 @@
       "regions": [
         "physical-ai"
       ]
+    },
+    {
+      "title": "Wake Vision: A Tailored Dataset and Benchmark Suite for TinyML Computer Vision Applications.",
+      "authors": [
+        "Colby R. Banbury",
+        "Emil J. Njor",
+        "Andrea Mattia Garavagno",
+        "Mark Mazumder",
+        "Pete Warden",
+        "Manjunath Kudlur",
+        "Nat Jeffries",
+        "Xenofon Fafoutis",
+        "Vijay Janapa Reddi"
+      ],
+      "venue": "J. Data-centric Mach. Learn. Res.",
+      "year": 2026,
+      "type": "article",
+      "url": "https://dblp.org/rec/journals/dmlr/BanburyNGMWKJFR26",
+      "ee": "https://data.mlr.press/assets/pdf/v03-16.pdf"
     },
     {
       "title": "333-eDRAM - 3T Embedded DRAM Leveraging Monolithic 3D Integration of 3 Transistor Types: IGZO, Carbon Nanotube and Silicon FETs.",
