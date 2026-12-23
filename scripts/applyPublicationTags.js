@@ -73,7 +73,9 @@ export function writeTagFile(tags, publications, header = TAG_FILE_HEADER) {
     if (t.label) fields.push(`label: ${JSON.stringify(t.label)}`);
     if (t.title) fields.push(`title: ${JSON.stringify(t.title)}`);
     if (t.superseded_by) fields.push(`superseded_by: ${t.superseded_by}`);
-    const title = pub ? (pub.dblpTitle ?? pub.title).replace(/\.$/, '') : t.superseded_by ? 'preprint, listed as its published version' : '';
+    const title = pub
+      ? (pub.dblpTitle ?? pub.title).replace(/\.$/, '')
+      : byKey.has(t.superseded_by) ? 'preprint, listed as its published version' : '';
     lines.push(`${key}: {${fields.join(', ')}}${title ? `  # ${title.slice(0, 90)}` : ''}`);
   }
   fs.writeFileSync(TAGS_PATH, lines.join('\n') + '\n');
@@ -106,6 +108,9 @@ function main() {
 
   const byKey = new Map(payload.publications.map((p) => [dblpKey(p), p]));
   for (const [key, t] of Object.entries(tags)) {
+    for (const r of t.regions || []) {
+      if (!valid.has(r)) errors.push(`${key}: unknown region "${r}"`);
+    }
     if (t.superseded_by) {
       // Folded into its published version by fetchPublications.js.
       if (!byKey.has(t.superseded_by)) {
@@ -115,10 +120,6 @@ function main() {
     }
     if (!byKey.has(key)) {
       console.log(`::warning file=public/content/publication-tags.yaml::Tag for ${key}, which DBLP no longer lists`);
-      continue;
-    }
-    for (const r of t.regions || []) {
-      if (!valid.has(r)) errors.push(`${key}: unknown region "${r}"`);
     }
   }
   if (errors.length) {
