@@ -77,7 +77,8 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
         } else {
           // If no headings are intersecting, find the closest one above the viewport
           const headingElements = Array.from(headingElementsRef.current.values());
-          let closestAbove: Element | null = null;
+          // Assigned inside forEach, so keep TypeScript from narrowing it to null.
+          let closestAbove = null as Element | null;
           let closestDistance = Infinity;
           
           headingElements.forEach(element => {

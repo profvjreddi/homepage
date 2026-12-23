@@ -90,10 +90,9 @@ export const loadStaticPublications = async (
     throw new Error(`Static publications file returned ${response.status}`);
   }
   const payload: PublicationsPayload = await response.json();
+  const count = Array.isArray(payload.publications) ? payload.publications.length : 0;
   if (!isPlausible(payload.publications)) {
-    throw new Error(
-      `Static publications file looks incomplete (${payload.publications?.length ?? 0} entries)`
-    );
+    throw new Error(`Static publications file looks incomplete (${count} entries)`);
   }
   writeLocalCache(payload);
   return payload;

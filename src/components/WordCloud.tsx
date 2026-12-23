@@ -30,7 +30,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
   // Template configurations
   const templates = {
     harvard: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         const hue = 0; // Red (Harvard crimson)
         const saturation = 70 + (normalizedFreq * 20);
@@ -45,7 +45,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     modern: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         const hue = 220 + (normalizedFreq * 40); // Blue to purple gradient
         const saturation = 60 + (normalizedFreq * 30);
@@ -60,7 +60,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     academic: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         const hue = 45; // Gold/amber
         const saturation = 80 + (normalizedFreq * 20);
@@ -75,7 +75,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     minimal: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         const lightness = 20 + (normalizedFreq * 60); // Black to gray
         return `hsl(0, 0%, ${lightness}%)`;
@@ -88,7 +88,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     rainbow: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         // Hot to cold temperature gradient: red -> orange -> yellow -> green -> blue
         const normalizedFreq = freq / maxFreq;
         const hue = 240 - (normalizedFreq * 240); // 240° (blue) to 0° (red) - reversed!
@@ -104,7 +104,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     sunset: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         // Sunset colors: red -> orange -> yellow -> pink
         const hue = 0 + (normalizedFreq * 60); // 0° (red) to 60° (yellow)
@@ -120,7 +120,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     ocean: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         // Ocean colors: deep blue -> cyan -> light blue
         const hue = 200 + (normalizedFreq * 40); // 200° (blue) to 240° (cyan)
@@ -136,7 +136,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: 'circle'
     },
     forest: {
-      color: (word: string, freq: number, maxFreq: number) => {
+      color: (_word: string, freq: number, maxFreq: number) => {
         const normalizedFreq = freq / maxFreq;
         // Forest colors: dark green -> light green -> yellow-green
         const hue = 120 + (normalizedFreq * 40); // 120° (green) to 160° (yellow-green)
@@ -154,7 +154,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
   };
 
   // Process publications to extract word frequencies
-  const wordData = useMemo(() => {
+  const wordData = useMemo((): [string, number][] => {
     if (!publications || publications.length === 0) return [];
 
     // Filter publications by selected area if specified
@@ -186,7 +186,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
     const sortedWords = Object.entries(wordFreq)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 150) // Increased from 100 to 150 words
-      .map(([word, count]) => [word, count]);
+      .map(([word, count]): [string, number] => [word, count]);
 
     return sortedWords;
   }, [publications, selectedArea]);
@@ -200,7 +200,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
     const canvas = canvasRef.current;
 
     // Get the maximum frequency for scaling
-    const maxFreq = Math.max(...wordData.map(([_, freq]) => freq as number));
+    const maxFreq = Math.max(...wordData.map(([, freq]) => freq));
 
     // Configure wordcloud2.js options
     const options = {
@@ -210,8 +210,8 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
         return templates[template].weightFactor(freq, maxFreq);
       },
       fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', // Better font
-      color: function (word: string, freq: number) {
-        return templates[template].color(word, freq, maxFreq);
+      color: function (word: string, weight: string | number) {
+        return templates[template].color(word, Number(weight), maxFreq);
       },
       rotateRatio: templates[template].rotateRatio,
       rotationSteps: 2, // Only 0° and 90° rotations
@@ -219,18 +219,6 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       shape: templates[template].shape,
       ellipticity: 0.8, // Slightly more oval for better fit
       classes: 'wordcloud',
-      hover: function(item: any, dimension: any, event: any) {
-        // Simple hover effects without filters
-        event.target.style.cursor = 'pointer';
-        event.target.style.transform = 'scale(1.05)';
-        event.target.style.transition = 'all 0.2s ease';
-      },
-      click: function(item: any, dimension: any, event: any) {
-        // Enhanced click effects
-        console.log('Clicked word:', item[0], 'with frequency:', item[1]);
-        // Reset hover effects
-        event.target.style.transform = '';
-      }
     };
 
     // Clear previous word cloud
