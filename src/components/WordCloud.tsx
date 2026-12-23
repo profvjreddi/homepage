@@ -1,6 +1,11 @@
 import { useEffect, useRef, useMemo, useState } from 'react';
 import { removeStopwords } from 'stopword';
 import WordCloud from 'wordcloud';
+import { useTheme } from '../utils/theme';
+
+// On a dark page, lift each word's lightness so mid-tone blues and reds stay legible.
+const forDarkPage = (color: string) =>
+  color.replace(/hsl\((\S+), (\S+)%, ([\d.]+)%\)/, (_m, h, sat, l) => `hsl(${h}, ${sat}%, ${Math.min(85, Number(l) + 22)}%)`);
 
 interface Publication {
   title: string;
@@ -26,6 +31,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [loading, setLoading] = useState(false);
+  const isDark = useTheme() === 'dark';
 
   // Template configurations
   const templates = {
@@ -211,7 +217,8 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       },
       fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', // Better font
       color: function (word: string, weight: string | number) {
-        return templates[template].color(word, Number(weight), maxFreq);
+        const color = templates[template].color(word, Number(weight), maxFreq);
+        return isDark ? forDarkPage(color) : color;
       },
       rotateRatio: templates[template].rotateRatio,
       rotationSteps: 2, // Only 0° and 90° rotations
@@ -237,7 +244,7 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       console.error('Error generating word cloud:', error);
       setLoading(false);
     }
-  }, [wordData, width, height, template]);
+  }, [wordData, width, height, template, isDark]);
 
   if (!publications || publications.length === 0) {
     return (
@@ -269,9 +276,9 @@ const WordCloudComponent: React.FC<WordCloudProps> = ({
       </h3>
       <div className="relative flex justify-center items-center" style={{ minHeight: height }}>
         {loading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white bg-opacity-90 z-10 rounded-lg">
+          <div className="absolute inset-0 flex items-center justify-center bg-surface bg-opacity-90 z-10 rounded-lg">
             <div className="flex flex-col items-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#A51C30] mb-2"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-crimson mb-2"></div>
               <p className="text-sm text-gray-600">Generating word cloud...</p>
             </div>
           </div>

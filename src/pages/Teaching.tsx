@@ -5,12 +5,12 @@ import { MdOutlinePsychology } from 'react-icons/md';
   return (
     <div className="min-h-screen">
       {/* Header & Impact Stats */}
-      <div className="bg-white w-full">
+      <div className="bg-surface w-full">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Teaching</h1>
-            <div className="w-24 h-1 bg-[#A51C30]"></div>
+            <div className="w-24 h-1 bg-crimson"></div>
             <p className="text-lg text-gray-600 mt-6">
               Courses, an open textbook, and online programs that teach how computing systems are built,
               from logic gates to machine learning systems on microcontrollers and in datacenters.
@@ -18,18 +18,18 @@ import { MdOutlinePsychology } from 'react-icons/md';
           </div>
 
           {/* Impact Stats */}
-          <div className="bg-[#A51C30]/5 rounded-lg p-8 mb-12">
+          <div className="bg-crimson/5 rounded-lg p-8 mb-12">
             <div className="grid md:grid-cols-3 gap-8 text-center">
               <div>
-                <div className="text-3xl font-bold text-[#A51C30] mb-2">100,000+</div>
+                <div className="text-3xl font-bold text-crimson mb-2">100,000+</div>
                 <div className="text-gray-700">TinyML learners on edX</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-[#A51C30] mb-2">2</div>
+                <div className="text-3xl font-bold text-crimson mb-2">2</div>
                 <div className="text-gray-700">Textbook volumes, free online</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-[#A51C30] mb-2">6</div>
+                <div className="text-3xl font-bold text-crimson mb-2">6</div>
                 <div className="text-gray-700">Courses taught at Harvard and UT Austin</div>
               </div>
             </div>
@@ -46,7 +46,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
             <div className="grid md:grid-cols-2 gap-8">
               
               {/* Machine Learning Systems Book */}
-              <div className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
+              <div className="bg-surface border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-xl font-semibold text-gray-900">Machine Learning Systems</h3>
                   <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Free</span>
@@ -60,7 +60,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     href="https://mlsysbook.ai" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="flex items-center text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+                    className="flex items-center text-crimson hover:text-crimson-dark font-medium"
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -71,7 +71,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     href="https://mlsysbook.ai/vol1/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+                    className="flex items-center text-crimson hover:text-crimson-dark font-medium"
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -82,7 +82,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     href="https://mlsysbook.ai/vol2/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+                    className="flex items-center text-crimson hover:text-crimson-dark font-medium"
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -93,7 +93,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
               </div>
 
               {/* TinyML Professional Certificate */}
-              <div className="bg-white border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
+              <div className="bg-surface border border-gray-200 rounded-lg p-8 hover:shadow-lg transition-shadow">
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-xl font-semibold text-gray-900">TinyML Professional Certificate</h3>
                   <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">edX</span>
@@ -107,7 +107,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     href="https://www.edx.org/professional-certificate/harvardx-tiny-machine-learning" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="flex items-center text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+                    className="flex items-center text-crimson hover:text-crimson-dark font-medium"
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -124,7 +124,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
           {/* TinyML Outreach & Community */}
           <div className="mb-12 rounded-xl p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-6">TinyML Outreach & Community</h2>
-            <div className="bg-gradient-to-r from-[#A51C30]/5 to-[#A51C30]/3 rounded-lg p-8">
+            <div className="bg-gradient-to-r from-crimson/5 to-crimson/3 rounded-lg p-8">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between">
                 <div className="mb-6 md:mb-0 md:mr-8">
                   <h3 className="text-xl font-semibold text-gray-900 mb-3">Global TinyML Initiative</h3>
@@ -134,9 +134,9 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     developing world.
                   </p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="bg-white text-gray-700 text-sm px-3 py-1 rounded-full">Community Building</span>
-                    <span className="bg-white text-gray-700 text-sm px-3 py-1 rounded-full">Educational Resources</span>
-                    <span className="bg-white text-gray-700 text-sm px-3 py-1 rounded-full">Industry Partnerships</span>
+                    <span className="bg-surface text-gray-700 text-sm px-3 py-1 rounded-full">Community Building</span>
+                    <span className="bg-surface text-gray-700 text-sm px-3 py-1 rounded-full">Educational Resources</span>
+                    <span className="bg-surface text-gray-700 text-sm px-3 py-1 rounded-full">Industry Partnerships</span>
                   </div>
                 </div>
                 <div className="flex-shrink-0">
@@ -144,7 +144,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     href="https://tinyml.seas.harvard.edu" 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-6 py-3 bg-[#A51C30] text-white font-medium rounded-lg hover:bg-[#8B1A2B] transition-colors"
+                    className="inline-flex items-center px-6 py-3 bg-crimson text-white font-medium rounded-lg hover:bg-crimson-dark transition-colors"
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -159,7 +159,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
       </div>
 
       {/* Courses Taught */}
-      <div className="bg-white w-full">
+      <div className="bg-surface w-full">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <div className="mb-12 rounded-xl p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Courses Taught</h2>
@@ -168,15 +168,15 @@ import { MdOutlinePsychology } from 'react-icons/md';
             </p>
             <div className="space-y-8">
               {/* Intelligent Systems */}
-              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-md flex gap-4" style={{borderLeft: '6px solid #A51C30'}}>
+              <div className="bg-surface border border-gray-200 rounded-xl p-6 shadow-md flex gap-4" style={{borderLeft: '6px solid #A51C30'}}>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#A51C30] mb-4">Intelligent Systems</h3>
+                  <h3 className="text-xl font-semibold text-crimson mb-4">Intelligent Systems</h3>
                   <div className="space-y-4">
                     {/* Machine Learning Systems */}
                     <div>
                       <div className="w-full flex justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <MdOutlinePsychology className="text-[#A51C30]" size={24} />
+                          <MdOutlinePsychology className="text-crimson" size={24} />
                           <span className="font-medium text-gray-900">Machine Learning Systems</span>
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">COMPSCI 249R (Harvard)</span>
@@ -188,7 +188,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     <div>
                       <div className="w-full flex justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <FiZap className="text-[#A51C30]" size={24} />
+                          <FiZap className="text-crimson" size={24} />
                           <span className="font-medium text-gray-900">Embedded Systems</span>
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">EE 319K (UT Austin)</span>
@@ -200,15 +200,15 @@ import { MdOutlinePsychology } from 'react-icons/md';
               </div>
 
               {/* System Software */}
-              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-md flex gap-4" style={{borderLeft: '6px solid #A51C30'}}>
+              <div className="bg-surface border border-gray-200 rounded-xl p-6 shadow-md flex gap-4" style={{borderLeft: '6px solid #A51C30'}}>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#A51C30] mb-4">System Software</h3>
+                  <h3 className="text-xl font-semibold text-crimson mb-4">System Software</h3>
                   <div className="space-y-4">
                     {/* Dynamic Compilers */}
                     <div>
                       <div className="w-full flex justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <FiSettings className="text-[#A51C30]" size={24} />
+                          <FiSettings className="text-crimson" size={24} />
                           <span className="font-medium text-gray-900">Dynamic Compilers</span>
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">EE 382V (UT Austin)</span>
@@ -220,7 +220,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     <div>
                       <div className="w-full flex justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <FiCode className="text-[#A51C30]" size={24} />
+                          <FiCode className="text-crimson" size={24} />
                           <span className="font-medium text-gray-900">Code Generation and Optimization</span>
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">EE 382V (UT Austin)</span>
@@ -232,15 +232,15 @@ import { MdOutlinePsychology } from 'react-icons/md';
               </div>
 
               {/* Computing Foundations */}
-              <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-md flex gap-4" style={{borderLeft: '6px solid #A51C30'}}>
+              <div className="bg-surface border border-gray-200 rounded-xl p-6 shadow-md flex gap-4" style={{borderLeft: '6px solid #A51C30'}}>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#A51C30] mb-4">Computing Foundations</h3>
+                  <h3 className="text-xl font-semibold text-crimson mb-4">Computing Foundations</h3>
                   <div className="space-y-4">
                     {/* Digital Logic Design & Computing Hardware */}
                     <div>
                       <div className="w-full flex justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <FiCpu className="text-[#A51C30]" size={24} />
+                          <FiCpu className="text-crimson" size={24} />
                           <span className="font-medium text-gray-900">Digital Logic Design & Computing Hardware</span>
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">COMPSCI 141 (Harvard)</span>
@@ -254,7 +254,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
                     <div>
                       <div className="w-full flex justify-between items-center gap-2">
                         <div className="flex items-center gap-2">
-                          <FiActivity className="text-[#A51C30]" size={24} />
+                          <FiActivity className="text-crimson" size={24} />
                           <span className="font-medium text-gray-900">Introduction to Electrical Engineering</span>
                         </div>
                         <span className="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded">ES 50 (Harvard)</span>
@@ -278,28 +278,28 @@ import { MdOutlinePsychology } from 'react-icons/md';
             <div className="bg-gray-200 border border-gray-200 rounded-xl p-8 shadow-md">
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Open by Default</h3>
+                  <h3 className="font-semibold text-crimson mb-3">Open by Default</h3>
                   <p className="text-gray-700">
                     The textbook and the TinyML courses are free online, so a student anywhere can learn
                     from the same material as a student at Harvard.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Learn by Building</h3>
+                  <h3 className="font-semibold text-crimson mb-3">Learn by Building</h3>
                   <p className="text-gray-700">
                     Students learn a system by building it, from training a model to running it on a
                     microcontroller they can hold.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Keep Pace with the Field</h3>
+                  <h3 className="font-semibold text-crimson mb-3">Keep Pace with the Field</h3>
                   <p className="text-gray-700">
                     The textbook is revised as practice changes, so students learn the systems engineers
                     build today.
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-[#A51C30] mb-3">Measure What You Build</h3>
+                  <h3 className="font-semibold text-crimson mb-3">Measure What You Build</h3>
                   <p className="text-gray-700">
                     Every system students build gets measured. A performance claim without a measurement
                     does not count.
@@ -309,7 +309,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
             </div>
           </div>
           {/* Get Involved */}
-          <div className="rounded-lg p-8 bg-[#A51C30]/5">
+          <div className="rounded-lg p-8 bg-crimson/5">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Get Involved</h2>
             <p className="text-gray-700 mb-6">
               Instructors who want to adopt the textbook or the TinyML materials, or to contribute to
@@ -317,7 +317,7 @@ import { MdOutlinePsychology } from 'react-icons/md';
             </p>
             <Link
               to="/contact"
-              className="inline-flex items-center px-6 py-3 bg-[#A51C30] text-white font-medium rounded-lg hover:bg-[#8B1A2B] transition-colors"
+              className="inline-flex items-center px-6 py-3 bg-crimson text-white font-medium rounded-lg hover:bg-crimson-dark transition-colors"
             >
               <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />

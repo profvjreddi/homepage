@@ -3,8 +3,8 @@ import { sabbatical } from "../data/ethSabbatical";
 
 function ProfilePage() {
   return (
-    <div className="min-h-screen bg-white">
-      <div className="bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-surface">
+      <div className="bg-gradient-to-br from-gray-50 to-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Header */}
           <div className="mb-8 md:mb-12">
@@ -12,7 +12,7 @@ function ProfilePage() {
               {/* Header Text */}
               <div className="flex-grow">
                 <h1 className="text-4xl font-bold text-gray-900 mb-4">About</h1>
-                <div className="w-24 h-1 bg-[#A51C30] mb-4"></div>
+                <div className="w-24 h-1 bg-crimson mb-4"></div>
                 <div className="text-center md:text-left">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">Prof. Vijay Janapa Reddi</h2>
                   <p className="text-lg text-gray-600 mb-1">Gordon McKay Professor</p>
@@ -44,7 +44,7 @@ function ProfilePage() {
           <div className="text-center mb-8">
             <a 
               href="/documents/cv.pdf" 
-              className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#A51C30] border border-[#A51C30] rounded-md hover:bg-[#A51C30] hover:text-white transition-colors duration-200"
+              className="inline-flex items-center px-4 py-2 text-sm font-medium text-crimson border border-crimson rounded-md hover:bg-crimson hover:text-white transition-colors duration-200"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -56,7 +56,7 @@ function ProfilePage() {
           </div>
 
           {/* Main Content */}
-          <div className="prose prose-lg max-w-none">
+          <div className="prose prose-lg max-w-none dark:prose-invert">
             <div className="bg-gray-50 rounded-lg p-5 sm:p-8 mb-8">
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
                 Vijay Janapa Reddi is a Gordon McKay Professor of Electrical and Computer Engineering at Harvard
@@ -84,9 +84,9 @@ function ProfilePage() {
 
               <p className="text-lg leading-relaxed text-gray-700">
                 He writes and teaches in the open. His two-volume textbook{' '}
-                <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium"><em>Machine Learning Systems</em></a>{' '}
+                <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-crimson hover:text-crimson-dark font-medium"><em>Machine Learning Systems</em></a>{' '}
                 (Harvard &amp; MIT Press) is free to read online, and his{' '}
-                <a href="https://www.edx.org/professional-certificate/harvardx-tiny-machine-learning" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">TinyML series on edX</a>{' '}
+                <a href="https://www.edx.org/professional-certificate/harvardx-tiny-machine-learning" target="_blank" rel="noopener noreferrer" className="text-crimson hover:text-crimson-dark font-medium">TinyML series on edX</a>{' '}
                 has reached more than 100,000 learners.
               </p>
             </div>
@@ -95,12 +95,12 @@ function ProfilePage() {
             <div className="mb-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Selected Contributions</h2>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
-                  <h3 className="font-semibold text-[#A51C30] mb-2">Tiny Machine Learning (TinyML)</h3>
+                <div className="bg-surface border border-gray-200 rounded-lg p-6">
+                  <h3 className="font-semibold text-crimson mb-2">Tiny Machine Learning (TinyML)</h3>
                   <p className="text-gray-600">Co-created MLPerf Tiny and the HarvardX TinyML series, which brought machine learning on microcontrollers into courses and labs.</p>
                 </div>
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
-                  <h3 className="font-semibold text-[#A51C30] mb-2">MLPerf Benchmarks</h3>
+                <div className="bg-surface border border-gray-200 rounded-lg p-6">
+                  <h3 className="font-semibold text-crimson mb-2">MLPerf Benchmarks</h3>
                   <p className="text-gray-600">Founding member of MLPerf and co-chair of its Inference Working Group.</p>
                 </div>
               </div>
@@ -129,11 +129,11 @@ function ProfilePage() {
             <div className="mb-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Key Roles</h2>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <div className="bg-surface border border-gray-200 rounded-lg p-6">
                   <h3 className="font-semibold text-gray-900 mb-2">MLCommons</h3>
                   <p className="text-gray-600">Vice President and Co-founder</p>
                 </div>
-                <div className="bg-white border border-gray-200 rounded-lg p-6">
+                <div className="bg-surface border border-gray-200 rounded-lg p-6">
                   <h3 className="font-semibold text-gray-900 mb-2">EDGE AI Foundation</h3>
                   <p className="text-gray-600">Board of Directors</p>
                 </div>
@@ -146,7 +146,7 @@ function ProfilePage() {
       <div className="bg-gray-50">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Contact Information */}
-          <div className="bg-[#A51C30]/5 rounded-lg p-8">
+          <div className="bg-crimson/5 rounded-lg p-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">Contact & CV</h2>
             <div className="space-y-4">
               <div>
@@ -157,7 +157,7 @@ function ProfilePage() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <a 
                   href="/documents/cv.pdf" 
-                  className="inline-flex items-center px-6 py-3 bg-[#A51C30] text-white font-medium rounded-lg hover:bg-[#8B1A2B] transition-colors"
+                  className="inline-flex items-center px-6 py-3 bg-crimson text-white font-medium rounded-lg hover:bg-crimson-dark transition-colors"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -165,7 +165,7 @@ function ProfilePage() {
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center px-6 py-3 border border-[#A51C30] text-[#A51C30] font-medium rounded-lg hover:bg-[#A51C30]/5 transition-colors"
+                  className="inline-flex items-center px-6 py-3 border border-crimson text-crimson font-medium rounded-lg hover:bg-crimson/5 transition-colors"
                 >
                   Get in Touch
                 </Link>

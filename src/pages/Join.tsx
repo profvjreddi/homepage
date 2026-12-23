@@ -2,18 +2,18 @@ import { Link } from 'react-router-dom';
 
 function Join() {
   return (
-    <div className="min-h-screen bg-white">
-      <div className="bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-surface">
+      <div className="bg-gradient-to-br from-gray-50 to-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <div className="mb-4">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-[#A51C30] text-white">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-crimson text-white">
               For undergraduates
             </span>
           </div>
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Undergraduate Research
           </h1>
-          <div className="w-24 h-1 bg-[#A51C30]"></div>
+          <div className="w-24 h-1 bg-crimson"></div>
           <p className="text-lg text-gray-700 mt-6 max-w-3xl">
             I strongly encourage undergraduates to do research with the group. If you&apos;re
             curious about the work, you&apos;re welcome to approach me or anyone in the group.
@@ -27,7 +27,7 @@ function Join() {
             Most students can tell me why they want to join a group. Fewer can tell me why
             they want to do research. Those are different questions.
           </p>
-          <blockquote className="mt-6 max-w-3xl border-l-4 border-[#A51C30] pl-6 py-2 text-lg text-gray-800 italic">
+          <blockquote className="mt-6 max-w-3xl border-l-4 border-crimson pl-6 py-2 text-lg text-gray-800 italic">
             You want to work on a question that doesn&apos;t have an answer in the back
             of the book.
           </blockquote>
@@ -39,7 +39,7 @@ function Join() {
             I wrote more about this in{' '}
             <Link
               to="/blog/undergraduate-research"
-              className="text-[#A51C30] hover:text-[#8B1A2B] font-medium not-italic"
+              className="text-crimson hover:text-crimson-dark font-medium not-italic"
             >
               Pick One Thing and Do It Well
             </Link>
@@ -48,7 +48,7 @@ function Join() {
         </div>
       </div>
 
-      <div className="bg-white">
+      <div className="bg-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">How a collaboration starts</h2>
           <p className="text-gray-600 mb-8 max-w-3xl">
@@ -57,7 +57,7 @@ function Join() {
           </p>
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-[#A51C30]">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-crimson">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">A project you can name</h3>
               <p className="text-gray-600">
                 You should be able to name a project or a research question, even if it&apos;s
@@ -65,14 +65,14 @@ function Join() {
                 a project yet.
               </p>
             </div>
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-[#A51C30]">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-crimson">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">A mentor who has agreed</h3>
               <p className="text-gray-600">
                 Someone in the group, often a PhD student, has to have said yes. Please
                 do approach people. A friendly conversation is not the same as a match.
               </p>
             </div>
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-[#A51C30]">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-crimson">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">An explicit agreement</h3>
               <p className="text-gray-600">
                 Before you begin, agree on hours, what you&apos;re trying to finish, and how
@@ -111,7 +111,7 @@ function Join() {
         </div>
       </div>
 
-      <div className="bg-white">
+      <div className="bg-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Respect the people training you</h2>
           <p className="text-gray-700 max-w-3xl">
@@ -127,11 +127,11 @@ function Join() {
           <h2 className="text-2xl font-bold text-gray-900 mb-4">How to start</h2>
           <p className="text-gray-700 mb-4 max-w-3xl">
             Look at the{' '}
-            <Link to="/research" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">
+            <Link to="/research" className="text-crimson hover:text-crimson-dark font-medium">
               research
             </Link>{' '}
             and recent{' '}
-            <Link to="/publications" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">
+            <Link to="/publications" className="text-crimson hover:text-crimson-dark font-medium">
               publications
             </Link>
             . Then write to me, or to a group member if you already know one. I can route you.
@@ -147,7 +147,7 @@ function Join() {
             Don&apos;t send &ldquo;I&apos;d like to join the lab and do some work.&rdquo; If you don&apos;t
             have a question yet, you&apos;re not ready to send the email. Read something first.
             Write to{' '}
-            <span className="text-[#A51C30] font-medium">
+            <span className="text-crimson font-medium">
               <span>vj</span>
               <span style={{ display: 'none' }}>nospam</span>
               <span>@</span>
@@ -164,7 +164,7 @@ function Join() {
             The general version of this advice, beyond how this group works, is in{' '}
             <Link
               to="/blog/undergraduate-research"
-              className="text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+              className="text-crimson hover:text-crimson-dark font-medium"
             >
               Pick One Thing and Do It Well
             </Link>
@@ -179,11 +179,11 @@ function Join() {
                 sabbatical page
               </Link>
               . Applying for a PhD? See{' '}
-              <Link to="/contact" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">
+              <Link to="/contact" className="text-crimson hover:text-crimson-dark font-medium">
                 contact
               </Link>{' '}
               and the post on{' '}
-              <Link to="/blog/phd-expectations" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">
+              <Link to="/blog/phd-expectations" className="text-crimson hover:text-crimson-dark font-medium">
                 what is expected during a PhD
               </Link>
               .

@@ -26,13 +26,13 @@ function Research() {
   const allExpanded = expandedSections.length === 5;
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-surface">
+      <div className="bg-gradient-to-br from-gray-50 to-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Research</h1>
-            <div className="w-24 h-1 bg-[#A51C30]"></div>
+            <div className="w-24 h-1 bg-crimson"></div>
             <p className="text-lg text-gray-600 mt-6 max-w-3xl">
               As AI moves into the physical world, safety and efficiency become hard requirements. My research builds the systems, architectures, and measurement infrastructure for Physical AI at the edge, spanning hardware-software co-design, efficient deployment, and rigorous evaluation.
             </p>
@@ -40,7 +40,7 @@ function Research() {
         </div>
       </div>
 
-      <div className="bg-white">
+      <div className="bg-surface">
         <div className="max-w-6xl mx-auto px-6 py-12">
           <ResearchMap />
         </div>
@@ -54,7 +54,7 @@ function Research() {
               <h2 className="text-2xl font-bold text-gray-900">Research Evolution</h2>
               <button
                 onClick={toggleAllSections}
-                className="inline-flex items-center text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors border border-[#A51C30] hover:border-[#8B1A2B] px-3 py-2 rounded-lg"
+                className="inline-flex items-center text-sm text-crimson hover:text-crimson-dark font-medium transition-colors border border-crimson hover:border-crimson-dark px-3 py-2 rounded-lg"
               >
                 <svg 
                   className={`w-4 h-4 mr-2 transition-transform ${allExpanded ? 'rotate-180' : ''}`}
@@ -87,16 +87,16 @@ function Research() {
                   transition={{ duration: 0.6 }}
                 >
                   <div className="absolute left-2 top-8 flex flex-col items-center">
-                    <div className="bg-[#A51C30] text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
+                    <div className="bg-crimson text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">
                       2024
                     </div>
                   </div>
-                  <div className="ml-20 bg-white rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
+                  <div className="ml-20 bg-surface rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Physical AI Systems</h3>
                       </div>
-                      <span className="text-xs text-white bg-[#A51C30] px-3 py-1 rounded-full font-medium">
+                      <span className="text-xs text-white bg-crimson px-3 py-1 rounded-full font-medium">
                         Current Focus
                       </span>
                     </div>
@@ -106,7 +106,7 @@ function Research() {
                     </p>
                     <button
                       onClick={() => toggleSection('2024-present')}
-                      className="inline-flex items-center text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors group"
+                      className="inline-flex items-center text-sm text-crimson hover:text-crimson-dark font-medium transition-colors group"
                     >
                       <svg 
                         className={`w-4 h-4 mr-2 transition-transform ${expandedSections.includes('2024-present') ? 'rotate-90' : ''}`}
@@ -130,23 +130,23 @@ function Research() {
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Execution architectures for agentic AI: perception, reasoning, and action under real-time constraints
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Measurement and evaluation infrastructure for embodied AI (extending MLPerf to agents, safety, reliability)
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Hardware-software co-design for AI that operates in physical environments
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Safety-efficiency tradeoffs and graceful degradation in autonomous systems
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Deployment frameworks that bridge foundation models and real-world operation
                           </li>
                         </ul>
@@ -167,7 +167,7 @@ function Research() {
                       2019
                     </div>
                   </div>
-                  <div className="ml-20 bg-white rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
+                  <div className="ml-20 bg-surface rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Machine Learning Systems</h3>
@@ -179,7 +179,7 @@ function Research() {
                     </p>
                     <button
                       onClick={() => toggleSection('2019-2024')}
-                      className="inline-flex items-center text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors group"
+                      className="inline-flex items-center text-sm text-crimson hover:text-crimson-dark font-medium transition-colors group"
                     >
                       <svg 
                         className={`w-4 h-4 mr-2 transition-transform ${expandedSections.includes('2019-2024') ? 'rotate-90' : ''}`}
@@ -203,23 +203,23 @@ function Research() {
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             TensorFlow Lite Micro, a widely adopted framework for embedded ML inference
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             MLPerf Tiny and Inference, setting industry-wide benchmarking standards
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             DataPerf, shifting focus to data quality as a central axis of performance
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Compiler/runtime stacks for energy- and memory-constrained AI execution
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Bridged ML and systems communities by translating research into industry-usable tooling and metrics
                           </li>
                         </ul>
@@ -240,7 +240,7 @@ function Research() {
                       2013
                     </div>
                   </div>
-                  <div className="ml-20 bg-white rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
+                  <div className="ml-20 bg-surface rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Mobile & Embedded Computing</h3>
@@ -252,7 +252,7 @@ function Research() {
                     </p>
                     <button
                       onClick={() => toggleSection('2013-2018')}
-                      className="inline-flex items-center text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors group"
+                      className="inline-flex items-center text-sm text-crimson hover:text-crimson-dark font-medium transition-colors group"
                     >
                       <svg 
                         className={`w-4 h-4 mr-2 transition-transform ${expandedSections.includes('2013-2018') ? 'rotate-90' : ''}`}
@@ -276,23 +276,23 @@ function Research() {
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Event-driven and reactive systems for deeply embedded platforms
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Mobile browser execution stacks (e.g., WebKit, JavaScript scheduling) for user responsiveness
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Latency-aware scheduling frameworks for heterogeneous mobile SoCs
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Real-time compute pipelines for UAVs and autonomous systems under resource limits
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Full-system power-performance tradeoffs in mobile and IoT use cases
                           </li>
                         </ul>
@@ -313,7 +313,7 @@ function Research() {
                       2008
                     </div>
                   </div>
-                  <div className="ml-20 bg-white rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
+                  <div className="ml-20 bg-surface rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Microprocessor Design</h3>
@@ -326,7 +326,7 @@ function Research() {
                     </p>
                     <button
                       onClick={() => toggleSection('2008-2013')}
-                      className="inline-flex items-center text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors group"
+                      className="inline-flex items-center text-sm text-crimson hover:text-crimson-dark font-medium transition-colors group"
                     >
                       <svg 
                         className={`w-4 h-4 mr-2 transition-transform ${expandedSections.includes('2008-2013') ? 'rotate-90' : ''}`}
@@ -350,23 +350,23 @@ function Research() {
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             DVFS control strategies for multicore CPUs and GPUs under thermal and power constraints
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Hardware variability (e.g., process variation, voltage noise) and its impact on execution quality
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Compiler–architecture protocols for fault-aware instruction scheduling and state management
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Graceful degradation mechanisms under energy and fault conditions
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Reliability-performance-energy tradeoffs at the system level
                           </li>
                         </ul>
@@ -387,7 +387,7 @@ function Research() {
                       2003
                     </div>
                   </div>
-                  <div className="ml-20 bg-white rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
+                  <div className="ml-20 bg-surface rounded-xl shadow-lg border border-gray-100 p-8 hover:shadow-xl transition-shadow">
                     <div className="flex items-start justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-bold text-gray-900 mb-2">Compiler Technology</h3>
@@ -399,7 +399,7 @@ function Research() {
                     </p>
                     <button
                       onClick={() => toggleSection('2003-2008')}
-                      className="inline-flex items-center text-sm text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors group"
+                      className="inline-flex items-center text-sm text-crimson hover:text-crimson-dark font-medium transition-colors group"
                     >
                       <svg 
                         className={`w-4 h-4 mr-2 transition-transform ${expandedSections.includes('2003-2008') ? 'rotate-90' : ''}`}
@@ -423,23 +423,23 @@ function Research() {
                         </p>
                         <ul className="text-sm text-gray-600 space-y-3">
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Pin, a dynamic binary instrumentation framework widely used in research and industry
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Persistent code caching to accelerate dynamic introspection and profiling
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Hardware-aware code generation, enabling improved performance and architectural alignment
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Tools that connected program analysis to hardware simulation and runtime feedback
                           </li>
                           <li className="flex items-start">
-                            <div className="w-1.5 h-1.5 bg-[#A51C30] rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                            <div className="w-1.5 h-1.5 bg-crimson rounded-full mt-2 mr-3 flex-shrink-0"></div>
                             Execution-time introspection to support adaptive program transformation
                           </li>
                         </ul>
@@ -454,7 +454,7 @@ function Research() {
         </div>
       </div>
 
-      <div className="bg-white">
+      <div className="bg-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Working with the group */}
           <div className="text-center">
@@ -466,7 +466,7 @@ function Research() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 to="/join"
-                className="inline-flex items-center justify-center bg-[#A51C30] text-white px-6 py-3 rounded-lg hover:bg-[#8B1A2B] transition-colors font-medium"
+                className="inline-flex items-center justify-center bg-crimson text-white px-6 py-3 rounded-lg hover:bg-crimson-dark transition-colors font-medium"
               >
                 Undergraduate research
                 <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

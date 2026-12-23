@@ -166,7 +166,7 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
       {/* Mobile Toggle Button */}
       <button
         onClick={onToggle}
-        className="lg:hidden fixed bottom-6 right-4 z-50 bg-white shadow-lg rounded-full p-3 border border-gray-200 hover:bg-gray-50 transition-colors"
+        className="lg:hidden fixed bottom-6 right-4 z-50 bg-surface shadow-lg rounded-full p-3 border border-gray-200 hover:bg-gray-50 transition-colors"
         aria-label="Toggle table of contents"
       >
         <svg 
@@ -187,14 +187,14 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
       {/* Table of Contents */}
       <div className={`
         fixed bottom-20 lg:bottom-auto lg:top-24 right-4 w-72 max-h-[calc(100vh-200px)] 
-        bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden z-40
+        bg-surface border border-gray-200 rounded-lg shadow-lg overflow-hidden z-40
         transition-all duration-300 ease-in-out
         ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full lg:translate-x-0 lg:opacity-100'}
         lg:block
       `}>
-        <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+        <div className="p-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-surface">
           <div className="flex items-center justify-between">
-            <h2 className="font-bold text-[#A51C30] text-sm uppercase tracking-wider">Contents</h2>
+            <h2 className="font-bold text-crimson text-sm uppercase tracking-wider">Contents</h2>
             <button
               onClick={onToggle}
               className="lg:hidden p-1 hover:bg-gray-100 rounded"
@@ -224,7 +224,7 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
                     className={`
                       w-full text-left px-4 py-2 text-sm transition-all duration-200 hover:bg-gray-50
                       ${activeId === item.id 
-                        ? 'text-[#A51C30] bg-red-50 border-r-2 border-[#A51C30] font-medium' 
+                        ? 'text-crimson bg-red-50 border-r-2 border-crimson font-medium' 
                         : 'text-gray-700 hover:text-gray-900'
                       }
                     `}

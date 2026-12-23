@@ -68,7 +68,7 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
   if (loading) {
     if (homeStyle) {
       return (
-        <div className="bg-gradient-to-br from-[#A51C30] to-[#8B1A2B] rounded-2xl p-8 text-white">
+        <div className="bg-gradient-to-br from-crimson to-crimson-dark rounded-2xl p-8 text-white">
           <h3 className="text-xl font-semibold mb-4">Latest Updates</h3>
           <div className="space-y-4">
             {[1, 2, 3].map(i => (
@@ -103,7 +103,7 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
   // Home style rendering with crimson gradient
   if (homeStyle) {
     return (
-      <div className="bg-gradient-to-br from-[#A51C30] to-[#8B1A2B] rounded-xl p-6 text-white">
+      <div className="bg-gradient-to-br from-crimson to-crimson-dark rounded-xl p-6 text-white">
         <h2 className="text-lg font-semibold mb-3">Latest Updates</h2>
         <div className="space-y-3">
           {updates.map((update, index) => (
@@ -139,7 +139,7 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
       <h1 className="text-3xl font-bold text-gray-900 mb-8">Latest Updates</h1>
       <div className="space-y-8">
         {updates.map((update, index) => (
-          <div key={index} className="border-l-4 border-[#A51C30] pl-6 pb-6">
+          <div key={index} className="border-l-4 border-crimson pl-6 pb-6">
             <div className="flex items-center gap-3 mb-3">
               <span className="text-sm text-gray-500">{formatDate(update.date)}</span>
             </div>
@@ -151,7 +151,7 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
             {update.link && update.link_text && (
               <a
                 href={update.link}
-                className="inline-block py-1 text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors"
+                className="inline-block py-1 text-crimson hover:text-crimson-dark font-medium transition-colors"
                 {...externalLinkProps(update.link)}
               >
                 {update.link_text} →

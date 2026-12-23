@@ -22,9 +22,9 @@ function EthSabbatical() {
   const contactEmail = sabbatical.ethEmail ?? sabbatical.harvardEmail;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       {/* Hero */}
-      <div className="bg-gradient-to-br from-eth-50 to-white border-b border-gray-200">
+      <div className="bg-gradient-to-br from-eth-50 to-surface border-b border-gray-200">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <div className="flex flex-wrap items-center gap-2 mb-6">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-crimson text-white">
@@ -84,7 +84,7 @@ function EthSabbatical() {
       </div>
 
       {/* How this works */}
-      <div className="bg-white">
+      <div className="bg-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">How This Works</h2>
           <p className="text-gray-600 mb-8 max-w-3xl">
@@ -92,7 +92,7 @@ function EthSabbatical() {
           </p>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Co-supervision</h3>
               <p className="text-gray-600">
                 Because I am a Visiting Professor at ETH Zurich on sabbatical from Harvard, your
@@ -104,7 +104,7 @@ function EthSabbatical() {
               </p>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Formats and timing</h3>
               <p className="text-gray-600">
                 Master&apos;s theses, semester projects, and research assistantships all work.
@@ -114,7 +114,7 @@ function EthSabbatical() {
               </p>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">What the work becomes</h3>
               <p className="text-gray-600">
                 I care about artifacts that outlive the thesis. Every project below is designed to
@@ -125,7 +125,7 @@ function EthSabbatical() {
               </p>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
+            <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-eth">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">Who this suits</h3>
               <p className="text-gray-600">
                 Students who like building and who like measuring. Most of this work rewards
@@ -164,7 +164,7 @@ function EthSabbatical() {
               return (
                 <div
                   key={project.id}
-                  className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden"
+                  className="bg-surface border border-gray-200 rounded-xl shadow-sm overflow-hidden"
                 >
                   <button
                     onClick={() => toggle(project.id)}
@@ -306,7 +306,7 @@ function EthSabbatical() {
       </div>
 
       {/* Reach out */}
-      <div id="reach-out" className="bg-white scroll-mt-8">
+      <div id="reach-out" className="bg-surface scroll-mt-8">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-2">Reaching Out</h2>
           <p className="text-gray-600 mb-8 max-w-3xl">

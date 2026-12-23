@@ -200,7 +200,7 @@ function BlogPost() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-surface flex items-center justify-center">
         <div className="text-gray-500">Loading post...</div>
       </div>
     );
@@ -208,14 +208,14 @@ function BlogPost() {
 
   if (error || !post) {
     return (
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-surface">
         <div className="max-w-6xl mx-auto px-6 py-12">
           <div className="text-center py-12">
             <h1 className="text-2xl font-bold text-gray-900 mb-4">Post Not Found</h1>
             <p className="text-gray-600 mb-6">The blog post you're looking for doesn't exist.</p>
             <Link 
               to="/blog"
-              className="inline-flex items-center text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors"
+              className="inline-flex items-center text-crimson hover:text-crimson-dark font-medium transition-colors"
             >
               ← Back to Blog
             </Link>
@@ -226,9 +226,9 @@ function BlogPost() {
   }
 
   return (
-    <div className="min-h-screen bg-white overflow-x-clip">
+    <div className="min-h-screen bg-surface overflow-x-clip">
       <div className="max-w-6xl mx-auto px-6 py-12 lg:pr-[22rem] xl:pr-96 overflow-visible">
-        <Link to="/blog" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium mb-4 inline-flex items-center">
+        <Link to="/blog" className="text-crimson hover:text-crimson-dark font-medium mb-4 inline-flex items-center">
           ← Back to Blog
         </Link>
         
@@ -253,7 +253,7 @@ function BlogPost() {
               onToggle={() => setIsTocVisible(!isTocVisible)}
             />
             
-            <div className="prose prose-lg prose-gray max-w-none overflow-visible">
+            <div className="prose prose-lg prose-gray max-w-none overflow-visible dark:prose-invert">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={highlightPlugin ? [rehypeRaw, highlightPlugin] : [rehypeRaw]}
@@ -277,7 +277,7 @@ function BlogPost() {
                     const text = children?.toString() || '';
                     const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').trim();
                     return (
-                      <h1 id={id} className="text-3xl font-bold text-[#A51C30] mt-8 mb-4 first:mt-0">
+                      <h1 id={id} className="text-3xl font-bold text-crimson mt-8 mb-4 first:mt-0">
                         {children}
                       </h1>
                     );
@@ -286,7 +286,7 @@ function BlogPost() {
                     const text = children?.toString() || '';
                     const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').trim();
                     return (
-                      <h2 id={id} className="text-2xl font-bold text-[#A51C30] mt-8 mb-4">
+                      <h2 id={id} className="text-2xl font-bold text-crimson mt-8 mb-4">
                         {children}
                       </h2>
                     );
@@ -295,7 +295,7 @@ function BlogPost() {
                     const text = children?.toString() || '';
                     const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').trim();
                     return (
-                      <h3 id={id} className="text-xl font-semibold text-[#8B1A2B] mt-6 mb-3">
+                      <h3 id={id} className="text-xl font-semibold text-crimson-dark mt-6 mb-3">
                         {children}
                       </h3>
                     );
@@ -304,7 +304,7 @@ function BlogPost() {
                     const text = children?.toString() || '';
                     const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').trim();
                     return (
-                      <h4 id={id} className="text-lg font-semibold text-[#8B1A2B] mt-6 mb-3">
+                      <h4 id={id} className="text-lg font-semibold text-crimson-dark mt-6 mb-3">
                         {children}
                       </h4>
                     );
@@ -343,7 +343,7 @@ function BlogPost() {
                     </li>
                   ),
                   blockquote: ({ children }) => (
-                    <blockquote className="border-l-4 border-[#A51C30] pl-6 italic text-gray-700 bg-gray-50 py-4 my-6">
+                    <blockquote className="border-l-4 border-crimson pl-6 italic text-gray-700 bg-gray-50 py-4 my-6">
                       {children}
                     </blockquote>
                   ),
@@ -370,7 +370,7 @@ function BlogPost() {
                   a: ({ href, children }) => (
                     <a 
                       href={href}
-                      className="text-[#A51C30] hover:text-[#8B1A2B] font-medium underline hover:no-underline transition-colors"
+                      className="text-crimson hover:text-crimson-dark font-medium underline hover:no-underline transition-colors"
                       target={href?.startsWith('http') ? '_blank' : undefined}
                       rel={href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                     >
@@ -421,7 +421,7 @@ function BlogPost() {
                         className="group block"
                       >
                         <div className="text-sm text-gray-500 mb-1">← Previous Post</div>
-                        <div className="text-[#A51C30] group-hover:text-[#8B1A2B] font-medium transition-colors">
+                        <div className="text-crimson group-hover:text-crimson-dark font-medium transition-colors">
                           {prevPost.title}
                         </div>
                       </Link>
@@ -434,7 +434,7 @@ function BlogPost() {
                         className="group block"
                       >
                         <div className="text-sm text-gray-500 mb-1">Next Post →</div>
-                        <div className="text-[#A51C30] group-hover:text-[#8B1A2B] font-medium transition-colors">
+                        <div className="text-crimson group-hover:text-crimson-dark font-medium transition-colors">
                           {nextPost.title}
                         </div>
                       </Link>

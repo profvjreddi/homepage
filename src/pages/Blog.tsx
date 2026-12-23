@@ -42,24 +42,24 @@ function Blog() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-surface flex items-center justify-center">
         <div className="text-gray-500">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       {/* Header */}
-      <div className="bg-gradient-to-br from-gray-50 to-white">
+      <div className="bg-gradient-to-br from-gray-50 to-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           <div className="mb-12">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Blog</h1>
-            <div className="w-24 h-1 bg-[#A51C30]"></div>
+            <div className="w-24 h-1 bg-crimson"></div>
             <p className="text-lg text-gray-600 mt-6 max-w-3xl">
               Essays on doing research, advice for graduate and undergraduate students, and arguments about where machine learning systems are going.
             </p>
-            <a href="/rss.xml" className="inline-block mt-3 text-sm text-[#A51C30] underline underline-offset-2 hover:no-underline">
+            <a href="/rss.xml" className="inline-block mt-3 text-sm text-crimson underline underline-offset-2 hover:no-underline">
               Follow by RSS
             </a>
           </div>
@@ -80,14 +80,14 @@ function Blog() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white border border-gray-200 rounded-xl p-8 hover:shadow-lg transition-shadow"
+                className="bg-surface border border-gray-200 rounded-xl p-8 hover:shadow-lg transition-shadow"
               >
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
                     <h2 className="text-2xl font-bold text-gray-900 mb-3">
                       <Link 
                         to={`/blog/${post.slug}`}
-                        className="hover:text-[#A51C30] transition-colors"
+                        className="hover:text-crimson transition-colors"
                       >
                         {post.title}
                       </Link>
@@ -122,7 +122,7 @@ function Blog() {
                   
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="inline-flex items-center text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors"
+                    className="inline-flex items-center text-crimson hover:text-crimson-dark font-medium transition-colors"
                   >
                     Read more
                     <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

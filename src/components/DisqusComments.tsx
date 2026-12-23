@@ -1,4 +1,5 @@
 import { DiscussionEmbed } from 'disqus-react';
+import { useTheme } from '../utils/theme';
 
 interface DisqusCommentsProps {
   slug: string;
@@ -8,6 +9,9 @@ interface DisqusCommentsProps {
 const DISQUS_SHORTNAME = 'harvard-homepage-blog';
 
 function DisqusComments({ slug, title }: DisqusCommentsProps) {
+  // Disqus picks light or dark from the page's text color when it loads, so
+  // reload it when the theme changes.
+  const theme = useTheme();
   const disqusConfig = {
     url: `https://vijay.seas.harvard.edu/blog/${slug}`,
     identifier: slug,
@@ -18,6 +22,7 @@ function DisqusComments({ slug, title }: DisqusCommentsProps) {
     <div className="mt-12 pt-8 border-t border-gray-200">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">Comments</h2>
       <DiscussionEmbed
+        key={theme}
         shortname={DISQUS_SHORTNAME}
         config={disqusConfig}
       />

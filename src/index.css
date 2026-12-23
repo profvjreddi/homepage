@@ -206,3 +206,35 @@
     text-align: center;
   }
 }
+
+/* Dark theme for the hand-written blog styles above. The utility classes get
+   their dark colors from the theme variables in tailwind.config.js. */
+html.dark .sidenote-marker,
+html.dark .sidenote a {
+  color: rgb(var(--tx-crimson));
+}
+
+html.dark .sidenote a:hover {
+  color: rgb(var(--tx-crimson-dark));
+}
+
+html.dark .sidenote {
+  color: rgb(var(--tx-gray-600));
+  background-color: rgb(var(--bg-gray-100));
+  box-shadow: none;
+}
+
+html.dark .marginfigure-caption {
+  color: rgb(var(--tx-gray-600));
+}
+
+html.dark .marginfigure-credit {
+  color: rgb(var(--tx-gray-500));
+}
+
+/* Figures are drawn for a white page; many SVGs have a transparent background
+   and dark ink, so give every content image a white backing in dark mode. */
+html.dark .prose img,
+html.dark .marginfigure-img {
+  background-color: #ffffff;
+}

@@ -89,19 +89,19 @@ const focusAreas = [
 
 function Home() {
   return (
-    <div className="bg-white">
-      <div className="relative bg-gradient-to-br from-gray-50 to-white">
+    <div className="bg-surface">
+      <div className="relative bg-gradient-to-br from-gray-50 to-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="mb-6 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-[#A51C30] text-white">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-crimson text-white">
                   Harvard University
                 </span>
               </div>
               <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
                 Research in{' '}
-                <RotatingText items={researchThemes} className="text-[#A51C30]" />
+                <RotatingText items={researchThemes} className="text-crimson" />
               </h1>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 I am a computer architect. My group builds and measures the systems that run machine
@@ -110,7 +110,7 @@ function Home() {
                 systems, and the open courses and tools that brought TinyML into classrooms.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/research" className="bg-[#A51C30] text-white px-6 py-3 rounded-lg font-medium hover:bg-[#8B1A2B] transition-colors text-center">
+                <Link to="/research" className="bg-crimson text-white px-6 py-3 rounded-lg font-medium hover:bg-crimson-dark transition-colors text-center">
                   View Research
                 </Link>
                 <Link to="/publications" className="border border-gray-300 text-gray-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors text-center">
@@ -119,7 +119,7 @@ function Home() {
               </div>
               <p className="mt-4 text-sm text-gray-600">
                 Undergraduate looking to do research?{' '}
-                <Link to="/join" className="text-[#A51C30] hover:text-[#8B1A2B] font-medium">
+                <Link to="/join" className="text-crimson hover:text-crimson-dark font-medium">
                   How collaborations start
                 </Link>
               </p>
@@ -180,7 +180,7 @@ function Home() {
             {focusAreas.map((area) => (
               <div
                 key={area.title}
-                className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow relative"
+                className="bg-surface rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow relative"
               >
                 {/* Whole card links to its region on the research map, when it has one. */}
                 {('region' in area || 'href' in area) && (
@@ -190,7 +190,7 @@ function Home() {
                     aria-label={'region' in area ? `${area.title} on the research map` : `${area.title}: teaching`}
                   />
                 )}
-                <div className="w-12 h-12 bg-[#A51C30] rounded-lg flex items-center justify-center mb-4">
+                <div className="w-12 h-12 bg-crimson rounded-lg flex items-center justify-center mb-4">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {area.icon}
                   </svg>
@@ -201,9 +201,9 @@ function Home() {
             ))}
             <Link
               to="/research"
-              className="group bg-[#A51C30]/5 border border-[#A51C30]/15 rounded-xl p-6 flex flex-col justify-center hover:bg-[#A51C30]/10 transition-colors"
+              className="group bg-crimson/5 border border-crimson/15 rounded-xl p-6 flex flex-col justify-center hover:bg-crimson/10 transition-colors"
             >
-              <h3 className="text-xl font-semibold text-[#A51C30] mb-3">
+              <h3 className="text-xl font-semibold text-crimson mb-3">
                 See how these connect
                 <span className="inline-block ml-2 transition-transform group-hover:translate-x-1" aria-hidden="true">
                   &rarr;

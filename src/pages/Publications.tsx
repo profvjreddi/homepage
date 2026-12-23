@@ -157,11 +157,11 @@ function Publications() {
 
   if (loading) {
     return (
-      <div className="bg-white min-h-screen">
-        <div className="bg-gradient-to-br from-gray-50 to-white">
+      <div className="bg-surface min-h-screen">
+        <div className="bg-gradient-to-br from-gray-50 to-surface">
           <div className="max-w-7xl mx-auto px-4 py-16">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#A51C30] mx-auto mb-4"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-crimson mx-auto mb-4"></div>
               <p className="text-gray-600">Loading publications…</p>
             </div>
           </div>
@@ -172,8 +172,8 @@ function Publications() {
 
   if (error) {
     return (
-      <div className="bg-white min-h-screen">
-        <div className="bg-gradient-to-br from-gray-50 to-white">
+      <div className="bg-surface min-h-screen">
+        <div className="bg-gradient-to-br from-gray-50 to-surface">
           <div className="max-w-7xl mx-auto px-4 py-16">
             <div className="text-center">
               <div className="text-red-600 mb-4">
@@ -185,7 +185,7 @@ function Publications() {
               <p className="text-gray-600 mb-6">{error}</p>
               <button
                 onClick={() => loadPublications()}
-                className="inline-flex items-center px-4 py-2 bg-[#A51C30] text-white rounded-lg hover:bg-[#8B1A2B] transition-colors"
+                className="inline-flex items-center px-4 py-2 bg-crimson text-white rounded-lg hover:bg-crimson-dark transition-colors"
               >
                 Try Again
               </button>
@@ -197,14 +197,14 @@ function Publications() {
   }
 
   return (
-    <div className="bg-white min-h-screen">
-      <div className="bg-gradient-to-br from-gray-50 to-white">
+    <div className="bg-surface min-h-screen">
+      <div className="bg-gradient-to-br from-gray-50 to-surface">
         <div className="max-w-4xl mx-auto px-6 py-12">
           
           {/* Header */}
           <div className="mb-12">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">Publications</h1>
-            <div className="w-24 h-1 bg-[#A51C30]"></div>
+            <div className="w-24 h-1 bg-crimson"></div>
             <p className="text-lg text-gray-600 mt-6 max-w-3xl">
               The full list of papers comes from DBLP and updates every week. Filter it by research area.
             </p>
@@ -222,7 +222,7 @@ function Publications() {
               href="https://scholar.google.com/citations?hl=en&user=gy4UVGcAAAAJ&view_op=list_works&sortby=pubdate" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-surface hover:bg-gray-50"
             >
               Google Scholar
               <FiExternalLink className="ml-1 w-4 h-4" />
@@ -231,7 +231,7 @@ function Publications() {
               href="https://dblp.org/pid/88/2610.html" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-surface hover:bg-gray-50"
             >
               DBLP Profile
               <FiExternalLink className="ml-1 w-4 h-4" />
@@ -240,7 +240,7 @@ function Publications() {
               href="/documents/cv.pdf" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50"
+              className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-surface hover:bg-gray-50"
             >
               Download CV
               <FiExternalLink className="ml-1 w-4 h-4" />
@@ -251,22 +251,22 @@ function Publications() {
           <div className="bg-gray-50 rounded-lg p-6 mb-12">
             <h2 className="text-xl font-semibold text-gray-800 mb-4">At a Glance</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-              <div className="p-4 bg-white rounded-lg shadow-sm">
-                <div className="text-3xl font-bold text-[#A51C30]">{publications.length}</div>
+              <div className="p-4 bg-surface rounded-lg shadow-sm">
+                <div className="text-3xl font-bold text-crimson">{publications.length}</div>
                 <div className="text-sm text-gray-600 mt-1">Publications</div>
               </div>
-              <div className="p-4 bg-white rounded-lg shadow-sm">
-                <div className="text-3xl font-bold text-[#A51C30]">{coAuthorCount}</div>
+              <div className="p-4 bg-surface rounded-lg shadow-sm">
+                <div className="text-3xl font-bold text-crimson">{coAuthorCount}</div>
                 <div className="text-sm text-gray-600 mt-1">Co-Authors</div>
               </div>
-              <div className="p-4 bg-white rounded-lg shadow-sm">
-                <div className="text-3xl font-bold text-[#A51C30]">
+              <div className="p-4 bg-surface rounded-lg shadow-sm">
+                <div className="text-3xl font-bold text-crimson">
                   {scholarStats ? `${Math.floor(scholarStats.totalCitations / 1000)}k+` : '...'}
                 </div>
                 <div className="text-sm text-gray-600 mt-1">Citations</div>
               </div>
-              <div className="p-4 bg-white rounded-lg shadow-sm">
-                <div className="text-3xl font-bold text-[#A51C30]">{scholarStats?.hIndex || '...'}</div>
+              <div className="p-4 bg-surface rounded-lg shadow-sm">
+                <div className="text-3xl font-bold text-crimson">{scholarStats?.hIndex || '...'}</div>
                 <div className="text-sm text-gray-600 mt-1">h-index</div>
               </div>
             </div>
@@ -282,7 +282,7 @@ function Publications() {
             <div className="mb-6 text-center">
               <button
                 onClick={() => setShowWordCloud(!showWordCloud)}
-                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors"
+                className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-surface hover:bg-gray-50 transition-colors"
               >
                 {showWordCloud ? 'Hide' : 'Show'} Keyword Cloud
                 <svg className={`ml-2 w-4 h-4 transition-transform ${showWordCloud ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -316,8 +316,8 @@ function Publications() {
                   }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     selectedArea === area && !selectedRegion
-                      ? "bg-[#A51C30] text-white"
-                      : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-300"
+                      ? "bg-crimson text-white"
+                      : "bg-surface text-gray-700 hover:bg-gray-100 border border-gray-300"
                   }`}
                 >
                   {area} {area !== 'All' && publicationsByArea[area] ? `(${publicationsByArea[area]})` : ''}
@@ -333,7 +333,7 @@ function Publications() {
                 <button
                   type="button"
                   onClick={() => setSelectedRegion(null)}
-                  className="text-[#A51C30] hover:text-[#8B1A2B] font-medium"
+                  className="text-crimson hover:text-crimson-dark font-medium"
                 >
                   Show all
                 </button>
@@ -344,7 +344,7 @@ function Publications() {
             {filteredPublications.length > 0 ? (
               <div className="space-y-6">
                 {filteredPublications.map((pub, index) => (
-                  <div key={index} className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-200">
+                  <div key={index} className="bg-surface rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow border border-gray-200">
                     <div className="flex items-start justify-between mb-3">
                       <span className={`inline-block px-3 py-1 text-sm font-medium rounded-full ${getVenueColor(pub.venue)}`}>
                         {pub.venue} {pub.year}
@@ -360,7 +360,7 @@ function Publications() {
                     
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">
                       {pub.ee || pub.url ? (
-                        <a href={pub.ee || pub.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#A51C30] transition-colors">
+                        <a href={pub.ee || pub.url} target="_blank" rel="noopener noreferrer" className="hover:text-crimson transition-colors">
                           {pub.title}
                         </a>
                       ) : (
@@ -379,12 +379,12 @@ function Publications() {
                     
                     <div className="flex space-x-4">
                       {pub.ee && (
-                        <a href={pub.ee} target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] text-sm font-medium">
+                        <a href={pub.ee} target="_blank" rel="noopener noreferrer" className="text-crimson hover:text-crimson-dark text-sm font-medium">
                           PDF →
                         </a>
                       )}
                       {pub.arxiv && (
-                        <a href={pub.arxiv} target="_blank" rel="noopener noreferrer" className="text-[#A51C30] hover:text-[#8B1A2B] text-sm font-medium">
+                        <a href={pub.arxiv} target="_blank" rel="noopener noreferrer" className="text-crimson hover:text-crimson-dark text-sm font-medium">
                           arXiv →
                         </a>
                       )}

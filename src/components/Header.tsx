@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 function Header() {
   const location = useLocation();
@@ -30,7 +31,7 @@ function Header() {
     pathname === path || (path === "/eth" && pathname === "/sabbatical");
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200" role="banner">
+    <header className="bg-surface shadow-sm border-b border-gray-200" role="banner">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-6">
           {/* Branding, affiliation, and current sabbatical */}
@@ -65,7 +66,7 @@ function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-4">
             <nav className="flex lg:space-x-4 xl:space-x-6" role="navigation" aria-label="Main navigation">
               {navItems.map((item) => {
                 const isActive = isItemActive(item.path);
@@ -78,10 +79,10 @@ function Header() {
                       isActive
                         ? isEth
                           ? "text-eth border-b-2 border-eth"
-                          : "text-[#A51C30] border-b-2 border-[#A51C30]"
+                          : "text-crimson border-b-2 border-crimson"
                         : isEth
                           ? "text-eth hover:text-eth-dark"
-                          : "text-gray-700 hover:text-[#A51C30]"
+                          : "text-gray-700 hover:text-crimson"
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -90,12 +91,14 @@ function Header() {
                 );
               })}
             </nav>
+            <ThemeToggle />
           </div>
 
           {/* Mobile menu button */}
-          <div className="lg:hidden">
+          <div className="lg:hidden flex items-center gap-1">
+            <ThemeToggle />
             <button 
-              className="text-gray-700 hover:text-[#A51C30] focus:outline-none"
+              className="text-gray-700 hover:text-crimson focus:outline-none"
               onClick={toggleMobileMenu}
               aria-label="Toggle mobile menu"
             >
@@ -113,7 +116,7 @@ function Header() {
         {/* Mobile Navigation Menu */}
         {isMobileMenuOpen && (
           <div className="lg:hidden">
-            <nav className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-gray-200" role="navigation" aria-label="Mobile navigation">
+            <nav className="px-2 pt-2 pb-3 space-y-1 bg-surface border-t border-gray-200" role="navigation" aria-label="Mobile navigation">
               {navItems.map((item) => {
                 const isActive = isItemActive(item.path);
                 const isEth = item.accent === "eth";
@@ -125,10 +128,10 @@ function Header() {
                       isActive
                         ? isEth
                           ? "text-eth bg-eth-50"
-                          : "text-[#A51C30] bg-gray-50"
+                          : "text-crimson bg-gray-50"
                         : isEth
                           ? "text-eth hover:bg-eth-50"
-                          : "text-gray-700 hover:text-[#A51C30] hover:bg-gray-50"
+                          : "text-gray-700 hover:text-crimson hover:bg-gray-50"
                     }`}
                     onClick={closeMobileMenu}
                     aria-current={isActive ? "page" : undefined}

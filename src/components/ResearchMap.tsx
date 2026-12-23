@@ -102,12 +102,13 @@ function Diagram({
     return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
   };
   const prefix = 'rm';
-  const ink = '#1F2937';
+  // Labels and the hover tint use the SVG's text color, so they follow the theme.
+  const ink = 'currentColor';
 
   return (
     <svg
       viewBox="40 0 520 440"
-      className="w-full h-auto cursor-pointer select-none"
+      className="w-full h-auto cursor-pointer select-none text-gray-800"
       role="img"
       aria-label={`Venn diagram of ${ORDER.map((a) => AREAS[a].name).join(', ')}`}
       onMouseMove={(e) => {
@@ -134,7 +135,7 @@ function Diagram({
         />
       ))}
       {hovered && hovered !== selected && (
-        <RegionShape region={REGION_BY_ID[hovered]} fill="#111827" opacity={0.1} prefix={prefix} />
+        <RegionShape region={REGION_BY_ID[hovered]} fill="currentColor" opacity={0.1} prefix={prefix} />
       )}
       {selected && <RegionShape region={REGION_BY_ID[selected]} fill={CRIMSON} opacity={0.92} prefix={prefix} />}
 
@@ -206,7 +207,7 @@ function RegionDetail({ region, data }: { region: MapRegion; data?: RegionData[s
               href={p.ee || p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold hover:underline text-[#A51C30]"
+              className="font-semibold hover:underline text-crimson"
             >
               {paperLabel(p)}
             </a>
@@ -216,7 +217,7 @@ function RegionDetail({ region, data }: { region: MapRegion; data?: RegionData[s
             </span>
             {p.benchmark && (
               <span
-                className="ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold rounded px-1.5 py-0.5 text-[#A51C30] bg-[#A51C30]/10"
+                className="ml-2 align-middle text-[10px] uppercase tracking-wide font-semibold rounded px-1.5 py-0.5 text-crimson bg-crimson/10"
               >
                 benchmark
               </span>
@@ -230,7 +231,7 @@ function RegionDetail({ region, data }: { region: MapRegion; data?: RegionData[s
       {(data?.count ?? 0) > 0 && (
         <Link
           to={`/publications?region=${region.id}`}
-          className="inline-block mt-4 text-sm font-semibold text-[#A51C30] hover:text-[#8B1A2B]"
+          className="inline-block mt-4 text-sm font-semibold text-crimson hover:text-crimson-dark"
         >
           All {data!.count} papers in {region.label} →
         </Link>
@@ -254,7 +255,7 @@ function RegionPills({ selected, onPick, onHover }: { selected: string | null; o
             onMouseLeave={() => onHover(null)}
             aria-pressed={on}
             className={`text-xs font-medium rounded-full px-3 py-1.5 border transition-colors ${
-              on ? 'bg-[#A51C30] border-[#A51C30] text-white' : 'border-gray-300 text-gray-700 hover:border-gray-500'
+              on ? 'bg-crimson border-crimson text-white' : 'border-gray-300 text-gray-700 hover:border-gray-500'
             }`}
           >
             {r.label}
@@ -285,7 +286,7 @@ function Overview({ data, onPick, onHover }: { data: RegionData; onPick: (id: st
             >
               <MiniVenn region={r} size={28} />
               <span className="flex-1 min-w-0">
-                <span className="block font-semibold text-gray-900 group-hover:text-[#A51C30]">{r.label}</span>
+                <span className="block font-semibold text-gray-900 group-hover:text-crimson">{r.label}</span>
                 <span className="block text-xs text-gray-500 truncate min-h-4">{data[r.id]?.featured.map(paperLabel).join(' · ')}</span>
               </span>
               <span className="text-xs text-gray-500 shrink-0">{data[r.id]?.count ?? 0} papers</span>
@@ -364,11 +365,11 @@ export default function ResearchMap() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-start">
-        <div className="rounded-xl border border-gray-200 bg-white p-5">
+        <div className="rounded-xl border border-gray-200 bg-surface p-5">
           <Diagram selected={selected} hovered={hovered} onHover={setHovered} onPick={pick} />
           <RegionPills selected={selected} onPick={pick} onHover={setHovered} />
         </div>
-        <div className="rounded-xl border border-gray-200 bg-white p-6">
+        <div className="rounded-xl border border-gray-200 bg-surface p-6">
           {selected ? (
             <>
               <RegionDetail region={REGION_BY_ID[selected]} data={byRegion[selected]} />
@@ -392,7 +393,7 @@ export default function ResearchMap() {
           <p className="text-sm text-gray-600">
             Open benchmarks and shared infrastructure the field can build on: MLPerf, DataPerf,
             RobotPerf, ArchGym, and QuArch. Papers marked{' '}
-            <span className="text-[10px] uppercase tracking-wide font-semibold text-[#A51C30] bg-[#A51C30]/10 rounded px-1.5 py-0.5">
+            <span className="text-[10px] uppercase tracking-wide font-semibold text-crimson bg-crimson/10 rounded px-1.5 py-0.5">
               benchmark
             </span>{' '}
             above are part of it.
@@ -402,11 +403,11 @@ export default function ResearchMap() {
           <h3 className="font-semibold text-gray-900 mb-1">Building the field</h3>
           <p className="text-sm text-gray-600">
             Teaching AI engineering as a discipline: the open{' '}
-            <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-[#A51C30] underline underline-offset-2 hover:no-underline">
+            <a href="https://mlsysbook.ai" target="_blank" rel="noopener noreferrer" className="text-crimson underline underline-offset-2 hover:no-underline">
               Machine Learning Systems
             </a>{' '}
             textbook, the TinyML series on edX, Harvard&apos;s CS249r, and the case for{' '}
-            <Link to="/blog/ai-engineering" className="text-[#A51C30] underline underline-offset-2 hover:no-underline">
+            <Link to="/blog/ai-engineering" className="text-crimson underline underline-offset-2 hover:no-underline">
               AI engineering
             </Link>
             .
