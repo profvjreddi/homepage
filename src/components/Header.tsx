@@ -49,10 +49,8 @@ function Header() {
               <Link to="/" className="block" onClick={closeMobileMenu}>
                 <div className="text-gray-900 font-semibold">Prof. Vijay Janapa Reddi</div>
                 <div className="text-gray-600 text-sm">Gordon McKay Professor</div>
-                <div className="text-gray-500 text-xs">
-                  <span className="hidden xl:inline">Harvard School of Engineering and Applied Sciences</span>
-                  <span className="xl:hidden">Harvard SEAS</span>
-                </div>
+                {/* The full school name wraps in the header column; the About page and footer carry it. */}
+                <div className="text-gray-500 text-xs">Harvard SEAS</div>
               </Link>
               <Link
                 to="/eth"

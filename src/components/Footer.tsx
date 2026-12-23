@@ -14,10 +14,10 @@ function Footer() {
                   Harvard University
                 </div>
                 <div className="text-gray-600 text-sm leading-relaxed max-w-md">
-                  School of Engineering and Applied Sciences
+                  John A. Paulson School of Engineering and Applied Sciences
                 </div>
                 <div className="text-gray-500 text-xs mt-2">
-                  Prof. Vijay Janapa Reddi - Gordon McKay Professor
+                  Prof. Vijay Janapa Reddi, Gordon McKay Professor
                 </div>
               </div>
             </div>

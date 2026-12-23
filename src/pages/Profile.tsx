@@ -16,7 +16,7 @@ function ProfilePage() {
                 <div className="text-center md:text-left">
                   <h2 className="text-2xl font-bold text-gray-900 mb-2">Prof. Vijay Janapa Reddi</h2>
                   <p className="text-lg text-gray-600 mb-1">Gordon McKay Professor</p>
-                  <p className="text-gray-500">Harvard University School of Engineering and Applied Sciences</p>
+                  <p className="text-gray-500">Harvard John A. Paulson School of Engineering and Applied Sciences</p>
                   <Link
                     to="/eth"
                     className="inline-flex items-center mt-3 px-3 py-1 rounded-full text-sm font-medium bg-eth/10 text-eth hover:bg-eth/20 transition-colors"
