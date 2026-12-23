@@ -88,6 +88,8 @@ for (const slug of fs.existsSync(blogDir) ? fs.readdirSync(blogDir) : []) {
   html = setMetaRaw(html, 'property', 'og:description', read('property', 'og:description'));
   html = setMetaRaw(html, 'property', 'og:image', read('property', 'og:image'));
   html = setMetaRaw(html, 'property', 'og:url', url);
+  const published = read('property', 'article:published_time');
+  html = html.replace(/(<meta property="og:url" content="[^"]*" \/>)/, `$1\n    <meta property="article:published_time" content="${published}" />`);
   html = setMetaRaw(html, 'name', 'twitter:title', read('name', 'twitter:title'));
   html = setMetaRaw(html, 'name', 'twitter:description', read('name', 'twitter:description'));
   html = setMetaRaw(html, 'name', 'twitter:image', read('name', 'twitter:image'));

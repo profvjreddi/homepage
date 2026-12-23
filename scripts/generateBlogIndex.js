@@ -29,8 +29,13 @@ function getBlogImage(slug) {
 }
 
 // Generate static HTML for a blog post with OG tags (for social media previews)
+// Escape text for an HTML attribute or element body.
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 function generateBlogPostHtml(post) {
   const ogImage = getBlogImage(post.slug);
+  const title = esc(post.title);
+  const excerpt = esc(post.excerpt);
   const postUrl = `${siteUrl}/blog/${post.slug}`;
   
   return `<!DOCTYPE html>
@@ -38,13 +43,13 @@ function generateBlogPostHtml(post) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${post.title} | Vijay Janapa Reddi</title>
-    <meta name="description" content="${post.excerpt.replace(/"/g, '&quot;')}">
+    <title>${title} | Vijay Janapa Reddi</title>
+    <meta name="description" content="${excerpt}">
     
     <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:type" content="article" />
-    <meta property="og:title" content="${post.title}" />
-    <meta property="og:description" content="${post.excerpt.replace(/"/g, '&quot;')}" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${excerpt}" />
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:url" content="${postUrl}" />
     <link rel="canonical" href="${postUrl}/" />
@@ -52,8 +57,8 @@ function generateBlogPostHtml(post) {
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${post.title}" />
-    <meta name="twitter:description" content="${post.excerpt.replace(/"/g, '&quot;')}" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${excerpt}" />
     <meta name="twitter:image" content="${ogImage}" />
     
     <!-- Redirect to SPA (same pattern as 404.html) -->
@@ -109,7 +114,6 @@ ${urls.join('\n')}
 
 // RSS feed of every post, newest first, so readers can follow the blog in a feed reader.
 function generateRss(posts) {
-  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const items = posts.map(
     (post) => `    <item>
       <title>${esc(post.title)}</title>

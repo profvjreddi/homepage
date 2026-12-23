@@ -27,11 +27,13 @@ interface GoogleScholarStats {
   lastUpdated: Date;
 }
 
-interface CacheInfo {
-  lastUpdated: Date | null;
-  expiresAt: Date | null;
-  isExpired: boolean;
+// When each shipped snapshot was fetched; the two refresh independently.
+interface SourceDates {
+  dblp: Date | null;
+  scholar: Date | null;
 }
+
+const formatDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 // Venue color system
 const getVenueColor = (venue: string): string => {
@@ -62,7 +64,7 @@ function Publications() {
   );
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [cacheInfo, setCacheInfo] = useState<CacheInfo>({ lastUpdated: null, expiresAt: null, isExpired: true });
+  const [sourceDates, setSourceDates] = useState<SourceDates>({ dblp: null, scholar: null });
   const [showWordCloud, setShowWordCloud] = useState<boolean>(false);
 
   // Areas come from each paper's regions in public/content/publication-tags.yaml.
@@ -70,25 +72,10 @@ function Publications() {
   const classifyList = (pubs: (Publication & { regions?: string[] })[]): Publication[] =>
     pubs.map((pub) => ({ ...pub, areas: areasOf(pub.regions).map((a) => AREAS[a].name) }));
 
-  const unifyCacheInfo = () => {
-    const dblpCache = getCacheInfo();
-    const scholarCache = getScholarCacheInfo();
-    return {
-      lastUpdated:
-        dblpCache.lastUpdated && scholarCache.lastUpdated
-          ? dblpCache.lastUpdated > scholarCache.lastUpdated
-            ? dblpCache.lastUpdated
-            : scholarCache.lastUpdated
-          : dblpCache.lastUpdated || scholarCache.lastUpdated,
-      expiresAt:
-        dblpCache.expiresAt && scholarCache.expiresAt
-          ? dblpCache.expiresAt < scholarCache.expiresAt
-            ? dblpCache.expiresAt
-            : scholarCache.expiresAt
-          : dblpCache.expiresAt || scholarCache.expiresAt,
-      isExpired: dblpCache.isExpired || scholarCache.isExpired,
-    };
-  };
+  const readSourceDates = (): SourceDates => ({
+    dblp: getCacheInfo().lastUpdated,
+    scholar: getScholarCacheInfo().lastUpdated,
+  });
 
   const loadPublications = async () => {
     try {
@@ -106,14 +93,14 @@ function Publications() {
       if (localStats) {
         setScholarStats(localStats);
       }
-      setCacheInfo(unifyCacheInfo());
+      setSourceDates(readSourceDates());
 
       // Load the shipped weekly snapshots (same-origin JSON). No CORS proxies.
       const [pubsPayload, stats] = await Promise.all([getCachedPublications(), getCachedScholarStats()]);
 
       setPublications(classifyList(pubsPayload.publications));
       setScholarStats(stats);
-      setCacheInfo(unifyCacheInfo());
+      setSourceDates(readSourceDates());
     } catch (err) {
       console.error('Error in loadPublications:', err);
       setError(err instanceof Error ? err.message : 'An unknown error occurred');
@@ -221,11 +208,10 @@ function Publications() {
             <p className="text-lg text-gray-600 mt-6 max-w-3xl">
               The full list of papers comes from DBLP and updates every week. Filter it by research area.
             </p>
-            {cacheInfo.lastUpdated && (
+            {sourceDates.dblp && (
               <p className="text-sm text-gray-500 mt-2">
-                Last updated{' '}
-                {cacheInfo.lastUpdated.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{' '}
-                from DBLP and Google Scholar.
+                Papers from DBLP, updated {formatDay(sourceDates.dblp)}.
+                {sourceDates.scholar && <> Citation counts from Google Scholar, updated {formatDay(sourceDates.scholar)}.</>}
               </p>
             )}
           </div>
