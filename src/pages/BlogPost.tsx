@@ -13,7 +13,8 @@ import Comments from '../components/Comments';
 type RehypePlugin = NonNullable<MarkdownOptions['rehypePlugins']>[number];
 
 // A fenced code block that names its language, the only kind that gets highlighted.
-const TAGGED_CODE_FENCE = /^[ \t]*(```|~~~)[ \t]*[A-Za-z]/m;
+// Allows longer fences (````) and fences inside blockquotes or list items.
+const TAGGED_CODE_FENCE = /^[ \t>]*(`{3,}|~{3,})[ \t]*[A-Za-z]/m;
 
 // Sidenote component for margin notes
 interface SidenoteProps {

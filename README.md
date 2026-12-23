@@ -36,8 +36,8 @@ npm run lint       # ESLint
 | Workflow | When | What it does |
 |---|---|---|
 | `deploy.yml` | every push to `main` | Builds the site and publishes it to GitHub Pages. Pull requests build without deploying. |
-| `update-publication-cache.yml` | Sundays | Refreshes the DBLP list and the Google Scholar citation counts, commits them, and deploys. Fails if either source has gone stale. When DBLP lists a paper missing from `publication-tags.yaml`, it opens a pull request with suggested tags. Nothing changes on the site until that pull request is merged. |
-| `link-check.yml` | weekly | Checks every link in the site's source and content. Settings and exclusions are in `lychee.toml`. |
+| `update-publication-cache.yml` | Sundays | Refreshes the DBLP list and the Google Scholar citation counts, commits them, and deploys. Fails if either source has gone stale. New papers appear on the site right away, without a research area. The workflow also opens a pull request suggesting tags for them in `publication-tags.yaml`; the tags take effect when it is merged. |
+| `link-check.yml` | weekly | Builds the site, then checks every link in its source and content. Settings and exclusions are in `lychee.toml`. |
 
 The CV at `/documents/cv.pdf` is published from the CV repository whenever the CV is rebuilt.
 

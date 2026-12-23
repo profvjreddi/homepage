@@ -24,9 +24,10 @@ function Header() {
     setIsMobileMenuOpen(false);
   };
 
+  // GitHub Pages also serves every page at its folder URL (/research/).
+  const pathname = location.pathname.replace(/(.)\/+$/, "$1");
   const isItemActive = (path: string) =>
-    location.pathname === path ||
-    (path === "/eth" && location.pathname === "/sabbatical");
+    pathname === path || (path === "/eth" && pathname === "/sabbatical");
 
   return (
     <header className="bg-white shadow-sm border-b border-gray-200" role="banner">
