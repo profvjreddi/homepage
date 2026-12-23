@@ -9,6 +9,8 @@
  *
  * arXiv/CoRR preprints whose title matches a published paper are folded into
  * that paper (its arXiv link is kept as `arxiv`), matching how the CV lists them.
+ * A preprint whose title and authors changed too much to match is folded by a
+ * `superseded_by` entry in publication-tags.yaml naming its published version.
  *
  * Modes:
  *   node scripts/fetchPublications.js           build mode: on failure, keep the
@@ -21,6 +23,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { readTags, dblpKey } from './applyPublicationTags.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -139,7 +142,10 @@ async function fetchPublications() {
   const published = new Map();
   for (const p of all) if (!isPreprint(p)) published.set(normTitle(p.title), p);
   const publishedList = all.filter((p) => !isPreprint(p));
+  const byKey = new Map(publishedList.map((p) => [dblpKey(p), p]));
+  const tags = readTags();
   const findPublished = (pre) =>
+    byKey.get(tags[dblpKey(pre)]?.superseded_by) ||
     published.get(normTitle(pre.title)) ||
     publishedList
       .filter((p) => p.authors.join('|') === pre.authors.join('|') && p.year >= pre.year)

@@ -10,6 +10,10 @@
  *   benchmark: true for benchmarks, datasets, and shared infrastructure
  *   label:     short name for the map (default: the title before its colon)
  *   title:     corrects a title DBLP has garbled
+ *   superseded_by: on a preprint, the DBLP id of its published version, when the
+ *              title or authors changed too much for fetchPublications.js to
+ *              fold the two automatically. The preprint is then listed once,
+ *              as the published paper's arXiv link.
  *
  * Runs after fetchPublications.js in the build and the weekly refresh. Papers
  * missing from the tag file still show on the site, untagged; the weekly
@@ -47,16 +51,19 @@ export function readTags() {
  */
 export function writeTagFile(tags, publications, header = TAG_FILE_HEADER) {
   const byKey = new Map(publications.map((p) => [dblpKey(p), p]));
+  // A folded preprint is no longer in the list; file it beside its published version.
+  const placeOf = (key) => byKey.get(key) ?? byKey.get(tags[key]?.superseded_by);
   const keys = Object.keys(tags).sort((a, b) => {
-    const pa = byKey.get(a), pb = byKey.get(b);
+    const pa = placeOf(a), pb = placeOf(b);
     return (pb?.year ?? 0) - (pa?.year ?? 0) || (pa?.dblpTitle ?? pa?.title ?? a).localeCompare(pb?.dblpTitle ?? pb?.title ?? b);
   });
   const lines = [header.trimEnd(), ''];
   let year = null;
   for (const key of keys) {
     const pub = byKey.get(key);
-    if (pub && pub.year !== year) {
-      year = pub.year;
+    const place = placeOf(key);
+    if (place && place.year !== year) {
+      year = place.year;
       lines.push('', `# ${year}`);
     }
     const t = tags[key];
@@ -65,7 +72,8 @@ export function writeTagFile(tags, publications, header = TAG_FILE_HEADER) {
     if (t.benchmark) fields.push('benchmark: true');
     if (t.label) fields.push(`label: ${JSON.stringify(t.label)}`);
     if (t.title) fields.push(`title: ${JSON.stringify(t.title)}`);
-    const title = (pub?.dblpTitle ?? pub?.title ?? '').replace(/\.$/, '');
+    if (t.superseded_by) fields.push(`superseded_by: ${t.superseded_by}`);
+    const title = pub ? (pub.dblpTitle ?? pub.title).replace(/\.$/, '') : t.superseded_by ? 'preprint, listed as its published version' : '';
     lines.push(`${key}: {${fields.join(', ')}}${title ? `  # ${title.slice(0, 90)}` : ''}`);
   }
   fs.writeFileSync(TAGS_PATH, lines.join('\n') + '\n');
@@ -83,6 +91,8 @@ const TAG_FILE_HEADER = `# What each publication is about. The one hand-maintain
 #   benchmark  a benchmark, dataset, or shared infrastructure
 #   label      short name on the map (default: the title before its colon)
 #   title      corrects a title DBLP has garbled
+#   superseded_by  on a preprint: the DBLP id of its published version, when the
+#              title or authors changed too much to be folded automatically
 #
 # New DBLP papers missing from this file still appear on the site, untagged.
 # The weekly refresh opens a pull request suggesting tags for them.
@@ -96,6 +106,13 @@ function main() {
 
   const byKey = new Map(payload.publications.map((p) => [dblpKey(p), p]));
   for (const [key, t] of Object.entries(tags)) {
+    if (t.superseded_by) {
+      // Folded into its published version by fetchPublications.js.
+      if (!byKey.has(t.superseded_by)) {
+        console.log(`::warning file=public/content/publication-tags.yaml::${key} is superseded_by ${t.superseded_by}, which DBLP does not list`);
+      }
+      continue;
+    }
     if (!byKey.has(key)) {
       console.log(`::warning file=public/content/publication-tags.yaml::Tag for ${key}, which DBLP no longer lists`);
       continue;

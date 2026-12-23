@@ -10,6 +10,8 @@
 #   benchmark  a benchmark, dataset, or shared infrastructure
 #   label      short name on the map (default: the title before its colon)
 #   title      corrects a title DBLP has garbled
+#   superseded_by  on a preprint: the DBLP id of its published version, when the
+#              title or authors changed too much to be folded automatically
 #
 # New DBLP papers missing from this file still appear on the site, untagged.
 # The weekly refresh opens a pull request suggesting tags for them.
@@ -38,6 +40,7 @@ conf/iclr/WangWKCXKRD26: {regions: [ml-systems]}  # SLM-MUX: Orchestrating Small
 journals/corr/abs-2601-19107: {regions: [ml-systems]}  # TinyTorch: Building Machine Learning Systems from First Principles
 conf/iros/HsiaoHSYTSKR23: {regions: [physical-ai]}  # VaPr: Variable-Precision Tensors to Accelerate Robot Motion Planning
 journals/dmlr/BanburyNGMWKJFR26: {regions: [efficient-ml], benchmark: true}  # Wake Vision: A Tailored Dataset and Benchmark Suite for TinyML Computer Vision Application
+journals/corr/abs-2405-00892: {regions: [efficient-ml], benchmark: true, superseded_by: journals/dmlr/BanburyNGMWKJFR26}  # preprint, listed as its published version
 
 # 2025
 conf/dac/KongPKKOVORH25: {regions: [architecture]}  # 333-eDRAM - 3T Embedded DRAM Leveraging Monolithic 3D Integration of 3 Transistor Types: I
@@ -82,7 +85,6 @@ journals/tcad/HsiaoWJGMRBWR24: {regions: [autonomous-systems]}  # Silent Data Co
 journals/tmlr/LamMRW024: {regions: [efficient-ml]}  # Tabula: Efficiently Computing Nonlinear Activation Functions for Secure Neural Network Inf
 journals/corr/abs-2411-07114: {regions: [efficient-ml]}  # TinyML Security: Exploring Vulnerabilities in Resource-Constrained Machine Learning System
 conf/aaaiss/PlancherBEGKSL024: {regions: [ml-systems]}  # TinyML4D: Scaling Embedded Machine Learning Education in the Developing World
-journals/corr/abs-2405-00892: {regions: [efficient-ml], benchmark: true}  # Wake Vision: A Large-scale, Diverse Dataset and Benchmark Suite for TinyML Person Detectio
 
 # 2023
 journals/corr/abs-2305-14384: {regions: [ml-systems], benchmark: true}  # Adversarial Nibbler: A Data-Centric Challenge for Improving the Safety of Text-to-Image Mo

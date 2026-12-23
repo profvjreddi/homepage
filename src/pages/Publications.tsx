@@ -1,8 +1,8 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FiExternalLink } from 'react-icons/fi';
-import { getCachedPublications, getCacheInfo, refreshCache, peekLocalPublications } from '../utils/dblpCache';
-import { getCachedScholarStats, getScholarCacheInfo, refreshScholarCache, peekLocalScholarStats } from '../utils/googleScholar';
+import { getCachedPublications, getCacheInfo, peekLocalPublications } from '../utils/dblpCache';
+import { getCachedScholarStats, getScholarCacheInfo, peekLocalScholarStats } from '../utils/googleScholar';
 import WordCloud from '../components/WordCloud';
 import { AREAS, LEGACY_AREA_NAMES, REGIONS, areasOf } from '../data/researchMap';
 
@@ -62,12 +62,8 @@ function Publications() {
   );
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState<boolean>(false);
-  const [cacheInfo, setCacheInfo] = useState<{ lastUpdated: Date | null; expiresAt: Date | null; isExpired: boolean }>({ lastUpdated: null, expiresAt: null, isExpired: true });
+  const [cacheInfo, setCacheInfo] = useState<CacheInfo>({ lastUpdated: null, expiresAt: null, isExpired: true });
   const [showWordCloud, setShowWordCloud] = useState<boolean>(false);
-  const [wordCloudTemplate, setWordCloudTemplate] = useState<'harvard' | 'modern' | 'academic' | 'minimal' | 'rainbow' | 'sunset' | 'ocean' | 'forest'>('rainbow');
-  const [statusMessage, setStatusMessage] = useState<{ text: string; type: 'loading' | 'success' | 'error' } | null>(null);
-  const statusTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Areas come from each paper's regions in public/content/publication-tags.yaml.
   // Untagged papers have none and appear only under "All".
@@ -94,84 +90,41 @@ function Publications() {
     };
   };
 
-  const loadPublications = async (forceRefresh = false) => {
+  const loadPublications = async () => {
     try {
       setError(null);
 
       // Instant paint from localStorage before any network.
-      if (!forceRefresh) {
-        const localPubs = peekLocalPublications();
-        const localStats = peekLocalScholarStats();
-        if (localPubs?.publications?.length) {
-          setPublications(classifyList(localPubs.publications));
-          setLoading(false);
-        }
-        if (localStats) {
-          setScholarStats(localStats);
-        }
-        setCacheInfo(unifyCacheInfo());
-      }
-
-      if (forceRefresh) {
-        setRefreshing(true);
-        setStatusMessage({ text: 'Refreshing site cache…', type: 'loading' });
-      } else if (!peekLocalPublications()) {
-        setLoading(true);
-      } else {
+      const localPubs = peekLocalPublications();
+      const localStats = peekLocalScholarStats();
+      if (localPubs?.publications?.length) {
+        setPublications(classifyList(localPubs.publications));
         setLoading(false);
+      } else {
+        setLoading(true);
       }
+      if (localStats) {
+        setScholarStats(localStats);
+      }
+      setCacheInfo(unifyCacheInfo());
 
       // Load the shipped weekly snapshots (same-origin JSON). No CORS proxies.
-      const [pubsPayload, stats] = await Promise.all([
-        forceRefresh ? refreshCache() : getCachedPublications(),
-        forceRefresh ? refreshScholarCache() : getCachedScholarStats(),
-      ]);
+      const [pubsPayload, stats] = await Promise.all([getCachedPublications(), getCachedScholarStats()]);
 
       setPublications(classifyList(pubsPayload.publications));
       setScholarStats(stats);
       setCacheInfo(unifyCacheInfo());
-
-      if (forceRefresh) {
-        const when = pubsPayload.fetchedAt
-          ? new Date(pubsPayload.fetchedAt).toLocaleString()
-          : 'just now';
-        setStatusMessage({
-          text: `✓ Cache loaded (last updated ${when})`,
-          type: 'success',
-        });
-        if (statusTimeoutRef.current) clearTimeout(statusTimeoutRef.current);
-        statusTimeoutRef.current = setTimeout(() => setStatusMessage(null), 4000);
-      }
     } catch (err) {
       console.error('Error in loadPublications:', err);
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError('An unknown error occurred');
-      }
-      if (forceRefresh) {
-        setStatusMessage({ text: '✗ Refresh failed', type: 'error' });
-        if (statusTimeoutRef.current) clearTimeout(statusTimeoutRef.current);
-        statusTimeoutRef.current = setTimeout(() => setStatusMessage(null), 5000);
-      }
+      setError(err instanceof Error ? err.message : 'An unknown error occurred');
     } finally {
       setLoading(false);
-      setRefreshing(false);
     }
   };
 
   useEffect(() => {
     loadPublications();
-    return () => {
-      if (statusTimeoutRef.current) {
-        clearTimeout(statusTimeoutRef.current);
-      }
-    };
   }, []);
-
-  const handleRefresh = () => {
-    loadPublications(true);
-  };
 
   const myNames = [
     "Vijay Janapa Reddi",
@@ -268,28 +221,13 @@ function Publications() {
             <p className="text-lg text-gray-600 mt-6 max-w-3xl">
               The full list of papers comes from DBLP and updates every week. Filter it by research area.
             </p>
-          </div>
-
-          {/* Cache Status */}
-          <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className={`w-3 h-3 rounded-full ${cacheInfo.isExpired ? 'bg-amber-400' : 'bg-green-400'}`}></div>
-                <div>
-                  <span className="text-sm font-medium text-gray-700">
-                    Site cache: {cacheInfo.isExpired ? 'Older than one week' : 'Current'}
-                  </span>
-                  <div className="text-xs text-gray-500">
-                    {cacheInfo.lastUpdated
-                      ? `Last updated: ${cacheInfo.lastUpdated.toLocaleDateString()} at ${cacheInfo.lastUpdated.toLocaleTimeString()}`
-                      : 'Loading cache metadata…'}
-                  </div>
-                  <div className="text-xs text-gray-500 mt-0.5">
-                    Refreshed weekly from DBLP and Google Scholar. Refresh Cache reloads the latest shipped snapshot.
-                  </div>
-                </div>
-              </div>
-            </div>
+            {cacheInfo.lastUpdated && (
+              <p className="text-sm text-gray-500 mt-2">
+                Last updated{' '}
+                {cacheInfo.lastUpdated.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}{' '}
+                from DBLP and Google Scholar.
+              </p>
+            )}
           </div>
 
           {/* Action Buttons */}
@@ -321,38 +259,6 @@ function Publications() {
               Download CV
               <FiExternalLink className="ml-1 w-4 h-4" />
             </a>
-            <button
-              onClick={handleRefresh}
-              disabled={refreshing || loading}
-              className={`inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm disabled:bg-gray-400 transition-all ${
-                cacheInfo.isExpired
-                  ? 'text-white bg-amber-500 hover:bg-amber-600 ring-2 ring-amber-200 ring-offset-1' 
-                  : 'text-white bg-[#A51C30] hover:bg-[#8B1A2B]'
-              }`}
-            >
-              {refreshing ? (
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-              ) : (
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-              )}
-              {refreshing ? 'Refreshing...' : 'Refresh Cache'}
-            </button>
-            
-            {/* Status Message */}
-            {statusMessage && (
-              <div className={`inline-flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
-                statusMessage.type === 'loading' 
-                  ? 'bg-blue-50 text-blue-700 border border-blue-200' 
-                  : statusMessage.type === 'success'
-                  ? 'bg-green-50 text-green-700 border border-green-200'
-                  : 'bg-red-50 text-red-700 border border-red-200'
-              }`}>
-                {statusMessage.type === 'loading' && (
-                  <div className="animate-spin rounded-full h-3 w-3 border-b-2 border-blue-700 mr-2"></div>
-                )}
-                {statusMessage.text}
-              </div>
-            )}
           </div>
 
           {/* Stats Section */}

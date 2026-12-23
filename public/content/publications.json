@@ -1,8 +1,8 @@
 {
   "source": "https://sparql.dblp.org/sparql",
   "pid": "88/2610",
-  "fetchedAt": "2026-12-20T07:33:54.742Z",
-  "totalCount": 223,
+  "fetchedAt": "2026-12-23T00:00:36.436Z",
+  "totalCount": 222,
   "recordCount": 274,
   "publications": [
     {
@@ -527,7 +527,13 @@
       "year": 2026,
       "type": "article",
       "url": "https://dblp.org/rec/journals/dmlr/BanburyNGMWKJFR26",
-      "ee": "https://data.mlr.press/assets/pdf/v03-16.pdf"
+      "ee": "https://data.mlr.press/assets/pdf/v03-16.pdf",
+      "arxiv": "https://doi.org/10.48550/ARXIV.2405.00892",
+      "tagged": true,
+      "regions": [
+        "efficient-ml"
+      ],
+      "benchmark": true
     },
     {
       "title": "333-eDRAM - 3T Embedded DRAM Leveraging Monolithic 3D Integration of 3 Transistor Types: IGZO, Carbon Nanotube and Silicon FETs.",
@@ -1570,29 +1576,6 @@
       "regions": [
         "ml-systems"
       ]
-    },
-    {
-      "title": "Wake Vision: A Large-scale, Diverse Dataset and Benchmark Suite for TinyML Person Detection.",
-      "authors": [
-        "Colby R. Banbury",
-        "Emil J. Njor",
-        "Matthew Stewart",
-        "Pete Warden",
-        "Manjunath Kudlur",
-        "Nat Jeffries",
-        "Xenofon Fafoutis",
-        "Vijay Janapa Reddi"
-      ],
-      "venue": "CoRR",
-      "year": 2024,
-      "type": "article",
-      "url": "https://dblp.org/rec/journals/corr/abs-2405-00892",
-      "ee": "https://doi.org/10.48550/ARXIV.2405.00892",
-      "tagged": true,
-      "regions": [
-        "efficient-ml"
-      ],
-      "benchmark": true
     },
     {
       "title": "Adversarial Nibbler: A Data-Centric Challenge for Improving the Safety of Text-to-Image Models.",
