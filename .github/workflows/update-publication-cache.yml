@@ -80,8 +80,9 @@ jobs:
         if: always()
         run: node scripts/checkDataFreshness.js
 
-      # New DBLP papers missing from publication-tags.yaml get suggested tags in
-      # a pull request. Nothing changes on the site until it is merged.
+      # New DBLP papers missing from publication-tags.yaml already show on the
+      # site, untagged. This opens a pull request suggesting their research
+      # areas; the tags take effect when it is merged.
       - name: Suggest tags for new papers
         id: suggest
         if: always() && steps.pubs.outcome == 'success'
