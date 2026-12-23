@@ -8,11 +8,15 @@ export type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'theme';
 const EVENT = 'themechange';
 const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+// The visitor's choice this page view, kept even when storage refuses it.
+let chosen: Theme | null = null;
+
+const asTheme = (t: string | null): Theme | null => (t === 'dark' || t === 'light' ? t : null);
 
 function stored(): Theme | null {
+  if (chosen) return chosen;
   try {
-    const t = localStorage.getItem(STORAGE_KEY);
-    return t === 'dark' || t === 'light' ? t : null;
+    return asTheme(localStorage.getItem(STORAGE_KEY));
   } catch {
     return null;
   }
@@ -29,6 +33,7 @@ function apply(theme: Theme) {
 }
 
 export function setTheme(theme: Theme) {
+  chosen = theme;
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -40,6 +45,13 @@ export function setTheme(theme: Theme) {
 // Follow the system setting until the visitor picks a theme themselves.
 systemDark.addEventListener('change', (e) => {
   if (!stored()) apply(e.matches ? 'dark' : 'light');
+});
+
+// A choice made in another tab of the site applies here too.
+window.addEventListener('storage', (e) => {
+  if (e.key !== STORAGE_KEY) return;
+  chosen = asTheme(e.newValue);
+  apply(chosen ?? (systemDark.matches ? 'dark' : 'light'));
 });
 
 function subscribe(onChange: () => void) {

@@ -10,7 +10,8 @@ const DISQUS_SHORTNAME = 'harvard-homepage-blog';
 
 function DisqusComments({ slug, title }: DisqusCommentsProps) {
   // Disqus picks light or dark from the page's text color when it loads, so
-  // reload it when the theme changes.
+  // reload it when the theme changes; otherwise its text keeps the old colors
+  // and goes dark on dark. A comment being typed during a switch is lost.
   const theme = useTheme();
   const disqusConfig = {
     url: `https://vijay.seas.harvard.edu/blog/${slug}`,

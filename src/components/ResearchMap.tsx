@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AREAS, REGIONS, paperLabel, shortVenue, type AreaId, type MapRegion } from '../data/researchMap';
 import { getCachedPublications, type Publication } from '../utils/dblpCache';
+import { useTheme } from '../utils/theme';
 
 // Geometry: three equal circles, each pair of centers 140 apart.
 const R = 120;
@@ -12,6 +13,9 @@ const CENTERS: Record<AreaId, { x: number; y: number }> = {
 };
 const ORDER: AreaId[] = ['arch', 'mlsys', 'agents'];
 const CRIMSON = '#A51C30';
+// Area names drawn in their color on a dark card: the architecture blue is lifted
+// to keep 4.5:1 contrast (3.7:1 as drawn for white); the other two already pass.
+const DARK_LABEL: Partial<Record<AreaId, string>> = { arch: '#7FA2EC' };
 
 // Where each region's name sits inside the diagram.
 const LABELS: Record<string, { x: number; y: number; lines: string[]; size?: number }> = {
@@ -102,8 +106,10 @@ function Diagram({
     return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 };
   };
   const prefix = 'rm';
-  // Labels and the hover tint use the SVG's text color, so they follow the theme.
+  // Region labels use the SVG's text color, so they follow the theme.
   const ink = 'currentColor';
+  const isDark = useTheme() === 'dark';
+  const areaLabel = (a: AreaId) => (isDark && DARK_LABEL[a]) || AREAS[a].color;
 
   return (
     <svg
@@ -135,17 +141,17 @@ function Diagram({
         />
       ))}
       {hovered && hovered !== selected && (
-        <RegionShape region={REGION_BY_ID[hovered]} fill="currentColor" opacity={0.1} prefix={prefix} />
+        <RegionShape region={REGION_BY_ID[hovered]} fill={isDark ? 'currentColor' : '#111827'} opacity={0.1} prefix={prefix} />
       )}
       {selected && <RegionShape region={REGION_BY_ID[selected]} fill={CRIMSON} opacity={0.92} prefix={prefix} />}
 
-      <text x={168} y={30} textAnchor="middle" fontSize={16} fontWeight={700} fill={AREAS.arch.color}>
+      <text x={168} y={30} textAnchor="middle" fontSize={16} fontWeight={700} fill={areaLabel('arch')}>
         {AREAS.arch.short}
       </text>
-      <text x={432} y={30} textAnchor="middle" fontSize={16} fontWeight={700} fill={AREAS.mlsys.color}>
+      <text x={432} y={30} textAnchor="middle" fontSize={16} fontWeight={700} fill={areaLabel('mlsys')}>
         {AREAS.mlsys.short}
       </text>
-      <text x={300} y={432} textAnchor="middle" fontSize={16} fontWeight={700} fill={AREAS.agents.color}>
+      <text x={300} y={432} textAnchor="middle" fontSize={16} fontWeight={700} fill={areaLabel('agents')}>
         {AREAS.agents.short}
       </text>
 

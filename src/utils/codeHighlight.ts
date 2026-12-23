@@ -4,6 +4,7 @@
 import rehypeHighlight from 'rehype-highlight';
 import type { Options } from 'react-markdown';
 import 'highlight.js/styles/github.css';
+import './hljs-github-dark.css';
 import bash from 'highlight.js/lib/languages/bash';
 import c from 'highlight.js/lib/languages/c';
 import cpp from 'highlight.js/lib/languages/cpp';
