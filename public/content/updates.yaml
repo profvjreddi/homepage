@@ -1,4 +1,14 @@
 updates:
+  - date: "2026-11-30"
+    title: "Cray Distinguished Colloquium at Minnesota"
+    description: "\"Architecture 2.0: Foundations for AI Agents in Computer System Design,\" a talk to the University of Minnesota's computer science department on the systems infrastructure that AI agents for computer design need before engineers can rely on them."
+
+  - date: "2026-11-24"
+    title: "Lecture Slides and Study Sheets for the ML Systems Book"
+    description: "Volumes I and II of Machine Learning Systems now come with free lecture slides and speaker notes, and every chapter has a printable study sheet for review."
+    link: "https://mlsysbook.ai/slides/"
+    link_text: "Get the slides"
+
   - date: "2026-07-30"
     title: "On Sabbatical at ETH Zurich"
     description: "Spending the 2026–2027 sabbatical at ETH Zurich, co-advising ETH students on Master's theses and semester projects alongside local ETH faculty. Open directions span educational benchmarking, ML for chip design, GPU systems, and physical AI."

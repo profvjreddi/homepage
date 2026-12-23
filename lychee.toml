@@ -21,4 +21,5 @@ exclude = [
   'mckinsey\.com',     # rejects non-browser HTTP/2 clients
   'dblp\.org',         # bot-walled for scripts; the refresh workflow checks DBLP itself
   'perseus\.tufts\.edu', # drops connections from GitHub runners; loads fine in a browser
+  'cs\.cmu\.edu/~harchol', # times out from GitHub runners (Dec 2026); answers in under 1 s elsewhere
 ]
