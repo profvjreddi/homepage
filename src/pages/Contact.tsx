@@ -48,10 +48,10 @@ function Contact() {
                   Undergraduate research
                 </h2>
                 <p className="text-gray-700 text-sm">
-                  I strongly encourage undergraduates to work with the group. Please read
-                  how collaborations start, and what we expect, before emailing me or a
-                  PhD student. This is a real commitment, not a casual way to attach
-                  yourself to a lab.
+                  I strongly encourage undergraduates to work with the group. Before emailing
+                  me or a PhD student, please read how a collaboration starts and what we
+                  expect. Joining a project means taking responsibility for part of the
+                  research.
                 </p>
               </div>
               <Link
