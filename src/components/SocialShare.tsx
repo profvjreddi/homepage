@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Twitter, Linkedin, Link as LinkIcon, Check } from 'lucide-react';
+import { Link as LinkIcon, Check } from 'lucide-react';
+import { FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 interface SocialShareProps {
   title: string;
@@ -11,10 +13,10 @@ function SocialShare({ title, url, excerpt }: SocialShareProps) {
   const [isCopied, setIsCopied] = useState(false);
   const fullUrl = `https://vijay.seas.harvard.edu${url}`;
 
-  const handleTwitterShare = () => {
+  const handleXShare = () => {
     const text = `${title}\n\n${excerpt}`;
-    const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(fullUrl)}`;
-    window.open(twitterUrl, '_blank', 'width=550,height=420');
+    const xUrl = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(fullUrl)}`;
+    window.open(xUrl, '_blank', 'width=550,height=420');
   };
 
   const handleLinkedInShare = () => {
@@ -40,12 +42,12 @@ function SocialShare({ title, url, excerpt }: SocialShareProps) {
           <span className="text-sm text-gray-500 mr-2">Share:</span>
           
           <button
-            onClick={handleTwitterShare}
-            className="p-2 rounded-full bg-gray-100 text-gray-700 hover:bg-[#1DA1F2] hover:text-white transition-colors duration-200"
-            aria-label="Share on Twitter"
-            title="Share on Twitter"
+            onClick={handleXShare}
+            className="p-2 rounded-full bg-gray-100 text-gray-700 hover:bg-black hover:text-white transition-colors duration-200"
+            aria-label="Share on X"
+            title="Share on X"
           >
-            <Twitter className="w-5 h-5" />
+            <FaXTwitter className="w-5 h-5" />
           </button>
 
           <button
@@ -54,7 +56,7 @@ function SocialShare({ title, url, excerpt }: SocialShareProps) {
             aria-label="Share on LinkedIn"
             title="Share on LinkedIn"
           >
-            <Linkedin className="w-5 h-5" />
+            <FaLinkedin className="w-5 h-5" />
           </button>
 
           <button
