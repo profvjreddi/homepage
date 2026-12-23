@@ -58,7 +58,7 @@ function Join() {
 
           <div className="grid md:grid-cols-3 gap-6 mb-10">
             <div className="bg-surface border border-gray-200 rounded-lg p-6 border-l-4 border-l-crimson">
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">A project you can name</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">A project with a clear question</h3>
               <p className="text-gray-600">
                 You should be able to name a project or a research question, even a rough
                 one. Interest in the lab is a good reason to start a conversation, but the
