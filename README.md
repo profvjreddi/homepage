@@ -35,13 +35,17 @@ npm run lint       # ESLint
 
 | Workflow | When | What it does |
 |---|---|---|
-| `deploy.yml` | every push to `main` | Builds the site and publishes it to GitHub Pages. Pull requests build without deploying. |
+| `deploy.yml` | every push to `main` | Builds the site and publishes it to GitHub Pages. Pull requests build without deploying. Each deploy also writes `/llms-full.txt`, the whole site and the CV as plain text (see below). |
 | `update-publication-cache.yml` | Sundays | Refreshes the DBLP list and the Google Scholar citation counts, commits them, and deploys. Fails if either source has gone stale. New papers appear on the site right away, without a research area. The workflow also opens a pull request suggesting tags for them in `publication-tags.yaml`; the tags take effect when it is merged. |
 | `link-check.yml` | weekly | Builds the site, then checks the links in its source and content: full URLs and Markdown links. A page path in a React `to=` prop or a YAML `link:` field is not checked. Settings and exclusions are in `lychee.toml`. |
 
 The CV at `/documents/cv.pdf` is published from the CV repository whenever the CV is rebuilt.
 
 The refresh workflow needs two repository secrets: `SERPAPI_KEY` for Google Scholar, and `ANTHROPIC_API_KEY` for the tag suggestions.
+
+### The Ask VJ assistant
+
+The chat assistant on the site (Chatbase) reads one source: https://vijay.seas.harvard.edu/llms-full.txt, which `scripts/exportSiteText.js` regenerates on every deploy from the rendered pages, the updates, the publication list, the blog posts, and the CV. A deploy runs on every push, after the weekly publication refresh, and whenever the CV is republished, so the file is never more than a week old. On Chatbase's free plan the assistant re-reads it only when someone clicks resync on its Data Sources page; paid plans resync on their own.
 
 ### Preprints and published papers
 

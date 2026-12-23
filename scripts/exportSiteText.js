@@ -1,30 +1,56 @@
 #!/usr/bin/env node
 /**
- * Export the site as one plain-text file, public/llms-full.txt, for the "Ask VJ"
- * chat assistant (Chatbase) and any other AI tool that reads the site. The site
- * is a JavaScript app, so crawlers that do not run JavaScript see an empty page;
- * this file gives them the same content a visitor sees.
+ * Export the site as one plain-text file, llms-full.txt, for the "Ask VJ" chat
+ * assistant (Chatbase) and any other AI tool that reads the site. The site is a
+ * JavaScript app, so crawlers that do not run JavaScript see an empty page; this
+ * file gives them the same content a visitor sees.
  *
  * Contents: every main page as rendered, each research region with its
- * description and featured papers, the full publication list with regions, and
- * every blog post in full.
+ * description and featured papers, the full publication list with regions,
+ * every blog post in full, and the text of the CV (public/documents/cv.pdf).
  *
- *   npm install --no-save puppeteer
- *   npx vite build && npx vite preview --port 4179 &   (or pass a live URL)
- *   node scripts/exportSiteText.js [base-url]
+ *   npm run build && npm run export:text      (renders dist/ with vite preview)
+ *   node scripts/exportSiteText.js <base-url> (renders a running or live site)
  *
- * Then retrain the assistant in Chatbase (Data Sources -> Retrain) so it
- * picks up the new file.
+ * Writes dist/llms-full.txt when dist/ exists, and public/llms-full.txt, the
+ * committed copy that is served if an export ever fails. The deploy workflow
+ * runs it on every deploy, so https://vijay.seas.harvard.edu/llms-full.txt is
+ * current; Chatbase reads that URL as a website source.
+ *
+ * Needs Chrome (CHROME_PATH overrides where to find it) and, for the CV,
+ * pdftotext from poppler.
  */
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
+import yaml from 'js-yaml';
+import { preview } from 'vite';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BASE = (process.argv[2] || 'http://localhost:4179').replace(/\/$/, '');
 const SITE = 'https://vijay.seas.harvard.edu';
-const OUT = path.join(root, 'public/llms-full.txt');
+const DIST = path.join(root, 'dist');
+const OUTS = [path.join(root, 'public/llms-full.txt'), ...(fs.existsSync(DIST) ? [path.join(DIST, 'llms-full.txt')] : [])];
+const CV = path.join(root, 'public/documents/cv.pdf');
+
+const CHROME = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+].find((p) => p && fs.existsSync(p));
+if (!CHROME) throw new Error('Chrome not found; set CHROME_PATH.');
+
+// With no URL given, serve the built site from dist/ for the length of the export.
+let server = null;
+let BASE = process.argv[2];
+if (!BASE) {
+  if (!fs.existsSync(DIST)) throw new Error('No dist/ to render; run npm run build first, or pass a URL.');
+  server = await preview({ root, logLevel: 'warn', preview: { port: 4179, strictPort: false, open: false } });
+  BASE = server.resolvedUrls.local[0];
+}
+BASE = BASE.replace(/\/$/, '');
 
 const PAGES = [
   ['/', 'Home'],
@@ -55,7 +81,7 @@ function regions() {
 }
 
 const sections = [];
-const browser = await puppeteer.launch();
+const browser = await puppeteer.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 900 });
 for (const [route, title] of PAGES) {
@@ -64,6 +90,16 @@ for (const [route, title] of PAGES) {
   sections.push(`# ${title}\nURL: ${SITE}${route}\n\n${clean(text)}`);
 }
 await browser.close();
+if (server) await server.close();
+
+// Latest updates in full; the home page shows each one shortened.
+const { updates = [] } = yaml.load(fs.readFileSync(path.join(root, 'public/content/updates.yaml'), 'utf8')) || {};
+const absolute = (link) => (link.startsWith('/') ? SITE + link : link);
+sections.push(
+  `# Latest updates\nURL: ${SITE}/\n\n${updates
+    .map((u) => `- ${u.date}. ${u.title}. ${u.description}${u.link ? ` (${absolute(u.link)})` : ''}`)
+    .join('\n')}`,
+);
 
 // Research map: regions, descriptions, featured papers.
 const { publications, fetchedAt: lastUpdated } = JSON.parse(fs.readFileSync(path.join(root, 'public/content/publications.json'), 'utf8'));
@@ -101,6 +137,15 @@ for (const post of index) {
   sections.push(`# Blog: ${post.title}\nURL: ${SITE}/blog/${post.slug}\nDate: ${post.date}\n\n${clean(body)}`);
 }
 
+// The CV, so one file carries everything the assistant needs.
+try {
+  const cv = execFileSync('pdftotext', ['-enc', 'UTF-8', CV, '-'], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  sections.push(`# CV (curriculum vitae)\nURL: ${SITE}/documents/cv.pdf\n\n${clean(cv)}`);
+} catch (err) {
+  throw new Error(`Could not read the CV with pdftotext (install poppler): ${err.message}`);
+}
+
 const header = `Vijay Janapa Reddi: the full text of ${SITE}, for AI assistants and readers.\nGenerated ${new Date().toISOString().slice(0, 10)} by scripts/exportSiteText.js.\n`;
-fs.writeFileSync(OUT, `${header}\n${sections.join('\n\n---\n\n')}\n`);
-console.log(`Wrote ${path.relative(root, OUT)}: ${sections.length} sections, ${(fs.statSync(OUT).size / 1024).toFixed(0)} KB`);
+const text = `${header}\n${sections.join('\n\n---\n\n')}\n`;
+for (const out of OUTS) fs.writeFileSync(out, text);
+console.log(`Wrote ${OUTS.map((o) => path.relative(root, o)).join(' and ')}: ${sections.length} sections, ${(Buffer.byteLength(text) / 1024).toFixed(0)} KB`);

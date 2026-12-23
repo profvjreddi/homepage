@@ -52,6 +52,18 @@ jobs:
       # the weekly refresh workflow is the one that fails loudly.
       run: npm run build
 
+    - name: Export the site as text for the Ask VJ assistant
+      # Renders the built site and writes dist/llms-full.txt (pages, updates,
+      # publications, blog posts, and the CV), which Chatbase reads by URL.
+      # If this step fails, the committed public/llms-full.txt is served
+      # instead, so it never blocks a deploy.
+      continue-on-error: true
+      env:
+        CHROME_PATH: /usr/bin/google-chrome
+      run: |
+        command -v pdftotext || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+        npm run export:text
+
     - name: Setup Pages
       if: github.event_name != 'pull_request'
       uses: actions/configure-pages@v6
