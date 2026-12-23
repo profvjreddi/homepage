@@ -47,10 +47,11 @@ for (const [route, entry] of Object.entries(routes)) {
 
   const out = route === '/' ? 'index.html' : `${route.slice(1)}.html`;
   fs.writeFileSync(path.join(DIST, out), html);
-  // GitHub Pages serves /blog from blog.html but /blog/ from blog/index.html. Where the
-  // route is also a folder (the blog's posts live under /blog/), fill that folder's index too.
-  const dir = path.join(DIST, route.slice(1));
-  if (route !== '/' && fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
+  // GitHub Pages serves /research from research.html but /research/ from
+  // research/index.html, so write both and either spelling loads the page.
+  if (route !== '/') {
+    const dir = path.join(DIST, route.slice(1));
+    fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), html);
   }
   written += 1;
