@@ -363,7 +363,7 @@ export default function ResearchMap() {
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-8 items-start">
         <div className="rounded-xl border border-gray-200 bg-white p-5">
           <Diagram selected={selected} hovered={hovered} onHover={setHovered} onPick={pick} />
           <RegionPills selected={selected} onPick={pick} onHover={setHovered} />
@@ -386,7 +386,7 @@ export default function ResearchMap() {
         </div>
       </div>
 
-      <div className="mt-10 grid md:grid-cols-2 gap-6">
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="rounded-xl border border-gray-200 p-5">
           <h3 className="font-semibold text-gray-900 mb-1">The thread through all of it</h3>
           <p className="text-sm text-gray-600">

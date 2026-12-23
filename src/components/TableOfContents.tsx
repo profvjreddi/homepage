@@ -165,7 +165,7 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
       {/* Mobile Toggle Button */}
       <button
         onClick={onToggle}
-        className="lg:hidden fixed top-20 right-4 z-50 bg-white shadow-lg rounded-full p-3 border border-gray-200 hover:bg-gray-50 transition-colors"
+        className="lg:hidden fixed bottom-6 right-4 z-50 bg-white shadow-lg rounded-full p-3 border border-gray-200 hover:bg-gray-50 transition-colors"
         aria-label="Toggle table of contents"
       >
         <svg 
@@ -185,7 +185,7 @@ function TableOfContents({ content, isVisible, onToggle }: TableOfContentsProps)
 
       {/* Table of Contents */}
       <div className={`
-        fixed top-24 right-4 w-72 max-h-[calc(100vh-200px)] 
+        fixed bottom-20 lg:bottom-auto lg:top-24 right-4 w-72 max-h-[calc(100vh-200px)] 
         bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden z-40
         transition-all duration-300 ease-in-out
         ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-full lg:translate-x-0 lg:opacity-100'}

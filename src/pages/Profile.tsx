@@ -7,7 +7,7 @@ function ProfilePage() {
       <div className="bg-gradient-to-br from-gray-50 to-white">
         <div className="max-w-4xl mx-auto px-6 py-12">
           {/* Header */}
-          <div className="mb-12">
+          <div className="mb-8 md:mb-12">
             <div className="flex flex-col md:flex-row md:items-start md:space-x-8">
               {/* Header Text */}
               <div className="flex-grow">
@@ -28,9 +28,11 @@ function ProfilePage() {
               </div>
               
               {/* Photo */}
-              <div className="flex-shrink-0 mb-6 md:mb-0">
+              <div className="flex-shrink-0 self-center md:self-auto mt-6 md:mt-0">
                 <img
-                  src="/images/profile.jpg"
+                  src="/images/profile-256.webp"
+                  width={256}
+                  height={320}
                   alt="Prof. Vijay Janapa Reddi"
                   className="w-32 h-32 rounded-xl object-cover shadow-md"
                 />
@@ -55,7 +57,7 @@ function ProfilePage() {
 
           {/* Main Content */}
           <div className="prose prose-lg max-w-none">
-            <div className="bg-gray-50 rounded-lg p-8 mb-8">
+            <div className="bg-gray-50 rounded-lg p-5 sm:p-8 mb-8">
               <p className="text-lg leading-relaxed text-gray-700 mb-6">
                 Vijay Janapa Reddi is a Gordon McKay Professor of Electrical and Computer Engineering at Harvard
                 University. His group builds the systems, computer architectures, and measurement

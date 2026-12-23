@@ -373,7 +373,8 @@ function BlogPost() {
                     </a>
                   ),
                   img: ({ src, alt }) => (
-                    <Zoom>
+                    // Markdown puts images inside <p>, so the zoom wrapper must be inline.
+                    <Zoom wrapElement="span">
                       <BlogImage
                         src={src}
                         alt={alt}
