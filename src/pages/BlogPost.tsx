@@ -1,28 +1,19 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Options as MarkdownOptions } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import rehypeHighlight from 'rehype-highlight';
 import rehypeRaw from 'rehype-raw';
 import { parseFrontMatter } from '../utils/frontMatter';
-import 'highlight.js/styles/github.css';
-import bash from 'highlight.js/lib/languages/bash';
-import c from 'highlight.js/lib/languages/c';
-import cpp from 'highlight.js/lib/languages/cpp';
-import javascript from 'highlight.js/lib/languages/javascript';
-import json from 'highlight.js/lib/languages/json';
-import python from 'highlight.js/lib/languages/python';
-import typescript from 'highlight.js/lib/languages/typescript';
-import yamlLang from 'highlight.js/lib/languages/yaml';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import TableOfContents from '../components/TableOfContents';
 import SocialShare from '../components/SocialShare';
 import Comments from '../components/Comments';
 
-// Only the languages a post is likely to tag (```python, ```bash, ...). The
-// rehype-highlight default bundles ~35 grammars; add one here if a post needs it.
-const HIGHLIGHT_LANGUAGES = { bash, c, cpp, javascript, json, python, typescript, yaml: yamlLang };
+type RehypePlugin = NonNullable<MarkdownOptions['rehypePlugins']>[number];
+
+// A fenced code block that names its language, the only kind that gets highlighted.
+const TAGGED_CODE_FENCE = /^[ \t]*(```|~~~)[ \t]*[A-Za-z]/m;
 
 // Sidenote component for margin notes
 interface SidenoteProps {
@@ -135,6 +126,19 @@ function BlogPost() {
   const [isTocVisible, setIsTocVisible] = useState(false);
   const [prevPost, setPrevPost] = useState<BlogIndexItem | null>(null);
   const [nextPost, setNextPost] = useState<BlogIndexItem | null>(null);
+  const [highlightPlugin, setHighlightPlugin] = useState<RehypePlugin | null>(null);
+
+  // Load the highlighter only for a post that has tagged code (see utils/codeHighlight).
+  useEffect(() => {
+    if (!post || !TAGGED_CODE_FENCE.test(post.content)) return;
+    let cancelled = false;
+    import('../utils/codeHighlight').then((m) => {
+      if (!cancelled) setHighlightPlugin(() => m.highlightPlugin);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [post]);
 
   useEffect(() => {
     const loadPost = async () => {
@@ -251,7 +255,7 @@ function BlogPost() {
             <div className="prose prose-lg prose-gray max-w-none overflow-visible">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw, [rehypeHighlight, { languages: HIGHLIGHT_LANGUAGES }]]}
+                rehypePlugins={highlightPlugin ? [rehypeRaw, highlightPlugin] : [rehypeRaw]}
                 urlTransform={(uri) => {
                   // ReactMarkdown sometimes strips the /blog/ part from the path
                   // This ensures the correct path is used for images in the blog directory
