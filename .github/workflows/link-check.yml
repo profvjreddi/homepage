@@ -1,8 +1,8 @@
 name: Link check
 
 # Weekly scan of every link in the site source and content. A failed run means
-# a page now links somewhere dead; GitHub emails the repo owner. Settings and
-# exclusions live in lychee.toml.
+# a page now links somewhere dead, or the site no longer builds; GitHub emails
+# the repo owner. Settings and exclusions live in lychee.toml.
 on:
   schedule:
     - cron: '0 3 * * 0'
@@ -16,6 +16,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      # Page links such as /join or /blog/<post> resolve against the built site
+      # (lychee.toml sets root_dir = "dist"), since the build writes those pages.
+      - name: Build the site
+        run: |
+          npm ci
+          npm run build
 
       - name: Check links
         uses: lycheeverse/lychee-action@v2

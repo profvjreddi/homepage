@@ -1,12 +1,14 @@
-# Link checker config for .github/workflows/link-check.yml (also: `lychee .` locally).
+# Link checker config for .github/workflows/link-check.yml. Locally, run
+# `npm run build` first, then lychee with the workflow's input patterns.
 max_concurrency = 8
 timeout = 20
 max_retries = 2
 # 401/403/429/503: paywalls, bot walls (Amazon, Cloudflare fronts), and rate
 # limits answer GitHub runners with these; a dead link gives 404/410 or no host.
 accept = ["200..=299", "401", "403", "429", "503"]
-# Root-relative links (/blog/..., /images/...) resolve against the served tree.
-root_dir = "public"
+# Root-relative links (/join, /blog/..., /images/...) resolve against the built
+# site, which holds an HTML file for every page; public/ alone has none.
+root_dir = "dist"
 exclude = [
   '\$%7B',             # template-literal URLs built at runtime (`${slug}`)
   '\$\{',
