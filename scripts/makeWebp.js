@@ -35,7 +35,7 @@ for (const name of fs.readdirSync(DIR)) {
 }
 const sizes = {};
 for (const name of fs.readdirSync(DIR).sort()) {
-  if (!/\.(png|jpe?g|webp|gif)$/i.test(name)) continue;
+  if (!/\.(png|jpe?g|webp|gif|svg)$/i.test(name)) continue;
   const { width, height } = await sharp(path.join(DIR, name)).metadata();
   if (width && height) sizes[`/images/blog/${name}`] = [width, height];
 }

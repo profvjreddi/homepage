@@ -37,7 +37,9 @@ function Header() {
             <Link to="/" className="flex-shrink-0" onClick={closeMobileMenu} aria-label="Home - Prof. Vijay Janapa Reddi">
               <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-gray-200">
                 <img 
-                  src="/images/profile.jpg"
+                  src="/images/profile-256.webp"
+                  width={256}
+                  height={320}
                   alt="Prof. Vijay Janapa Reddi"
                   className="w-full h-full object-cover"
                 />

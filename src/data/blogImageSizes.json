@@ -3,6 +3,10 @@
   829,
   630
  ],
+ "/images/blog/ai-engineering-venn.svg": [
+  500,
+  380
+ ],
  "/images/blog/ai-engineering-venn.webp": [
   829,
   630
@@ -51,9 +55,17 @@
   1024,
   579
  ],
+ "/images/blog/english-is-pl-architecture.svg": [
+  820,
+  520
+ ],
  "/images/blog/english-is-pl-architecture.webp": [
   1024,
   579
+ ],
+ "/images/blog/english-is-pl-hero.svg": [
+  820,
+  380
  ],
  "/images/blog/english-is-pl-nl-adoption.png": [
   1024,
@@ -79,6 +91,10 @@
   1024,
   516
  ],
+ "/images/blog/english-is-pl-programmer-growth.svg": [
+  1200,
+  680
+ ],
  "/images/blog/english-is-pl-swebench-progress.png": [
   1024,
   618
@@ -86,6 +102,10 @@
  "/images/blog/english-is-pl-swebench-progress.webp": [
   1024,
   618
+ ],
+ "/images/blog/english-is-pl-timeline.svg": [
+  960,
+  340
  ],
  "/images/blog/english-is-pl.png": [
   1376,
@@ -142,6 +162,18 @@
  "/images/blog/jean-sammet-portrait.webp": [
   330,
   226
+ ],
+ "/images/blog/managed-trajectories-context.svg": [
+  1200,
+  380
+ ],
+ "/images/blog/managed-trajectories-lineage.svg": [
+  1180,
+  330
+ ],
+ "/images/blog/managed-trajectories-trajectory.svg": [
+  1180,
+  430
  ],
  "/images/blog/managed-trajectories.png": [
   1200,

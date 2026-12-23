@@ -13,6 +13,10 @@ interface UpdatesData {
   updates: Update[];
 }
 
+// Pages on this site open in place; other sites open in a new tab.
+const externalLinkProps = (href: string) =>
+  href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' };
+
 interface UpdatesProps {
   className?: string;
   maxItems?: number;
@@ -113,11 +117,10 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
               <div className="flex items-center justify-between">
                 <p className="text-xs opacity-70">{formatDate(update.date)}</p>
                 {update.link && update.link_text && (
-                  <a 
+                  <a
                     href={update.link}
-                    className="text-xs text-white/80 hover:text-white font-medium transition-colors"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    className="inline-block py-1 text-xs text-white/80 hover:text-white font-medium transition-colors"
+                    {...externalLinkProps(update.link)}
                   >
                     {update.link_text} →
                   </a>
@@ -146,11 +149,10 @@ function Updates({ className = '', maxItems, homeStyle = false }: UpdatesProps) 
             <p className="text-gray-600 leading-relaxed mb-4">{update.description}</p>
             
             {update.link && update.link_text && (
-              <a 
+              <a
                 href={update.link}
-                className="text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
+                className="inline-block py-1 text-[#A51C30] hover:text-[#8B1A2B] font-medium transition-colors"
+                {...externalLinkProps(update.link)}
               >
                 {update.link_text} →
               </a>
