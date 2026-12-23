@@ -47,6 +47,7 @@ function generateBlogPostHtml(post) {
     <meta property="og:description" content="${post.excerpt.replace(/"/g, '&quot;')}" />
     <meta property="og:image" content="${ogImage}" />
     <meta property="og:url" content="${postUrl}" />
+    <link rel="canonical" href="${postUrl}/" />
     <meta property="article:published_time" content="${post.date}" />
     
     <!-- Twitter -->
@@ -92,7 +93,7 @@ function generateSitemap(posts) {
     ),
     ...posts.map(
       post =>
-        `  <url>\n    <loc>${siteUrl}/blog/${post.slug}</loc>\n    <lastmod>${post.date}</lastmod>\n    <priority>0.6</priority>\n  </url>`
+        `  <url>\n    <loc>${siteUrl}/blog/${post.slug}/</loc>\n    <lastmod>${post.date}</lastmod>\n    <priority>0.6</priority>\n  </url>`
     ),
   ];
 
