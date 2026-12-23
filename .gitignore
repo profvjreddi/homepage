@@ -24,8 +24,9 @@ dist-ssr
 *.sw?
 
 
-# AI Assistant Configurations (managed privately)
-.claude/
+# AI Assistant Configurations (managed privately). No trailing slash, so a
+# symlink is ignored too, not only a folder.
+.claude
 .cursor/
 .copilot/
 .github/copilot-instructions.md
